@@ -15,7 +15,7 @@ jobs:
     permissions:
       contents: read
       deployments: write
-    runs-on: macos-14
+    runs-on: xcode-27
 
     steps:
     - name: Checkout code
@@ -51,7 +51,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    runs-on: macos-14
+    runs-on: xcode-27
     environment:
       # Must set to this for deploying to GitHub Pages
       name: github-pages
