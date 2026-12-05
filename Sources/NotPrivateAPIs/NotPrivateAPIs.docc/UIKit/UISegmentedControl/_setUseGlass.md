@@ -44,4 +44,4 @@ UISegmentedControl.appearance().perform(NSSelectorFromString("_setUseGlass:"), w
 
 ## Credits
 
- - [ビスター(Vistar)](https://x.com/Lmssync)
+ - [ビスター(Vistar)](https://x.com/vistar941)

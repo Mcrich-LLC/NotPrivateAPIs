@@ -32,4 +32,4 @@ struct ContentView: View {
 
 ## Credits
 
- - [ビスター(Vistar)](https://x.com/Lmssync)
+ - [ビスター(Vistar)](https://x.com/vistar941)
