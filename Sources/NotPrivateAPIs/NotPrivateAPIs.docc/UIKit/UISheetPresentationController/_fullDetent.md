@@ -11,7 +11,7 @@ Creates a detent that lets a sheet fill the screen.
 
 Assign `_fullDetent` to a sheet presentation controller's `detents` array to let the sheet fill the screen. In SwiftUI, use a `UIViewControllerRepresentable` in the sheet's background to access and configure the parent sheet presentation controller.
 
-@Video(source: "_fullDetent-Video.mp4", alt: "Vistar’s full-screen sheet demonstration")
+![Vistar’s full-screen sheet demonstration](_fullDetent-Video.gif)
 
 > Tip: An Apple Music-style Now Playing transition can now be achieved using only public APIs. Apple Music uses [`ZoomNavigationTransition`](https://developer.apple.com/documentation/swiftui/zoomnavigationtransition) starting in iOS 26. Apply `.navigationTransition(.zoom(sourceID:in:))` to the presented view and `.matchedTransitionSource(id:in:)` to its source view, using the same identifier and namespace.
 
@@ -91,4 +91,4 @@ private struct FullDetentSheetController: UIViewControllerRepresentable {
 
 ## Credits
 
-- [vistar](https://x.com/vistar941/status/1920030828165263472?a=r6MBgp-6kyDYNAkPso4&s=46)
+ - [ビスター(Vistar)](https://x.com/Lmssync)

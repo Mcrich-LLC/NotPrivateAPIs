@@ -11,7 +11,7 @@ Requests a full-screen sheet presentation.
 
 Set `_wantsFullScreen` to `true` to request a full-screen sheet with a receding effect on the underlying view. Enable <doc:_allowsInteractiveDismissWhenFullScreen> to allow swipe dismissal while the sheet is full screen.
 
-@Video(source: "_wantsFullScreen-Video.mp4", alt: "Vistar’s demonstration of full-screen sheet presentation and swipe dismissal")
+![Vistar’s demonstration of full-screen sheet presentation and swipe dismissal](_wantsFullScreen-Video.gif)
 
 > Tip: An Apple Music-style Now Playing transition can now be achieved using only public APIs. Apple Music uses [`ZoomNavigationTransition`](https://developer.apple.com/documentation/swiftui/zoomnavigationtransition) starting in iOS 26. Apply `.navigationTransition(.zoom(sourceID:in:))` to the presented view and `.matchedTransitionSource(id:in:)` to its source view, using the same identifier and namespace.
 
@@ -66,4 +66,4 @@ final class ViewController: UIViewController {
 
 ## Credits
 
-- [vistar](https://x.com/vistar941/status/1920030828165263472?a=r6MBgp-6kyDYNAkPso4&s=46)
+ - [ビスター(Vistar)](https://x.com/Lmssync)
