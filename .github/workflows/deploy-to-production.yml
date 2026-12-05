@@ -21,11 +21,6 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v2
 
-    - name: Set up Swift
-      uses: swift-actions/setup-swift@v2
-      with:
-        swift-version: '5.9' # Set the Swift version you need
-
     - name: Build DocC
       run: |
         sh ./build-site.sh
@@ -35,17 +30,12 @@ jobs:
     #     python3 ./path-replacement.py
 
     - name: Publish to Cloudflare Pages
-      uses: cloudflare/pages-action@v1
+      uses: cloudflare/wrangler-action@v4
       with:
         apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         accountId: 1678d1e70dbdbf026e3ca056f893e76b
-        projectName: notprivateapis
-        directory: ./Build/
-        # Optional: Enable this if you want to have GitHub Deployments triggered
+        command: pages deploy ./Build/ --project-name=notprivateapis --branch=main
         gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-        # Optional: Switch what branch you are publishing to.
-        # By default this will be the branch which triggered this workflow
-        branch: main
   deploy-to-github-pages:
     permissions:
       contents: read
@@ -60,11 +50,6 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v2
-
-    - name: Set up Swift
-      uses: swift-actions/setup-swift@v2
-      with:
-        swift-version: '5.9' # Set the Swift version you need
 
     - name: Build DocC
       run: |
