@@ -33,6 +33,9 @@ Full Documentation [Here](https://developer.apple.com/documentation/uikit/uishee
 
 ## Topics
 
+- <doc:Detent>
+- <doc:_wantsFullScreen>
+- <doc:_allowsInteractiveDismissWhenFullScreen>
 - <doc:_setLargeBackground>
 - <doc:_setNonLargeBackground>
 
