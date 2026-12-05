@@ -1,4 +1,5 @@
 #! /bin/bash
+set -e
 
 if [ -d "./Build" ]; then
     rm -rf ./Build
@@ -10,7 +11,7 @@ fi
 
 mkdir ./Build
 
-cp -r './Main Site Sources/' ./Build/ && swift package --allow-writing-to-directory ./ \
+swift package --allow-writing-to-directory ./ \
     generate-documentation --target NotPrivateAPIs \
     --disable-indexing \
     --transform-for-static-hosting \
@@ -18,7 +19,9 @@ cp -r './Main Site Sources/' ./Build/ && swift package --allow-writing-to-direct
     --hosting-base-path / \
     --output-path ./DocBuild \
 
-cp -nr ./DocBuild/. ./Build/ || true
+cp -R ./DocBuild/. ./Build/
+# Preserve the custom landing page and any other site overrides.
+cp -R './Main Site Sources/.' ./Build/
 
 if [ -d "./DocBuild" ]; then
     rm -rf ./DocBuild
