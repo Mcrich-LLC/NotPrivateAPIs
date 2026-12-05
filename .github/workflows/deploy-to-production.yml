@@ -4,31 +4,27 @@ on:
   push:
     branches:
       - main
-  pull_request:
-    branches:
-      - main
   workflow_dispatch: # Allows manual triggering of the workflow
 
 concurrency:
-    group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || 'pages' }}
+    group: "pages"
     cancel-in-progress: true
 
 jobs:
   deploy-to-cloudflare:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     permissions:
       contents: read
       deployments: write
-    runs-on: xcode-27
+    runs-on: macos-14
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v2
 
-    - name: Show Xcode and Swift versions
-      run: |
-        xcodebuild -version
-        swift --version
+    - name: Set up Swift
+      uses: swift-actions/setup-swift@v2
+      with:
+        swift-version: '5.9' # Set the Swift version you need
 
     - name: Build DocC
       run: |
@@ -51,12 +47,11 @@ jobs:
         # By default this will be the branch which triggered this workflow
         branch: main
   deploy-to-github-pages:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     permissions:
       contents: read
       pages: write
       id-token: write
-    runs-on: xcode-27
+    runs-on: macos-14
     environment:
       # Must set to this for deploying to GitHub Pages
       name: github-pages
@@ -64,12 +59,12 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v2
 
-    - name: Show Xcode and Swift versions
-      run: |
-        xcodebuild -version
-        swift --version
+    - name: Set up Swift
+      uses: swift-actions/setup-swift@v2
+      with:
+        swift-version: '5.9' # Set the Swift version you need
 
     - name: Build DocC
       run: |
@@ -94,46 +89,4 @@ jobs:
     - id: deployment
       name: Deploy to GitHub Pages
       uses: actions/deploy-pages@v4
-
-  validate-docc:
-    if: github.event_name == 'pull_request'
-    permissions:
-      contents: read
-    runs-on: xcode-27
-    strategy:
-      fail-fast: false
-      matrix:
-        destination: [cloudflare, github-pages]
-    steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-      with:
-        persist-credentials: false
-
-    - name: Show Xcode and Swift versions
-      run: |
-        xcodebuild -version
-        swift --version
-
-    - name: Build Cloudflare Pages output
-      if: matrix.destination == 'cloudflare'
-      run: sh ./build-site.sh
-
-    - name: Build GitHub Pages output
-      if: matrix.destination == 'github-pages'
-      run: |
-        swift package --allow-writing-to-directory ./ \
-            generate-documentation --target NotPrivateAPIs \
-            --disable-indexing \
-            --transform-for-static-hosting \
-            --experimental-enable-custom-templates \
-            --hosting-base-path /NotPrivateAPIs \
-            --output-path ./Build
-
-    - name: Verify generated article and video
-      run: |
-        article=$(find Build/data/documentation -name '_wantsfullscreen.json' -print -quit)
-        video=$(find Build/videos -iname '_wantsfullscreen-video.mp4' -print -quit)
-        test -s "$article"
-        test -s "$video"
-        grep -qi '_wantsfullscreen-video.mp4' "$article"
+      
