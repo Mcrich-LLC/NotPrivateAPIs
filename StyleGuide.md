@@ -40,7 +40,7 @@ This file serves as a reference for contributing to the NotPrivateAPIs DocC bund
   ```
 - **Sections**: Depending on the API, include `## Method`, `## Parameters`, or equivalent sections.
 - **Examples**: A `## Example` section featuring a complete, compilable Swift code snippet (such as a full `UIViewController` or SwiftUI `ContentView`).
-- **Credits**: A `## Credits` section linking to the researcher/developer who discovered the private API on X/Twitter or other social media platforms.
+- **Credits**: Use a `## Credits` section with one bullet per researcher, linking their display name to their social profile. When a researcher already appears elsewhere in the documentation, reuse that name and profile link. Put links to specific posts or implementation sources beside the relevant explanation.
   ```markdown
   ## Credits
 
@@ -48,5 +48,6 @@ This file serves as a reference for contributing to the NotPrivateAPIs DocC bund
   ```
 
 ## 3. Image Layout Style 
-- **Formatting**: Use standard Markdown syntax for images and videos: `![Alt Text](Filename)`.
+- **Demo media**: Convert video recordings to looping GIFs and store them in the DocC `Resources` directory with an API-specific name. Keep the demonstration readable while limiting file size.
+- **Formatting**: Use standard Markdown image syntax for images and GIFs: `![Description](API-Video.gif)`.
 - **Placement**: Place graphical examples inline directly within the `## Overview` section to visually demonstrate what the API does.

@@ -55,19 +55,19 @@ Preserve uncertainty without repeating long boilerplate. An example's deployment
 
 Provide a complete Swift example that follows the source's mechanism. Explain important setup requirements beside it. Preserve executable behavior during wording-only edits.
 
-Look for the researcher's original demo in the supplied post, gist, or gist comments. Store relevant media in the DocC Resources directory with an API-specific name and place it in the overview. Use Markdown images for images and GIFs. For MP4 video, use `@Video(source: "API-Video.mp4", alt: "Description")` and verify DocC emits a video reference. Markdown image syntax alone can silently omit a video.
+Look for the researcher's original demo in the supplied post, gist, or gist comments. Convert demo recordings to looping GIFs and store them in the DocC Resources directory with an API-specific name. Keep the demonstration readable while limiting file size. Embed images and GIFs as Markdown images in the Overview. Verify that DocC emits an image reference and includes the GIF in its output.
 
 If the original post cannot be found, use a verified recording from the researcher when available and report its source accurately. Do not label a gist recording as a tweet recording.
 
-Keep Credits to the researcher's name linked to the relevant original post when available:
+Use one credit bullet per researcher, linking their display name to their social profile. Check existing articles for the researcher's credit and reuse the established display name and profile link:
 
 ```markdown
 ## Credits
 
-- [vistar](https://x.com/vistar941/status/1920030828165263472)
+ - [ビスター(Vistar)](https://x.com/Lmssync)
 ```
 
-Put gist links in the relevant explanation when they help readers access the implementation. Avoid separate credit bullets for the profile, gist, and recording when one researcher link suffices.
+Keep post, gist, and recording links in the relevant explanation rather than adding separate credit bullets.
 
 ## Verify the result
 
