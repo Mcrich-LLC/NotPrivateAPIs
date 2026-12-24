@@ -9,19 +9,15 @@ Animates a sheet to and from a specified rectangle.
 
 ## Overview
 
-Set the sheet's `transitioningDelegate` and return an instance of `_UISheetAnimationController` from its presentation and dismissal animation controller methods. This recreates the docked sheet transition in Mail, as demonstrated in [Seb Vidal's post](https://x.com/SebJVidal/status/2135643319250334067).
+`_UISheetAnimationController` animates a sheet to and from a docked view. It is used in [Mail](https://x.com/SebJVidal/status/2135643319250334067) to minimize and reopen the compose sheet.
 
-Set `sourceFrame` to the dock's frame in window coordinates and set `isReversed` to `false` for presentation and `true` for dismissal. Store the frame before presenting the sheet so dismissal uses the original rectangle even if UIKit transforms the presenting view.
+![Mail-style docked sheet transition](_UISheetAnimationController-Mail-Video.gif)
 
-Seb Vidal’s Mail-style demonstration:
+Return an instance of `_UISheetAnimationController` from the sheet's `UIViewControllerTransitioningDelegate` methods for presentation and dismissal. Set `sourceFrame` to the docked view's frame in the window's coordinate space and `isReversed` to `true` when dismissing the sheet. Store the source frame before presentation so the dismissal lands in the same place, even if UIKit transforms the presenting view.
 
-![Seb Vidal’s docked sheet expands and collapses](_UISheetAnimationController-Mail-Video.gif)
+![A sheet animating to and from a docked view using the example below](_UISheetAnimationController-Video.gif)
 
-Swift example below:
-
-![A page sheet expands from and shrinks back into a docked view](_UISheetAnimationController-Video.gif)
-
-Create your own docked view and manage its visibility during the transition. To crossfade its content with the sheet, Seb describes using `addNoninteractiveAnimations:` and `addNoninteractiveCompletion:`. A subclass of `_UISheetAnimationController` can override `animationEnded(_:)` to clean up after the transition.
+Create a docked view and manage its visibility during the transition. Use `addNoninteractiveAnimations:` to crossfade the docked view and sheet content, and `addNoninteractiveCompletion:` to handle completion. Override `animationEnded(_:)` in a subclass of `_UISheetAnimationController` to perform cleanup.
 
 > Tip: To implement a similar animation using public APIs, create a custom [UIViewControllerAnimatedTransitioning](https://developer.apple.com/documentation/uikit/uiviewcontrolleranimatedtransitioning) animator and return it from a [UIViewControllerTransitioningDelegate](https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioningdelegate).
 
