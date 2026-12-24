@@ -71,6 +71,7 @@ At compile time, PrivateObfuscationMacro will do the heavy lifting for you and c
 - <doc:UIImage>
 - <doc:UISegmentedControl>
 - <doc:UISheetPresentationController>
+- <doc:_UISheetAnimationController>
 
 ### AppKit
 
