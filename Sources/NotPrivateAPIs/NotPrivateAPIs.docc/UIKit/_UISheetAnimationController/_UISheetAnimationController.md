@@ -19,7 +19,7 @@ Set `sourceFrame` to the dock's frame in window coordinates and set `isReversed`
 
 > Tip: To implement a similar animation using public APIs, create a custom [UIViewControllerAnimatedTransitioning](https://developer.apple.com/documentation/uikit/uiviewcontrolleranimatedtransitioning) animator and return it from a [UIViewControllerTransitioningDelegate](https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioningdelegate).
 
-> Warning: `_UISheetAnimationController` is a private class with unknown availability. Apple may change or remove it in a future release.
+> Warning: `_UISheetAnimationController` is a private API with unknown availability. Test it on each supported OS version before using it in production. Apple may change or remove it in a future release.
 
 ## Example
 
