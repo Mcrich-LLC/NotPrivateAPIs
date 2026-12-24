@@ -9,7 +9,7 @@ Animates a sheet to and from a specified rectangle.
 
 ## Overview
 
-Mail uses `_UISheetAnimationController` to [minimize and reopen its compose sheet](https://x.com/SebJVidal/status/2135643319250334067).
+`_UISheetAnimationController` animates a sheet expanding from a specified rectangle and collapsing back into it. Apple uses this transition in [Mail](https://x.com/SebJVidal/status/2135643319250334067) to minimize and reopen the compose sheet.
 
 ![Mail-style docked sheet transition](_UISheetAnimationController-Mail-Video.gif)
 
