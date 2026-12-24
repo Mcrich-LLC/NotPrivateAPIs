@@ -9,13 +9,13 @@ Animates a sheet to and from a specified rectangle.
 
 ## Overview
 
-Return `_UISheetAnimationController` from a view controller's `transitioningDelegate` to animate a page sheet from a docked view, similar to minimizing and reopening a draft in Mail.
+Set the sheet's `transitioningDelegate` and return an instance of `_UISheetAnimationController` from its presentation and dismissal animation controller methods. This recreates the docked sheet transition in Mail, as demonstrated in [Seb Vidal's post](https://x.com/SebJVidal/status/2135643319250334067).
 
 Set `sourceFrame` to the dock's frame in window coordinates and set `isReversed` to `false` for presentation and `true` for dismissal. Store the frame before presenting the sheet so dismissal uses the original rectangle even if UIKit transforms the presenting view.
 
 ![A page sheet expands from and shrinks back into a docked view](_UISheetAnimationController-Video.gif)
 
-[Seb Vidal's post](https://x.com/SebJVidal/status/2135643319250334067) describes using `addNoninteractiveAnimations:` and `addNoninteractiveCompletion:` to animate between the dock and sheet content, and overriding `animationEnded(_:)` for cleanup. [NativeView's docked sheet implementation](https://github.com/nativeview/nativeview/commit/6c93c9be072949992ba2776f8e72d485af1964bc) uses these techniques with snapshots to crossfade the content.
+Create your own docked view and manage its visibility during the transition. To crossfade its content with the sheet, Seb describes using `addNoninteractiveAnimations:` and `addNoninteractiveCompletion:`. A subclass of `_UISheetAnimationController` can override `animationEnded(_:)` to clean up after the transition.
 
 > Tip: To implement a similar animation using public APIs, create a custom [UIViewControllerAnimatedTransitioning](https://developer.apple.com/documentation/uikit/uiviewcontrolleranimatedtransitioning) animator and return it from a [UIViewControllerTransitioningDelegate](https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioningdelegate).
 
@@ -108,4 +108,3 @@ final class DockViewController: UIViewController {
 ## Credits
 
  - [Seb Vidal](https://x.com/SebJVidal)
- - [Samuel Scheit](https://github.com/samuelscheit)
