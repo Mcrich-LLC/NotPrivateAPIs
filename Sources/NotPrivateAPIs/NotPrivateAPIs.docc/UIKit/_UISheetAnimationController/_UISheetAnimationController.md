@@ -13,6 +13,12 @@ Set the sheet's `transitioningDelegate` and return an instance of `_UISheetAnima
 
 Set `sourceFrame` to the dock's frame in window coordinates and set `isReversed` to `false` for presentation and `true` for dismissal. Store the frame before presenting the sheet so dismissal uses the original rectangle even if UIKit transforms the presenting view.
 
+Seb Vidal’s Mail-style demonstration:
+
+![Seb Vidal’s docked sheet expands and collapses](_UISheetAnimationController-Mail-Video.gif)
+
+Swift example below:
+
 ![A page sheet expands from and shrinks back into a docked view](_UISheetAnimationController-Video.gif)
 
 Create your own docked view and manage its visibility during the transition. To crossfade its content with the sheet, Seb describes using `addNoninteractiveAnimations:` and `addNoninteractiveCompletion:`. A subclass of `_UISheetAnimationController` can override `animationEnded(_:)` to clean up after the transition.
