@@ -15,7 +15,7 @@ Set `sourceFrame` to the dock's frame in window coordinates and set `isReversed`
 
 ![A page sheet expands from and shrinks back into a docked view](_UISheetAnimationController-Video.gif)
 
-[NativeView's docked sheet implementation](https://github.com/nativeview/nativeview/commit/6c93c9be072949992ba2776f8e72d485af1964bc) also uses snapshots and animation callbacks to crossfade the dock's content during the transition.
+[Seb Vidal's post](https://x.com/SebJVidal/status/2135643319250334067) describes using `addNoninteractiveAnimations:` and `addNoninteractiveCompletion:` to animate between the dock and sheet content, and overriding `animationEnded(_:)` for cleanup. [NativeView's docked sheet implementation](https://github.com/nativeview/nativeview/commit/6c93c9be072949992ba2776f8e72d485af1964bc) uses these techniques with snapshots to crossfade the content.
 
 > Tip: To implement a similar animation using public APIs, create a custom [UIViewControllerAnimatedTransitioning](https://developer.apple.com/documentation/uikit/uiviewcontrolleranimatedtransitioning) animator and return it from a [UIViewControllerTransitioningDelegate](https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioningdelegate).
 
@@ -107,4 +107,5 @@ final class DockViewController: UIViewController {
 
 ## Credits
 
+ - [Seb Vidal](https://x.com/SebJVidal)
  - [Samuel Scheit](https://github.com/samuelscheit)
