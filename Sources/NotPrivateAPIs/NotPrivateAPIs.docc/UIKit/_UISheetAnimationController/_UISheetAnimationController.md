@@ -21,7 +21,7 @@ Create a docked view and manage its visibility during the transition. Use `addNo
 
 > Tip: To implement a similar animation using public APIs, create a custom [UIViewControllerAnimatedTransitioning](https://developer.apple.com/documentation/uikit/uiviewcontrolleranimatedtransitioning) animator and return it from a [UIViewControllerTransitioningDelegate](https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioningdelegate).
 
-> Warning: `_UISheetAnimationController` is a private API with unknown availability. Test it on each supported OS version before using it in production. Apple may change or remove it in a future release.
+> Warning: It is unknown when this class was added, and exactly which operating systems and versions support it. Testing is required before production use, and `_UISheetAnimationController` may be removed at any time.
 
 ## Example
 
