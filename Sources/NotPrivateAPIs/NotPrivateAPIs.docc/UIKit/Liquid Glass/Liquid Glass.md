@@ -16,3 +16,4 @@ Full Documentation [Here](https://developer.apple.com/documentation/TechnologyOv
 
 - <doc:_UIViewGlass>
 - <doc:UIGlassEffect>
+- <doc:_UILiquidLensView>
