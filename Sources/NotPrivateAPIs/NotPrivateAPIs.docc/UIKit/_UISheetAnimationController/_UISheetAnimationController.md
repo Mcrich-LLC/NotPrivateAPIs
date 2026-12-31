@@ -19,11 +19,13 @@ Set `sourceFrame` to the docked view's frame in the window's coordinate space. F
 
 ![A sheet animating to and from a docked view](_UISheetAnimationController-Video.gif)
 
+A [Music-style transition](https://x.com/SebJVidal/status/2137806322212929574) can use the same animation controller with <doc:_UIPortalView> to share album artwork between the mini player and the Now Playing sheet.
+
 The animation controller does not create the docked view. You must create it and show or hide it during the transition. Use `addNoninteractiveAnimations:` to crossfade the content of the docked view and the sheet. Use `addNoninteractiveCompletion:` or override `animationEnded(_:)` in a subclass to clean up after the transition.
 
 > Tip: To implement a similar animation using public APIs, create a custom [UIViewControllerAnimatedTransitioning](https://developer.apple.com/documentation/uikit/uiviewcontrolleranimatedtransitioning) animator and return it from a [UIViewControllerTransitioningDelegate](https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioningdelegate).
 
-> Warning: It is unknown when this class was added, and exactly which operating systems and versions support it. Testing is required before production use, and `_UISheetAnimationController` may be removed at any time.
+> Warning: The class, `sourceFrame`, and `isReversed` are present in the [iOS 13.4.1 runtime headers](https://github.com/dlevi309/iOS-Runtime-Headers/blob/ba6ba4d71595f5d1bbf06665d2ccc62ccfe6d3ca/iOS13/System/Library/PrivateFrameworks/UIKitCore.framework/_UISheetAnimationController.h). The two additive animation and completion methods are listed in the [iOS 18.2 runtime headers](https://github.com/qingralf/iOS18-Runtime-Headers/blob/cfdd406d3a0bbac8473571dda5482e155b1cc402/PrivateFrameworks/UIKitCore.framework/_UISheetAnimationController.h). It is unknown exactly when this class and its methods were added and which operating systems and versions support them. Testing is required before production use, and `_UISheetAnimationController` may be removed at any time.
 
 ## Example
 
