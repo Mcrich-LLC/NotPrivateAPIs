@@ -15,7 +15,7 @@ Set `sourceView` to the view you want to mirror, then set `matchesPosition` to `
 
 ![The source and portal display the same text and color before and after a change to the source](_UIPortalView-Comparison.png)
 
-A portal can be used to keep shared artwork visible during a transition, as shown in [this Apple Music-style sheet transition](https://x.com/SebJVidal/status/2137806322212929574). See <doc:_UISheetAnimationController> for the sheet animation itself. More details about portal positioning and rendering are available in [this exploration of the class](https://livsycode.com/uikit/exploring-_uiportalview-live-view-replication-without-copying-or-snapshots/).
+For example, a portal can keep shared artwork visible during a transition, as shown in [this Apple Music-style sheet transition](https://x.com/SebJVidal/status/2137806322212929574). See <doc:_UISheetAnimationController> for the sheet animation itself. More details about portal positioning and rendering are available in [this exploration of the class](https://livsycode.com/uikit/exploring-_uiportalview-live-view-replication-without-copying-or-snapshots/).
 
 > Tip: If the content does not need to update while it is mirrored, use the public [snapshotView(afterScreenUpdates:)](https://developer.apple.com/documentation/uikit/uiview/snapshotview%28afterscreenupdates:%29) method instead.
 
