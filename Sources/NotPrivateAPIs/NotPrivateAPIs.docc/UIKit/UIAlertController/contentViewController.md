@@ -23,40 +23,36 @@ Give the view controller's view a height with a constraint or `preferredContentS
 
 ## Example
 
-Call `presentAlert(from:)` with a view controller that is on screen. The alert keeps its standard appearance if the setter is unavailable.
+Replace `ContentViewController` with your own view controller. The alert keeps its standard appearance if the setter is unavailable.
 
 ```swift
 import UIKit
 
-final class SymbolViewController: UIViewController {
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        let imageView = UIImageView(image: UIImage(systemName: "star.fill"))
-        imageView.contentMode = .scaleAspectFit
-        imageView.tintColor = .white
-        imageView.backgroundColor = .systemTeal
-        imageView.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(imageView)
-        NSLayoutConstraint.activate([
-            imageView.topAnchor.constraint(equalTo: view.topAnchor),
-            imageView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            imageView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            imageView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            imageView.heightAnchor.constraint(equalToConstant: 100)
-        ])
+extension UIAlertController {
+    var contentViewController: UIViewController? {
+        get {
+            let key = "contentViewController"
+            let selector = NSSelectorFromString(key)
+            guard responds(to: selector) else { return nil }
+            return value(forKey: key) as? UIViewController
+        } set {
+            let selector = NSSelectorFromString("setContentViewController:")
+            guard responds(to: selector) else { return }
+            perform(selector, with: newValue)
+        }
     }
 }
 
-@MainActor
-func presentAlert(from presenter: UIViewController) {
-    let alert = UIAlertController(title: "Title", message: "Message", preferredStyle: .alert)
-    alert.addAction(UIAlertAction(title: "OK", style: .default))
-
-    let selector = NSSelectorFromString("setContentViewController:")
-    if alert.responds(to: selector) {
-        alert.perform(selector, with: SymbolViewController())
+class ViewController: UIViewController {
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        let contentViewController = ContentViewController()
+        let okAction = UIAlertAction(title: "OK", style: .default)
+        let alertController = UIAlertController(title: "Title", message: "Message", preferredStyle: .alert)
+        alertController.contentViewController = contentViewController
+        alertController.addAction(okAction)
+        present(alertController, animated: true)
     }
-    presenter.present(alert, animated: true)
 }
 ```
 

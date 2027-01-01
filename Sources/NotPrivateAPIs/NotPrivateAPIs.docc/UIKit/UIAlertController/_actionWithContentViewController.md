@@ -24,7 +24,7 @@ Give the view controller's view a height with a constraint, and add the action w
 
 ## Example
 
-Call `presentRatingAlert(from:)` with a view controller that is on screen. The alert leaves out the custom action if the method is unavailable.
+Replace `RatingViewController` with your own view controller.
 
 ```swift
 import UIKit
@@ -33,47 +33,33 @@ extension UIAlertAction {
     static func action(contentViewController: UIViewController, style: Style, handler: Handler? = nil) -> UIAlertAction? {
         let selector = NSSelectorFromString("_actionWithContentViewController:style:handler:")
         guard responds(to: selector) else { return nil }
-        let method = unsafeBitCast(method(for: selector), to: ActionWithContentViewController.self)
-        return method(self, selector, contentViewController, style, handler)
+        let implementation = method(for: selector)
+        let method = unsafeBitCast(implementation, to: ActionWithContentViewControllerStyleHandler.self)
+        return method(UIAlertAction.self, selector, contentViewController, style, handler)
     }
-
+    private typealias ActionWithContentViewControllerStyleHandler = @convention(c) (NSObject.Type, Selector, UIViewController, Style, Handler?) -> UIAlertAction
     typealias Handler = @convention(block) (UIAlertAction) -> Void
-    private typealias ActionWithContentViewController =
-        @convention(c) (AnyClass, Selector, UIViewController, Style, Handler?) -> UIAlertAction?
 }
 
-final class RatingViewController: UIViewController {
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        let stars = UIStackView(arrangedSubviews: (0..<5).map { _ in
-            let star = UIImageView(image: UIImage(systemName: "star.fill"))
-            star.contentMode = .scaleAspectFit
-            star.tintColor = .systemYellow
-            return star
-        })
-        stars.distribution = .fillEqually
-        stars.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(stars)
-        NSLayoutConstraint.activate([
-            stars.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            stars.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-            stars.widthAnchor.constraint(equalToConstant: 160),
-            view.heightAnchor.constraint(equalToConstant: 50)
-        ])
+class ViewController: UIViewController {
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        let ratingViewController = RatingViewController()
+        let ratingAction = UIAlertAction.action(contentViewController: ratingViewController, style: .default) { action in
+            // Do something...
+        }!
+        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
+        let submitAction = UIAlertAction(title: "Submit", style: .default)
+        let alertController = UIAlertController(title: "Title", message: "Message", preferredStyle: .alert)
+        alertController.addAction(ratingAction)
+        alertController.addAction(cancelAction)
+        alertController.addAction(submitAction)
+        present(alertController, animated: true)
     }
-}
-
-@MainActor
-func presentRatingAlert(from presenter: UIViewController) {
-    let alert = UIAlertController(title: "Title", message: "Message", preferredStyle: .alert)
-    if let rating = UIAlertAction.action(contentViewController: RatingViewController(), style: .default) {
-        alert.addAction(rating)
-    }
-    alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-    alert.addAction(UIAlertAction(title: "Submit", style: .default))
-    presenter.present(alert, animated: true)
 }
 ```
+
+The example force unwraps the action to keep the code short. In production, unwrap it safely, because the method can return `nil` if Apple removes it.
 
 ## Credits
 

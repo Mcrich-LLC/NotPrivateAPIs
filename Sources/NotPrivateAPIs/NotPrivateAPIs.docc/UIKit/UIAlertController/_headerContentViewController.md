@@ -25,47 +25,60 @@ Give the view controller's view a height with a constraint or `preferredContentS
 
 ## Example
 
-Use `CalendarAlertController` as your root view controller. Tap the button to display a calendar in an action sheet.
+Use `ViewController` as your root view controller. Tap the button to display a calendar in an action sheet.
 
 ```swift
 import UIKit
 
-final class CalendarAlertController: UIViewController {
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        view.backgroundColor = .systemBackground
-
+class ViewController: UIViewController {
+    // MARK: - init(nibName:bundle:)
+    override init(nibName: String?, bundle: Bundle?) {
+        super.init(nibName: nibName, bundle: bundle)
+        
         let button = UIButton(type: .system)
         button.setTitle("Show Calendar", for: .normal)
         button.translatesAutoresizingMaskIntoConstraints = false
-        button.addTarget(self, action: #selector(showCalendar), for: .touchUpInside)
+        button.addTarget(self, action: #selector(showAlertController), for: .touchUpInside)
+        
         view.addSubview(button)
+        
         NSLayoutConstraint.activate([
             button.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             button.centerYAnchor.constraint(equalTo: view.centerYAnchor)
         ])
     }
-
-    @objc private func showCalendar(_ sender: UIButton) {
-        let alert = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-        alert.popoverPresentationController?.sourceView = sender
-
+    
+    // MARK: - init(coder:)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    // MARK: - Private Methods
+    @objc private func showAlertController(_ sender: UIButton) {
         let selector = NSSelectorFromString("_setHeaderContentViewController:")
-        if alert.responds(to: selector) {
-            alert.perform(selector, with: CalendarViewController())
-        }
-        present(alert, animated: true)
+        let headerContentViewController = CalendarViewController()
+        
+        let alertController = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
+        alertController.perform(selector, with: headerContentViewController)
+        alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in})
+        
+        present(alertController, animated: true)
     }
 }
 
-private final class CalendarViewController: UIViewController {
-    private let calendarView = UICalendarView()
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
+class CalendarViewController: UIViewController {
+    // MARK: - Private Properties
+    private var calendarView: UICalendarView!
+    
+    // MARK: - init(nibName:bundle:)
+    override init(nibName: String?, bundle: Bundle?) {
+        super.init(nibName: nibName, bundle: bundle)
+        
+        calendarView = UICalendarView()
         calendarView.translatesAutoresizingMaskIntoConstraints = false
+        
         view.addSubview(calendarView)
+        
         NSLayoutConstraint.activate([
             calendarView.topAnchor.constraint(equalTo: view.topAnchor),
             calendarView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
@@ -73,10 +86,17 @@ private final class CalendarViewController: UIViewController {
             calendarView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
     }
-
+    
+    // MARK: - init(coder:)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    // MARK: - viewDidLayoutSubviews()
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        preferredContentSize.height = calendarView.intrinsicContentSize.height
+        let height = calendarView.intrinsicContentSize.height
+        preferredContentSize = CGSize(width: -1, height: height)
     }
 }
 ```
