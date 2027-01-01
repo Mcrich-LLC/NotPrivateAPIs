@@ -13,7 +13,7 @@ Creates a visual effect from a glass object.
 
 The Objective-C method is the class method `effectWithGlass:`. The runtime headers declare its parameter as `id`, while the ``UIGlassEffect/glass`` property identifies the type as ``_UIViewGlass``.
 
-Configure the glass before you create the effect. The ``_UIViewGlass`` example creates an effect for each variant and displays it in a `UIVisualEffectView`.
+Configure the glass before you create the effect. Display the effect in a `UIVisualEffectView`.
 
 > Tip: If you only need regular or clear glass, use the public [init(style:)](https://developer.apple.com/documentation/uikit/uiglasseffect/init%28style:%29) initializer.
 
@@ -21,17 +21,25 @@ Configure the glass before you create the effect. The ``_UIViewGlass`` example c
 
 ## Example
 
-Check for the class method before calling it:
+The function returns `nil` if the class or the method is unavailable. Pass it a glass object from the ``_UIViewGlass`` example.
 
 ```swift
-import UIKit
-
-@MainActor
-func makeEffect(glass: NSObject) -> UIVisualEffect? {
+private func createGlassEffect(with glass: NSObject) -> UIVisualEffect? {
+    guard let glassEffectClass = NSClassFromString("UIGlassEffect") else {
+        return nil
+    }
+    
     let selector = NSSelectorFromString("effectWithGlass:")
-    let effectClass: AnyObject = UIGlassEffect.self
-    guard effectClass.responds(to: selector) else { return nil }
-    return effectClass.perform(selector, with: glass)?.takeUnretainedValue() as? UIVisualEffect
+    
+    guard glassEffectClass.responds(to: selector) else {
+        return nil
+    }
+    
+    let method = glassEffectClass.method(for: selector)
+    typealias EffectWithGlassFunc = @convention(c) (AnyClass, Selector, NSObject) -> UIVisualEffect?
+    let effectWithGlass = unsafeBitCast(method, to: EffectWithGlassFunc.self)
+    
+    return effectWithGlass(glassEffectClass, selector, glass)
 }
 ```
 

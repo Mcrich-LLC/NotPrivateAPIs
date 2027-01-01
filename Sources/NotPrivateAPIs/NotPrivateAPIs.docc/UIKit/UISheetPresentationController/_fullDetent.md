@@ -25,13 +25,14 @@ The Objective-C selector is `_fullDetent`.
 
 ## Example
 
-The example configures the sheet when the embedded controller is added to its parent. The sheet keeps its standard detents if the method is unavailable.
+The example configures the sheet when the embedded controller is added to its parent. It assumes that the detent exists. Check for it first in production, because the app crashes if Apple removes it.
 
 ```swift
 import SwiftUI
 import UIKit
 
-struct FullSheetView: View {
+@available(iOS 16.4, *)
+struct ContentView: View {
     @State private var isPresented = false
 
     var body: some View {
@@ -68,12 +69,9 @@ private struct FullDetentSheetController: UIViewControllerRepresentable {
 
         override func didMove(toParent parent: UIViewController?) {
             super.didMove(toParent: parent)
-            let selector = NSSelectorFromString("_fullDetent")
-            let detentClass: AnyObject = UISheetPresentationController.Detent.self
-            guard detentClass.responds(to: selector),
-                  let detent = detentClass.perform(selector)?.takeUnretainedValue()
-                    as? UISheetPresentationController.Detent else { return }
-            parent?.sheetPresentationController?.detents = [detent]
+            let fullDetent = UISheetPresentationController.Detent.value(forKey: "_fullDetent")
+                as! UISheetPresentationController.Detent
+            parent?.sheetPresentationController?.detents = [fullDetent]
         }
     }
 
