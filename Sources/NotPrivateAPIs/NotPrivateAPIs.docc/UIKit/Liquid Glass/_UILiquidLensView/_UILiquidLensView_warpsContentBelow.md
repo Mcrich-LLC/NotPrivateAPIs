@@ -1,15 +1,15 @@
-# warpsContentBelow
+# ``_UILiquidLensView/warpsContentBelow``
 
 @Metadata {
     @TitleHeading("Instance Property")
     @PageColor(green)
 }
 
-Controls whether the Liquid Glass lens distorts the content beneath it.
+Controls whether the lens distorts the content beneath it.
 
 ## Overview
 
-Set `warpsContentBelow` to `true` on a <doc:_UILiquidLensView> to apply a displacement effect to content underneath the lifted lens. When set to `false`, the lens still displays Liquid Glass, but content beneath it is not warped by the lens in the same way.
+Set `warpsContentBelow` to `true` to apply a displacement effect to the content underneath the lifted lens. When set to `false`, the lens still displays Liquid Glass, but content beneath it is not warped by the lens in the same way.
 
 @TabNavigator {
     @Tab("False") {
@@ -21,11 +21,15 @@ Set `warpsContentBelow` to `true` on a <doc:_UILiquidLensView> to apply a displa
     }
 }
 
-The property defaults to `false` on a newly initialized lens. UIKit sets it to `true` for the selected item in a [native tab bar](https://x.com/SebJVidal/status/2136224621791678487).
+UIKit sets this property to `true` for the selected item in a [native tab bar](https://x.com/SebJVidal/status/2136224621791678487).
 
 > Tip: A standard [UITabBarController](https://developer.apple.com/documentation/uikit/uitabbarcontroller) provides the native selection effect without accessing this private API.
 
-> Warning: This property appears to have been added in iOS 26.0 alongside Liquid Glass and is present in the [iOS 26 runtime headers](https://github.com/qingralf/iOS26-Runtime-Headers/blob/cbf1d4c4122f3c6807eba36693581882640e5c6c/PrivateFrameworks/UIKitCore.framework/_UILiquidLensView.h). It is unknown exactly which operating systems and versions support it. Testing is required before production use, and `warpsContentBelow` may be removed at any time.
+## Default Value
+
+`false` on a newly initialized lens in the iOS 27 simulator.
+
+> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `warpsContentBelow` may be removed at any time.
 
 ## Example
 

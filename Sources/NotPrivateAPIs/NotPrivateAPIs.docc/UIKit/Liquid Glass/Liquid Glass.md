@@ -14,6 +14,15 @@ Full Documentation [Here](https://developer.apple.com/documentation/TechnologyOv
 
 ## Topics
 
-- <doc:_UIViewGlass>
-- <doc:UIGlassEffect>
-- <doc:_UILiquidLensView>
+### Glass and effects
+
+- ``_UIViewGlass``
+- ``UIGlassEffect``
+
+### Lenses
+
+- ``_UILiquidLensView``
+
+### Controls
+
+- ``UISegmentedControl/_setUseGlass(_:)``
