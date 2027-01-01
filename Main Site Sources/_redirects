@@ -14,3 +14,13 @@
 /documentation/notprivateapis/warpscontentbelow/ /documentation/notprivateapis/_uiliquidlensview/warpscontentbelow/ 301
 /documentation/notprivateapis/_setuseglass /documentation/notprivateapis/uisegmentedcontrol/_setuseglass(_:)/ 301
 /documentation/notprivateapis/_setuseglass/ /documentation/notprivateapis/uisegmentedcontrol/_setuseglass(_:)/ 301
+/documentation/notprivateapis/contentviewcontroller /documentation/notprivateapis/uialertcontroller/contentviewcontroller/ 301
+/documentation/notprivateapis/contentviewcontroller/ /documentation/notprivateapis/uialertcontroller/contentviewcontroller/ 301
+/documentation/notprivateapis/_setheadercontentviewcontroller /documentation/notprivateapis/uialertcontroller/_headercontentviewcontroller/ 301
+/documentation/notprivateapis/_setheadercontentviewcontroller/ /documentation/notprivateapis/uialertcontroller/_headercontentviewcontroller/ 301
+/documentation/notprivateapis/_separatedheadercontentviewcontroller /documentation/notprivateapis/uialertcontroller/_separatedheadercontentviewcontroller/ 301
+/documentation/notprivateapis/_separatedheadercontentviewcontroller/ /documentation/notprivateapis/uialertcontroller/_separatedheadercontentviewcontroller/ 301
+/documentation/notprivateapis/_actionwithcontentviewcontroller /documentation/notprivateapis/uialertaction/_action(withcontentviewcontroller:style:handler:)/ 301
+/documentation/notprivateapis/_actionwithcontentviewcontroller/ /documentation/notprivateapis/uialertaction/_action(withcontentviewcontroller:style:handler:)/ 301
+/documentation/notprivateapis/_menuaccessoryviewprovider /documentation/notprivateapis/_uicontextmenuaccessoryview/ 301
+/documentation/notprivateapis/_menuaccessoryviewprovider/ /documentation/notprivateapis/_uicontextmenuaccessoryview/ 301

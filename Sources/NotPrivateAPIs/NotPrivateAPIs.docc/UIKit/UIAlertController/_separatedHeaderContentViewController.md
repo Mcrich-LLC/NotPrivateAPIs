@@ -1,60 +1,64 @@
-# \_separatedHeaderContentViewController(\_:)
+# ``UIAlertController/_separatedHeaderContentViewController``
 
 @Metadata {
-    @TitleHeading("Instance Method")
-    @PageColor(red)
+    @TitleHeading("Instance Property")
+    @PageColor(green)
 }
 
-Use a separate view controller as a custom header for your alert content.
+A view controller displayed above the alert as a separate header.
 
 ## Overview
 
-`_separatedHeaderContentViewController(_:)` is a private property of `UIAlertController` that allows you to assign a custom `UIViewController` to act as a header above the alert's main content.
+Set this property before presenting the alert to show your own content above the title in a separate rounded shape. Use ``UIAlertController/_headerContentViewController`` for a header that is part of the alert's background.
 
-Unlike the public `setValue(_:forKey:)` approach for modifying `title` and `message`, this API lets you embed fully custom layouts — including images, labels, or any UIKit view — above the system alert buttons and actions, without needing to subclass or reimplement the entire alert.
+![An alert with a separate custom header](_separatedHeaderContentViewController-Image)
 
-> Warning: It is unknown when `_separatedHeaderContentViewController(_:)` was introduced and exactly which operating systems/versions support it. Testing is required before release into production and this property may be removed in the future.
+Give the view controller's view a height with a constraint or `preferredContentSize`. The alert sets the width. The Objective-C setter is `_setSeparatedHeaderContentViewController:`.
 
-![An example of this UI](_separatedHeaderContentViewController-Image)
+## Default Value
+
+`nil` on a new alert controller in the iOS 27 simulator.
+
+> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_separatedHeaderContentViewController` may be removed at any time.
 
 ## Example
+
+Call `presentAlert(from:)` with a view controller that is on screen. The alert keeps its standard appearance if the setter is unavailable.
 
 ```swift
 import UIKit
 
-extension UIAlertController {
-    var separatedHeaderContentViewController: UIViewController? {
-        get {
-            let key = "_separatedHeaderContentViewController"
-            let selector = NSSelectorFromString(key)
-            guard responds(to: selector) else { return nil }
-            return value(forKey: key) as? UIViewController
-        } set {
-            let selector = NSSelectorFromString("_setSeparatedHeaderContentViewController:")
-            guard responds(to: selector) else { return }
-            perform(selector, with: newValue)
-        }
+final class SymbolViewController: UIViewController {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        let imageView = UIImageView(image: UIImage(systemName: "sun.max.fill"))
+        imageView.contentMode = .scaleAspectFit
+        imageView.tintColor = .white
+        imageView.backgroundColor = .systemOrange
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(imageView)
+        NSLayoutConstraint.activate([
+            imageView.topAnchor.constraint(equalTo: view.topAnchor),
+            imageView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            imageView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            imageView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            imageView.heightAnchor.constraint(equalToConstant: 100)
+        ])
     }
 }
 
-class ViewController: UIViewController {
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        let separatedHeaderContentViewController = SeparatedHeaderContentViewController()
-        let okAction = UIAlertAction(title: "OK", style: .default)
-        let alertController = UIAlertController(title: "Title", message: "Message", preferredStyle: .alert)
-        alertController.separatedHeaderContentViewController = separatedHeaderContentViewController
-        alertController.addAction(okAction)
-        present(alertController, animated: true)
+@MainActor
+func presentAlert(from presenter: UIViewController) {
+    let alert = UIAlertController(title: "Title", message: "Message", preferredStyle: .alert)
+    alert.addAction(UIAlertAction(title: "OK", style: .default))
+
+    let selector = NSSelectorFromString("_setSeparatedHeaderContentViewController:")
+    if alert.responds(to: selector) {
+        alert.perform(selector, with: SymbolViewController())
     }
+    presenter.present(alert, animated: true)
 }
 ```
-
-## Notes
-
-- `UIAlertController` still performs internal layout of this custom view controller.
-- The height of the header must be explicitly set via constraints.
-- Best results are seen with `.alert` style rather than `.actionSheet`.
 
 ## Credits
 

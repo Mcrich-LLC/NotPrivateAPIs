@@ -61,9 +61,9 @@ At compile time, PrivateObfuscationMacro will do the heavy lifting for you and c
 - <doc:Liquid-Glass>
 - <doc:LSApplicationProxy>
 - <doc:LSBundleProxy>
-- <doc:UIAlertController>
+- ``UIAlertController``
 - <doc:UIApplication>
-- <doc:UIMenu>
+- ``UIMenu``
 - <doc:UINavigationController>
 - <doc:UINavigationBar>
 - <doc:UINavigationItem>
