@@ -1,33 +1,17 @@
-# \_UIPortalView
+# ``_UIPortalView``
 
 @Metadata {
     @TitleHeading("Class")
-    @Available(iOS, introduced: "12.0")
     @PageColor(blue)
 }
 
 Displays a live mirror of another view.
 
-## Declaration
-
-Swift equivalent:
-
-```swift
-class _UIPortalView: UIView
-```
-
-Objective-C:
-
-```objc
-@interface _UIPortalView : UIView
-@end
-```
-
 ## Overview
 
 `_UIPortalView` displays the rendered content of another view without duplicating its view hierarchy or repeatedly taking snapshots. A single source can be mirrored in multiple portals, including at different sizes and positions.
 
-Set <doc:sourceView> to the view you want to mirror. Set <doc:matchesPosition> and <doc:matchesTransform> to `false` to position and scale the portal independently, and keep <doc:hidesSourceView> set to `false` if both the original and the portals should remain visible.
+Set ``_UIPortalView/sourceView`` to the view you want to mirror. Set ``_UIPortalView/matchesPosition`` and ``_UIPortalView/matchesTransform`` to `false` to position and scale the portal independently, and keep ``_UIPortalView/hidesSourceView`` set to `false` if both the original and the portals should remain visible.
 
 For example, a portal can preview the same animated confetti at different sizes and against different backgrounds, without creating a separate animation for each preview. See [Unrestricted View Replication](https://bryce.co/replicating-views/).
 
@@ -37,36 +21,9 @@ For another example, a portal can keep shared artwork visible during a transitio
 
 > Tip: If the content does not need to update while it is mirrored, use the public [snapshotView(afterScreenUpdates:)](https://developer.apple.com/documentation/uikit/uiview/snapshotview%28afterscreenupdates:%29) method instead. For repeated layer content with a uniform transform, see [CAReplicatorLayer](https://developer.apple.com/documentation/quartzcore/careplicatorlayer).
 
-> Warning: The class appears in the iOS 12.0 runtime headers. It is unknown exactly which operating systems and versions support it. Testing is required before production use, and `_UIPortalView` may be removed at any time.
+> Warning: Availability is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and `_UIPortalView` may be removed at any time.
 
-The Swift declarations on the reference pages describe the private Objective-C API in Swift terms. UIKit does not expose these symbols through its public Swift module.
-
-## Version History
-
-The availability badges show the earliest iOS version in which the declaration was observed. They do not guarantee behavior or prove that a declaration was absent from every earlier release. DocC also derives iPadOS and Mac Catalyst badges from the iOS version, but their availability has not been independently verified.
-
-| Version | Observed changes |
-| --- | --- |
-| [iOS 12.0](https://github.com/nst/iOS-Runtime-Headers/blob/fbb634c78269b0169efdead80955ba64eaaa2f21/PrivateFrameworks/UIKitCore.framework/_UIPortalView.h) | Class, source view, matching flags, backdrop groups, source visibility, and portal layer. |
-| [iOS 13.0](https://github.com/LeoNatan/Apple-Runtime-Headers/blob/4614425d614004f6d215cc719bb93c0d210972f9/iOS/PrivateFrameworks/UIKitCore.framework/_UIPortalView.h) | Portal-specific frame initializer and `allowsHitTesting`. |
-| [iOS 13.2](https://github.com/LeoNatan/Apple-Runtime-Headers/blob/bda9159540b4bfb2a8ce2ec769989d357a02393f/iOS/PrivateFrameworks/UIKitCore.framework/_UIPortalView.h) | `forwardsClientHitTestingToSourceView`. |
-| [iOS 13.4 beta](https://github.com/LeoNatan/Apple-Runtime-Headers/blob/923bbccc77536d4cb4794c42ab92f24530d0efa8/iOS/PrivateFrameworks/UIKitCore.framework/_UIPortalView.h) / [13.4.1](https://github.com/dlevi309/iOS-Runtime-Headers/blob/ba6ba4d71595f5d1bbf06665d2ccc62ccfe6d3ca/iOS13/System/Library/PrivateFrameworks/UIKitCore.framework/_UIPortalView.h) | `initWithSourceView:`, `name`, `_geometryFrozen`, overrides for frame, bounds, center, and visibility. These are not declared in the [13.3 dump](https://github.com/LeoNatan/Apple-Runtime-Headers/blob/22c425c83b95624ed5414554de7bff01d69c8e09/iOS/PrivateFrameworks/UIKitCore.framework/_UIPortalView.h). |
-| [iOS 18.2 (dump label)](https://github.com/qingralf/iOS18-Runtime-Headers/blob/cfdd406d3a0bbac8473571dda5482e155b1cc402/PrivateFrameworks/UIKitCore.framework/_UIPortalView.h) | Multilayer delegate conformance, `_additionalAnimatableKeyPaths`, `_allowedInContextTransform` and `_prefersClientLayer`. |
-| [iOS 26.0-era dump](https://github.com/qingralf/iOS26-Runtime-Headers/blob/cbf1d4c4122f3c6807eba36693581882640e5c6c/PrivateFrameworks/UIKitCore.framework/_UIPortalView.h) | `sourceViewAlphaScale`, `hidesSourceLayerInOtherPortals` and the internal coordinate-mapping selector `_pointInSourceViewForPoint:`. |
-
-The [iOS 27.3 simulator headers](https://github.com/LeoNatan/Apple-Runtime-Headers/blob/9b8ca65d5d6f46d3c2d33f927a0b3fd43bc93164/iOS/PrivateFrameworks/UIKitCore.framework/_UIPortalView.h) still declare the listed properties and initializers.
-
-### Other Internal Methods
-
-The following internal methods are also declared in the later headers. Their call contracts have not been verified. Standard UIView overrides such as `hitTest(_:with:)` and `setFrame:` are not listed separately.
-
-| Objective-C declaration | Earliest observed |
-| --- | --- |
-| `- (void)_outermostLayerDidChange:(id)layer` | 18.2 |
-| `- (BOOL)_shouldAnimatePropertyWithKey:(id)key` | 18.2 |
-| `- (id)_sourceViewIfPortal` | 18.2 |
-| `- (void)_updateSourceLayer` | 18.2 |
-| `- (CGPoint)_pointInSourceViewForPoint:(CGPoint)point` | 26.0 |
+The Swift declarations describe the private Objective-C API in Swift terms. UIKit does not expose these symbols through its public Swift module.
 
 ## Example
 
@@ -215,30 +172,30 @@ final class PortalController: UIViewController {
 
 ### Initializers
 
-- <doc:init_frame>
-- <doc:init_sourceView>
+- ``_UIPortalView/init(frame:)``
+- ``_UIPortalView/init(sourceView:)``
 
 ### Source and appearance
 
-- <doc:sourceView>
-- <doc:matchesPosition>
-- <doc:matchesTransform>
-- <doc:matchesAlpha>
-- <doc:hidesSourceView>
-- <doc:sourceViewAlphaScale>
-- <doc:hidesSourceLayerInOtherPortals>
-- <doc:allowsBackdropGroups>
-- <doc:portalLayer>
-- <doc:name>
+- ``_UIPortalView/sourceView``
+- ``_UIPortalView/matchesPosition``
+- ``_UIPortalView/matchesTransform``
+- ``_UIPortalView/matchesAlpha``
+- ``_UIPortalView/hidesSourceView``
+- ``_UIPortalView/sourceViewAlphaScale``
+- ``_UIPortalView/hidesSourceLayerInOtherPortals``
+- ``_UIPortalView/allowsBackdropGroups``
+- ``_UIPortalView/portalLayer``
+- ``_UIPortalView/name``
 
 ### Interaction
 
-- <doc:allowsHitTesting>
-- <doc:forwardsClientHitTestingToSourceView>
+- ``_UIPortalView/allowsHitTesting``
+- ``_UIPortalView/forwardsClientHitTestingToSourceView``
 
 ### Internal configuration
 
-- <doc:_geometryFrozen>
-- <doc:_additionalAnimatableKeyPaths>
-- <doc:_allowedInContextTransform>
-- <doc:_prefersClientLayer>
+- ``_UIPortalView/_geometryFrozen``
+- ``_UIPortalView/_additionalAnimatableKeyPaths``
+- ``_UIPortalView/_allowedInContextTransform``
+- ``_UIPortalView/_prefersClientLayer``

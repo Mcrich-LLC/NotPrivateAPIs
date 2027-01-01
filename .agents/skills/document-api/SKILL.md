@@ -15,9 +15,9 @@ Check what each researcher post actually demonstrates. Related posts may describ
 
 Check public API alternatives mentioned by the source or user. Distinguish when an API became available from when an Apple app adopted it. Attribute researcher observations that have not been independently verified.
 
-## API reference and version history
+## API reference and availability
 
-Keep the behavior-first overview and examples, and add a reference for the API. Compare the relevant versioned runtime headers, not just the class or the latest researcher post. Record exact declarations, parameter and return types, property mutability and verified defaults. Create separate linked reference pages for meaningful initializers, methods, and properties. Include changes to signatures or parameters over time and use `@Available` when supported by evidence. Cite the source headers and distinguish the earliest observed declaration from the introduction date. Mark behavior that has not been verified rather than inferring it from a selector name.
+Keep the behavior-first overview and examples, and add a reference for the API. Compare the relevant versioned runtime headers, not just the class or the latest researcher post. Record exact declarations, parameter and return types, property mutability and verified defaults. Create native linked symbol references for meaningful initializers, methods, and properties, with the correct Swift and Objective-C language representations where applicable. Record availability and deprecations in DocC metadata instead of a separate version history. Keep native symbol graph availability consistent across languages. Record changes to signatures or parameters and cite pinned source headers in the PR. Distinguish the earliest observed declaration from the introduction date. Mark behavior that has not been verified rather than inferring it from a selector name.
 
 ## Writing style
 

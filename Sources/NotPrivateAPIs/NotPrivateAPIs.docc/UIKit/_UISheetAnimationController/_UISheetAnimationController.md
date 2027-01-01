@@ -19,7 +19,7 @@ Set `sourceFrame` to the docked view's frame in the window's coordinate space. F
 
 ![A sheet animating to and from a docked view](_UISheetAnimationController-Video.gif)
 
-For example, [this Apple Music-style transition](https://x.com/SebJVidal/status/2137806322212929574) combines the animation controller with <doc:_UIPortalView> to share album artwork between the mini player and the Now Playing sheet.
+For example, [this Apple Music-style transition](https://x.com/SebJVidal/status/2137806322212929574) combines the animation controller with ``_UIPortalView`` to share album artwork between the mini player and the Now Playing sheet.
 
 The animation controller does not create the docked view. You must create it and show or hide it during the transition. Use `addNoninteractiveAnimations:` to crossfade the content of the docked view and the sheet. Use `addNoninteractiveCompletion:` or override `animationEnded(_:)` in a subclass to clean up after the transition.
 
