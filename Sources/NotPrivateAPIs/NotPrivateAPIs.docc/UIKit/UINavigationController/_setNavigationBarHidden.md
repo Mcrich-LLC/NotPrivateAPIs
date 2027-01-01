@@ -39,21 +39,20 @@ The runtime headers declare `edge` as an unsigned 64-bit integer. Its values mat
 
 ## Example
 
-The extension falls back to the public method if the selector is unavailable. Pass `.all` to fade the navigation bar.
+The extension does nothing if the selector is unavailable. Pass `15`, the raw value of `UIRectEdge.all`, to fade the navigation bar.
 
 ```swift
-import UIKit
-
 extension UINavigationController {
-    func setNavigationBarHidden(_ hidden: Bool, edge: UIRectEdge, duration: TimeInterval) {
+    func setNavigationBarHidden(_ hidden: Bool, edge: Int, duration: TimeInterval) {
         let selector = NSSelectorFromString("_setNavigationBarHidden:edge:duration:")
-        guard responds(to: selector) else {
-            setNavigationBarHidden(hidden, animated: true)
-            return
-        }
-        typealias SetHidden = @convention(c) (AnyObject, Selector, Bool, UInt, TimeInterval) -> Void
-        let setHidden = unsafeBitCast(method(for: selector), to: SetHidden.self)
-        setHidden(self, selector, hidden, edge.rawValue, duration)
+        
+        guard responds(to: selector) else { return }
+        
+        let type = (@convention(c) (UINavigationController, Selector, Bool, Int, TimeInterval) -> Void).self
+        let implementation = method(for: selector)
+        let method = unsafeBitCast(implementation, to: type)
+        
+        method(self, selector, hidden, edge, duration)
     }
 }
 ```
