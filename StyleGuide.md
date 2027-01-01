@@ -14,6 +14,10 @@ APIHeaders/
     └── UIKit/
         └── _UIPortalView.h
 
+APIInterfaces/
+└── iphoneos/
+    └── NotPrivateAPIs.swiftinterface
+
 NotPrivateAPIs.docc/
 ├── UIKit/
 │   └── _UIPortalView/
@@ -51,9 +55,24 @@ API_AVAILABLE(ios(12.0))
 - Use the actual Objective-C declarations, including selectors, parameter and return types, property attributes, and explicit nullability when known.
 - Add availability attributes to each type and member based on its own header evidence.
 - Prefer the Swift spelling produced by the Swift importer. Use `NS_SWIFT_NAME` only when an explicit mapping is needed, such as preserving an existing reference's Swift property name.
-- For a Swift-only API, use compiler-produced Swift symbols rather than inventing an Objective-C representation. Extend the documentation-only extraction step when needed without adding a runtime shim to the package.
 
-Run `python3 generate-symbol-graphs.py` to generate both language graphs from the headers. The generator uses Clang ExtractAPI and the Swift symbol graph extractor. It restores underscore-prefixed Objective-C names that Clang would otherwise omit and checks that the two graphs contain matching symbols and version attributes.
+For Swift-only APIs, declare the API in `APIInterfaces/<sdk>/NotPrivateAPIs.swiftinterface`. Use one interface per SDK. Import the required public frameworks and write the actual declaration, without method bodies or placeholder implementations. Include the Swift interface format and module flags. For example:
+
+```swift
+// swift-interface-format-version: 1.0
+// swift-module-flags: -target arm64-apple-ios12.0 -enable-library-evolution -module-name NotPrivateAPIs
+import Swift
+
+@available(iOS 16.0, *)
+public struct _Example {
+    public init(value: Swift.Int)
+    public var value: Swift.Int { get set }
+}
+```
+
+Use `@available` on the Swift declarations. The Swift symbol graph extractor reads the interface directly, generating Swift-only reference pages. Do not invent Objective-C declarations for these APIs.
+
+Run `python3 generate-symbol-graphs.py` to generate native symbol graphs from the headers and Swift interfaces. The generator uses Clang ExtractAPI and the Swift symbol graph extractor. It restores underscore-prefixed Objective-C names that Clang would otherwise omit and checks that the header-derived graphs contain matching symbols and version attributes. The Swift interface contributes only Swift symbols.
 
 The generated JSON lives in the catalog's `SymbolGraphs/` directory and is not checked into the repo. Do not edit it by hand. `build-site.sh` runs the generator automatically before building DocC. Run the generator first when building or previewing the catalog directly.
 
@@ -106,7 +125,7 @@ The type's extension should curate the members in the appropriate Topics groups:
 ### What to Document
 
 - **Types:** Describe the type's purpose, how it fits into the framework, and relevant inheritance or conformance. Link its initializers, methods, and properties in Topics.
-- **Initializers and methods:** Include the exact declaration in the header. Describe each parameter using `- Parameter name:` (or a `- Parameters:` list), the result using `- Returns:` when applicable, and any errors using `- Throws:`. Explain required setup, side effects, and meaningful constraints.
+- **Initializers and methods:** Include the exact declaration in the header or Swift interface. Describe each parameter using `- Parameter name:` (or a `- Parameters:` list), the result using `- Returns:` when applicable, and any errors using `- Throws:`. Explain required setup, side effects, and meaningful constraints.
 - **Properties:** Include the property type, whether it is read-only or read-write, and its getter or setter when the selector differs from the property name. Describe the default value if verified, valid values where known, and how changing the property affects behavior. Use a `## Default Value` section for a meaningful default.
 - **Relationships:** Link companion properties and methods where their behavior depends on one another. Do not repeat a related symbol's full explanation.
 
@@ -198,6 +217,6 @@ Before opening or updating a PR:
 
 1. Compare source declarations with the relevant headers. Check the exact selector, parameter and return types, property mutability, defaults, and availability. Do not infer behavior solely from a name.
 2. Compile and run practical examples when possible. Test the property or method itself rather than relying on the example's deployment target. Report what was observed and what remains unverified.
-3. Generate the symbol graphs and build the DocC catalog. Verify the native language selector, declarations, parameter sections, and matching availability in both languages.
+3. Generate the symbol graphs and build the DocC catalog. Verify the native declarations, parameter sections, and availability. For APIs with both Swift and Objective-C representations, verify the language switch and matching badges.
 4. Check that Topics, links, examples, images, and GIFs resolve and render correctly. Check for new build warnings and report any existing warnings separately.
 5. Confirm the PR contains the reference pages, prose, examples, source evidence, and validation results needed for the API.

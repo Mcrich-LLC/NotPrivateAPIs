@@ -16,7 +16,7 @@ Read [StyleGuide.md](../../../StyleGuide.md) in full before editing. It is the s
 
 ## Write the reference and explanation
 
-- Add or update documentation-only headers for Objective-C APIs and compiler declarations for Swift-only APIs. Generate the symbol graphs rather than editing JSON. Follow the guide's Swift and Objective-C language representation conventions and include a linked documentation extension for each meaningful symbol.
+- Add or update documentation-only headers for Objective-C APIs and `.swiftinterface` declarations for Swift-only APIs. Generate the symbol graphs rather than editing JSON. Follow the guide's Swift and Objective-C language representation conventions and include a linked documentation extension for each meaningful symbol.
 - Document methods and initializers with native parameter, return, and error descriptions, and properties with types, mutability, verified defaults, and constraints. Use availability and deprecation attributes on declarations rather than a prose history.
 - Write an overview centered on what the API does, then explain how to use it. Introduce practical examples as examples rather than vague passive statements. Keep relevant constraints adjacent to the code.
 - Use the established warning style, public alternatives, and credit conventions in the guide. Keep names in Credits unless attribution is necessary to clarify an observation.
@@ -24,7 +24,7 @@ Read [StyleGuide.md](../../../StyleGuide.md) in full before editing. It is the s
 
 ## Verify the result
 
-- For new references, generate the symbol graphs and build or convert the DocC catalog and check that the native Swift and Objective-C variants and availability render correctly. Review the declaration, parameter sections, Topics, references, and assets in generated output.
+- For new references, generate the symbol graphs and build or convert the DocC catalog and check that the native language variants and availability render correctly. For Swift-only symbols, confirm that there is no Objective-C variant. Review the declaration, parameter sections, Topics, references, and assets in generated output.
 - Compile and run the example when practical and distinguish observed results from assumptions. Report any limitations and new or pre-existing DocC warnings.
 - For narrow prose edits, check the changed text and diff without repeating unrelated tests.
 - Commit or push only when requested.

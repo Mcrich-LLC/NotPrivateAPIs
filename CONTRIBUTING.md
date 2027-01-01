@@ -20,7 +20,7 @@ The primary way to contribute is by adding documentation for undocumented or pri
 
 1. **Verify the API:** Ensure that the private API functions as expected. Note any OS version requirements or specific behaviors.
 2. **Follow the Style Guide:** We have a specific styling format for our DocC bundle. Please refer to [StyleGuide.md](StyleGuide.md) for the **DocC Documentation Style Guide**. This includes:
-   - Native API reference pages with Swift and Objective-C language representations where applicable, using documentation-only API headers and native availability attributes.
+   - Native API reference pages with Swift and Objective-C language representations where applicable, using documentation-only API headers, Swift interfaces, and native availability attributes.
    - Proper framework and type organization, shared documentation extensions, and required page metadata.
    - Behavior-focused overviews, practical examples, warnings and researcher credits.
    - Header evidence and verification of the declarations, language variants, availability, and media.

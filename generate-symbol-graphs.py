@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate DocC's native language graphs from documentation-only API headers."""
+"""Generate DocC's native language graphs from documentation-only API declarations."""
 
 import json
 import re
@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 HEADERS = ROOT / "APIHeaders"
+INTERFACES = ROOT / "APIInterfaces"
 CATALOG = ROOT / "Sources/NotPrivateAPIs/NotPrivateAPIs.docc"
 OUTPUT = CATALOG / "SymbolGraphs"
 MODULE = "NotPrivateAPIs"
@@ -107,17 +108,44 @@ def generate(sdk, source, work, destination):
     print(f"{sdk}: generated {len(swift_symbols)} symbols in Swift and Objective-C")
 
 
+def generate_swift_interface(sdk, source, work, destination):
+    if not (source / f"{MODULE}.swiftinterface").is_file():
+        raise ValueError(f"{sdk}: missing {MODULE}.swiftinterface")
+    sdk_path = subprocess.check_output(["xcrun", "--sdk", sdk, "--show-sdk-path"], text=True).strip()
+    destination.mkdir(parents=True)
+    run("xcrun", "swift-symbolgraph-extract", "-module-name", MODULE, "-target", TARGETS[sdk],
+        "-sdk", sdk_path, "-I", str(source), "-module-cache-path", str(work / "cache"),
+        "-minimum-access-level", "private", "-skip-synthesized-members", "-skip-inherited-docs",
+        "-emit-extension-block-symbols", "-output-dir", str(destination))
+    graphs = {path: read_graph(path) for path in destination.glob("*.symbols.json")}
+    interface_ids = {symbol["identifier"]["precise"] for graph in graphs.values() for symbol in graph["symbols"]}
+    if not interface_ids:
+        raise ValueError(f"{sdk}: no symbols extracted from Swift interface")
+    for path in (destination.parent / "swift").glob("*.symbols.json"):
+        header_ids = {symbol["identifier"]["precise"] for symbol in read_graph(path)["symbols"]}
+        if header_ids & interface_ids:
+            raise ValueError(f"{sdk}: duplicate Swift symbols: {header_ids & interface_ids}")
+    for path, graph in graphs.items():
+        path.write_text(json.dumps(graph, indent=2) + "\n")
+    print(f"{sdk}: generated {len(interface_ids)} Swift-only symbols")
+
+
 def main():
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory)
         generated = work / "graphs"
-        for source in sorted(HEADERS.iterdir()):
-            if not source.is_dir():
-                continue
-            if source.name not in TARGETS:
-                raise ValueError(f"Unknown SDK: {source.name}")
-            (work / source.name).mkdir()
-            generate(source.name, source, work / source.name, generated / source.name)
+        sdks = {
+            source.name for root in (HEADERS, INTERFACES) if root.is_dir()
+            for source in root.iterdir() if source.is_dir()
+        }
+        for sdk in sorted(sdks):
+            if sdk not in TARGETS:
+                raise ValueError(f"Unknown SDK: {sdk}")
+            (work / sdk).mkdir()
+            if (HEADERS / sdk).is_dir():
+                generate(sdk, HEADERS / sdk, work / sdk, generated / sdk)
+            if (INTERFACES / sdk).is_dir():
+                generate_swift_interface(sdk, INTERFACES / sdk, work / sdk, generated / sdk / "swift-only")
         if not generated.is_dir():
             raise ValueError("No symbol graphs were generated")
         if OUTPUT.exists():
