@@ -19,7 +19,7 @@ The values have these effects in the iOS 27 simulator:
 - `1` displays the title on two lines at the standard size.
 - `2` displays the title on two lines in a smaller size.
 
-The Objective-C setter is `_setLargeTitleTwoLineMode:`. Call it directly, because `setValue(_:forKey:)` does not find a setter that starts with an underscore.
+Set the property with ``UINavigationItem/_setLargeTitleTwoLineMode(_:)``.
 
 > Tip: To show more text below the large title through public APIs, use [largeSubtitle](https://developer.apple.com/documentation/uikit/uinavigationitem/largesubtitle).
 

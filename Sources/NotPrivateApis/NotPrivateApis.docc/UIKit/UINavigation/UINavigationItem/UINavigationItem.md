@@ -31,10 +31,12 @@ Full Documentation [Here](https://developer.apple.com/documentation/uikit/UINavi
 ### Large title
 
 - ``UINavigationItem/_largeTitleTwoLineMode``
+- ``UINavigationItem/_setLargeTitleTwoLineMode(_:)``
 
 ### Large title accessory
 
 - ``UINavigationItem/_largeTitleAccessoryView``
+- ``UINavigationItem/_setLargeTitleAccessoryView(_:)``
 - ``UINavigationItem/_setLargeTitleAccessoryView(_:alignToBaseline:)``
 - ``UINavigationItem/_setLargeTitleAccessoryView(_:alignToBaseline:horizontalAlignment:)``
 - ``UINavigationItem/_alignLargeTitleAccessoryViewToBaseline``
@@ -43,3 +45,4 @@ Full Documentation [Here](https://developer.apple.com/documentation/uikit/UINavi
 ### Palette
 
 - ``UINavigationItem/_bottomPalette``
+- ``UINavigationItem/_setBottomPalette(_:)``

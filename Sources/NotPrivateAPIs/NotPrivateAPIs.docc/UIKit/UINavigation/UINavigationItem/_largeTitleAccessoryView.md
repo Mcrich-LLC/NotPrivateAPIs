@@ -17,7 +17,7 @@ Set the size of the view's frame before you assign it. A view with an intrinsic 
 
 The accessory appears at the trailing edge and moves with the large title as the content scrolls. To choose another position, use ``UINavigationItem/_setLargeTitleAccessoryView(_:alignToBaseline:horizontalAlignment:)``.
 
-The Objective-C setter is `_setLargeTitleAccessoryView:`. In the iOS 27 simulator, it also turns on ``UINavigationItem/_alignLargeTitleAccessoryViewToBaseline``.
+Set the property with ``UINavigationItem/_setLargeTitleAccessoryView(_:)``. In the iOS 27 simulator, this method also turns on ``UINavigationItem/_alignLargeTitleAccessoryViewToBaseline``.
 
 > Tip: To show a view below the large title through public APIs, use [largeSubtitleView](https://developer.apple.com/documentation/uikit/uinavigationitem/largesubtitleview).
 

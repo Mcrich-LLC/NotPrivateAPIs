@@ -9,7 +9,7 @@ A flag for displaying the palette during a search.
 
 ## Overview
 
-The name suggests that it keeps the palette visible while a search controller is active. The effect has not been verified. The setter is `_setDisplaysWhenSearchActive:`.
+The name suggests that it keeps the palette visible while a search controller is active. The effect has not been verified. Set the property with ``_UINavigationBarPalette/_setDisplays(whenSearchActive:)``.
 
 ## Default Value
 

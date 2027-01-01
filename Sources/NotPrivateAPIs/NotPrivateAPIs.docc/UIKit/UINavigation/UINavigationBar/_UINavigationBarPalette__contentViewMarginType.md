@@ -9,7 +9,7 @@ A value for the margins of the content view.
 
 ## Overview
 
-In the iOS 27 simulator, the default value lets the content view fill the palette from edge to edge. The meaning of other values has not been verified. The setter is `_setContentViewMarginType:`.
+In the iOS 27 simulator, the default value lets the content view fill the palette from edge to edge. The meaning of other values has not been verified. Set the property with ``_UINavigationBarPalette/_setContentViewMarginType(_:)``.
 
 ## Default Value
 

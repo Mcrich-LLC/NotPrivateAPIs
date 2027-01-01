@@ -9,7 +9,7 @@ A value for the layout priority of the palette.
 
 ## Overview
 
-How the navigation bar uses this value has not been verified. The setter is `_setLayoutPriority:`.
+How the navigation bar uses this value has not been verified. Set the property with ``_UINavigationBarPalette/_setLayoutPriority(_:)``.
 
 ## Default Value
 

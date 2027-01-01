@@ -11,7 +11,7 @@ A palette displayed below the navigation bar.
 
 Assign a ``_UINavigationBarPalette`` to show its content view while the navigation bar displays this item. Set the property to `nil` to remove the palette.
 
-The Objective-C setter is `_setBottomPalette:`. See ``_UINavigationBarPalette`` for an example.
+Set the property with ``UINavigationItem/_setBottomPalette(_:)``. See ``_UINavigationBarPalette`` for an example.
 
 ## Default Value
 

@@ -20,4 +20,13 @@ API_AVAILABLE(ios(13.0))
 
 @end
 
+// The extractors omit accessors that a class declares next to the property.
+@interface _UINavigationBarPalette (Accessors)
+
+- (void)_setDisplaysWhenSearchActive:(BOOL)displaysWhenSearchActive API_AVAILABLE(ios(13.0));
+- (void)_setContentViewMarginType:(unsigned long)marginType API_AVAILABLE(ios(13.0));
+- (void)_setLayoutPriority:(long)layoutPriority API_AVAILABLE(ios(13.0));
+
+@end
+
 NS_ASSUME_NONNULL_END

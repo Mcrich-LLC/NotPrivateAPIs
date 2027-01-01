@@ -19,4 +19,13 @@ API_AVAILABLE(ios(2.0), macCatalyst(13.1), tvos(9.0), visionos(1.0))
 
 @end
 
+// The extractors omit accessors that a class declares next to the property.
+@interface UINavigationItem (Accessors)
+
+- (void)_setLargeTitleTwoLineMode:(unsigned long)mode API_AVAILABLE(ios(13.0));
+- (void)_setLargeTitleAccessoryView:(UIView * _Nullable)accessoryView API_AVAILABLE(ios(11.0));
+- (void)_setBottomPalette:(_UINavigationBarPalette * _Nullable)palette API_AVAILABLE(ios(13.0));
+
+@end
+
 NS_ASSUME_NONNULL_END

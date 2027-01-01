@@ -98,9 +98,12 @@ final class PaletteController: UITableViewController {
 - ``_UINavigationBarPalette/owningNavigationItem``
 - ``_UINavigationBarPalette/isPinned``
 - ``_UINavigationBarPalette/_displaysWhenSearchActive``
+- ``_UINavigationBarPalette/_setDisplays(whenSearchActive:)``
 - ``_UINavigationBarPalette/transitioning``
 
 ### Layout
 
 - ``_UINavigationBarPalette/_contentViewMarginType``
+- ``_UINavigationBarPalette/_setContentViewMarginType(_:)``
 - ``_UINavigationBarPalette/_layoutPriority``
+- ``_UINavigationBarPalette/_setLayoutPriority(_:)``

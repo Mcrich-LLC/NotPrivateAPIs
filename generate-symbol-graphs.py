@@ -26,7 +26,7 @@ PRIVATE_IDENTIFIER = re.compile(r"\b_(?!Nullable\b|Nonnull\b|Null_unspecified\b|
 # A category documents private members of a class that the public SDK declares.
 # The extractors only report the SDK's own platform, so an API_AVAILABLE line
 # above the category supplies the availability of the class on every platform.
-CATEGORY = re.compile(r"^(?:API_AVAILABLE\((.+)\)\n)?@interface\s+(\w+)\s*\(", re.MULTILINE)
+CATEGORY = re.compile(r"^(?:API_AVAILABLE\((.+)\)\n)?@interface\s+(\w+)\s*\(NotPrivateAPIs\)", re.MULTILINE)
 PLATFORM = re.compile(r"(\w+)\((\d+)(?:\.(\d+))?(?:\.(\d+))?\)")
 DOMAINS = {domain.lower(): domain for domain in ("iOS", "macOS", "macCatalyst", "tvOS", "visionOS", "watchOS")}
 
