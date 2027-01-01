@@ -6,7 +6,7 @@ A horizontal control that consists of multiple segments, each segment functionin
     @Available(iOS, introduced: "2.0")
     @Available("iPadOS", introduced: "2.0")
     @Available("Mac Catalyst", introduced: "13.1")
-    @Available(tvOS)
+    @Available(tvOS, introduced: "9.0")
     @Available(visionOS, introduced: "1.0")
     @PageColor(blue)
 }

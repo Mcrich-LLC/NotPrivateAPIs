@@ -31,6 +31,10 @@ Sheet presentation controllers specify a sheet’s size based on a _detent_, a 
 
 Full Documentation [Here](https://developer.apple.com/documentation/uikit/uisheetpresentationcontroller)
 
+## Credits
+
+ - [Seb Vidal](https://twitter.com/sebvidal_)
+
 ## Topics
 
 - <doc:Detent>
@@ -38,7 +42,3 @@ Full Documentation [Here](https://developer.apple.com/documentation/uikit/uishee
 - <doc:_allowsInteractiveDismissWhenFullScreen>
 - <doc:_setLargeBackground>
 - <doc:_setNonLargeBackground>
-
-## Credits
-
- - [Seb Vidal](https://twitter.com/sebvidal_)

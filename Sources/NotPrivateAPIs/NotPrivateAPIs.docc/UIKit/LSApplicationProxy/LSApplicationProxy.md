@@ -11,13 +11,13 @@ Not much is known about `LSApplicationProxy`, but it seems to manage many compon
 
 > Important: `LSApplicationProxy` is not available until runtime. Adding the following linker flag in the build settings will alleviate this issue: `-Wl,-U,_OBJC_CLASS_$_LSBundleProxy`
 
-## Topics
-
-- <doc:setAlternateIconName>
-
 ## Credits
 
  - [Bryce Bostwick](https://bryce.co)
+
+## Topics
+
+- <doc:setAlternateIconName>
 
 ## See Also
 
