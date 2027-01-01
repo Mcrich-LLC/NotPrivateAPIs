@@ -1,40 +1,32 @@
-# \_setHeaderContentViewController(\_:)
+# ``UIAlertController/_headerContentViewController``
 
 @Metadata {
-    @TitleHeading("Instance Method")
-    @PageColor(red)
+    @TitleHeading("Instance Property")
+    @PageColor(green)
 }
 
-Set any UIViewController as a custom header for your alert
+A view controller displayed at the top of the alert.
 
 ## Overview
 
-[`UIAlertController`](<doc:UIAlertController>)'s `_setHeaderContentViewController(_:)` method lets you set any [`UIViewController`](https://developer.apple.com/documentation/uikit/UIViewController) as a custom header for your alert.
+Set this property before presenting the alert to show your own content above the title and message. The content fills the top of the alert and shares its background. Use ``UIAlertController/_separatedHeaderContentViewController`` for a header with its own rounded shape.
 
-Apple use this in the new Journal app's UI to present a date picker in an action sheet, as pointed out in 
-[lickability](https://x.com/lickability/status/1775577442117190067)'s design critique.
+For example, the action sheet below displays a calendar above its Cancel button. Lickability described a similar date picker in [a design critique of the Journal app](https://x.com/lickability/status/1775577442117190067).
 
-> Warning: It is unknown when `_setHeaderContentViewController(_:)` was added to `UIAlertController` and exactly which operating systems/versions support it. Testing is required before release into production and `_setHeaderContentViewController(_:)` may be removed in the future.
+![A calendar displayed in an action sheet](_headerContentViewController-Video)
 
-![An example of this UI](_setHeaderContentViewController-Video)
+Give the view controller's view a height with a constraint or `preferredContentSize`. The alert sets the width. The Objective-C setter is `_setHeaderContentViewController:`.
 
-## Method
+## Default Value
 
-We can use this code to present a [`UIAlertController`](<doc:UIAlertController>) with our custom header:
-```swift
-let selector = NSSelectorFromString("_setHeaderContentViewController:")
-let headerContentViewController = CalendarViewController()
+`nil` on a new alert controller in the iOS 27 simulator.
 
-let alertController = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
-alertController.perform(selector, with: headerContentViewController)
-alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in})
-
-present(alertController, animated: true)
-```
+> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_headerContentViewController` may be removed at any time.
 
 ## Example
 
-Here is a full example of this implementation:
+Use `ViewController` as your root view controller. Tap the button to display a calendar in an action sheet.
+
 ```swift
 import UIKit
 

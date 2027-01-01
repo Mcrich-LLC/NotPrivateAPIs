@@ -1,41 +1,30 @@
-# \_actionWithContentViewController(\_:style:handler:)
+# ``UIAlertAction/_action(withContentViewController:style:handler:)``
 
 @Metadata {
-    @TitleHeading("Instance Method")
+    @TitleHeading("Type Method")
     @PageColor(red)
 }
 
-Create a custom `UIAlertAction` with an embedded view controller.
+Creates an alert action that displays a view controller.
+
+- Parameter contentViewController: The view controller to display in the action.
+- Parameter style: The style of the action.
+- Parameter handler: A block to run when a person selects the action, or `nil`.
+- Returns: A new alert action.
 
 ## Overview
 
-`_actionWithContentViewController(_:style:handler:)` is a private initializer on `UIAlertAction` that allows you to embed a full `UIViewController` as the visual content of an alert action.
+Use this method to place a custom control or view among the actions of an alert. For example, the action below displays a star rating above the standard buttons.
 
-This method enables rich, interactive components (e.g. toggles, image views, or multi-line descriptions) to be inserted into the alert’s action stack. The embedded content behaves similarly to standard actions but without a text label, offering full visual customization within the bounds of the system alert.
+![An alert with a star rating above its actions](_actionWithContentViewController-Image)
 
-> Warning: It is unknown when `_actionWithContentViewController(_:style:handler:)` was introduced and exactly which operating systems/versions support it. Testing is required before release into production and this method may be removed in the future.
+Give the view controller's view a height with a constraint, and add the action with `addAction(_:)`. The new action has no title. The Objective-C selector is `_actionWithContentViewController:style:handler:`.
 
-![An example of this UI](_actionWithContentViewController-Image)
-## Method
-
-After adding the following extension, you can just call `UIAlertAction.action` to create this new type of action.
-```swift
-extension UIAlertAction {
-    static func action(contentViewController: UIViewController, style: Style, handler: Handler? = nil) -> UIAlertAction? {
-        let selector = NSSelectorFromString("_actionWithContentViewController:style:handler:")
-        guard responds(to: selector) else { return nil }
-        let implementation = method(for: selector)
-        let method = unsafeBitCast(implementation, to: ActionWithContentViewControllerStyleHandler.self)
-        return method(UIAlertAction.self, selector, contentViewController, style, handler)
-    }
-    private typealias ActionWithContentViewControllerStyleHandler = @convention(c) (NSObject.Type, Selector, UIViewController, Style, Handler?) -> UIAlertAction
-    typealias Handler = @convention(block) (UIAlertAction) -> Void
-}
-```
-
-> Note: You must still add the action to a `UIAlertController` via `addAction(_:)`. The embedded view controller’s view must also have its height explicitly defined via Auto Layout.
+> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_action(withContentViewController:style:handler:)` may be removed at any time.
 
 ## Example
+
+Replace `RatingViewController` with your own view controller.
 
 ```swift
 import UIKit
@@ -70,7 +59,7 @@ class ViewController: UIViewController {
 }
 ```
 
-> Important: For simplicity, in the example above, we are force unwrapping the result of the call to `UIAlertAction.action(contentViewController:style:handler:)` - this is an awful idea. If you're going to use this in production apps, safely unwrap the optional value as, in the future, the API may change or be removed entirely, causing a crash.
+The example force unwraps the action to keep the code short. In production, unwrap it safely, because the method can return `nil` if Apple removes it.
 
 ## Credits
 

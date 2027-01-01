@@ -1,40 +1,30 @@
-# UICustomViewMenuElement 
-Include a custom element in your `UIMenu`
+# ``UICustomViewMenuElement``
 
 @Metadata {
     @TitleHeading("Class")
     @PageColor(blue)
 }
 
+A menu element that displays a custom view.
+
 ## Overview
 
-UICustomViewMenuElement is a class that inherits from UIMenuElement and lets you initialise a menu item with a custom content view.
+`UICustomViewMenuElement` places your own view in a menu beside standard actions. For example, a menu can start with a contact card that shows a photo and a name. ChatKit uses this kind of element in Messages.
 
-It's used in frameworks like ChatKit for the Messages app. 
+![A menu with a contact card above its actions](UICustomViewMenuElement-Image)
 
-> Warning: It is unknown when `UICustomViewMenuElement` was added to `UIMenu` and exactly which operating systems/versions support it. Testing is required before release into production and these properties may be removed in the future.
+Create the element with ``UICustomViewMenuElement/init(viewProvider:)`` and return a view that sets its height with constraints. Set ``UICustomViewMenuElement/primaryActionHandler`` to run code when a person selects the element. Add the element to the `children` of a `UIMenu`.
 
-![An example of this UI](UICustomViewMenuElement-Image)
+> Tip: If you only need a title, a subtitle, and an image, use a public [UIAction](https://developer.apple.com/documentation/uikit/uiaction).
 
-## Method
+> Warning: Availability is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and `UICustomViewMenuElement` may be removed at any time.
 
-We can use this code to build our `UICustomViewMenuElement`:
-```swift
-let UICustomViewMenuElement = NSClassFromString("UICustomViewMenuElement") as! NSObject.Type
-let elementWithViewProviderSelector = NSSelectorFromString("elementWithViewProvider:")
-let elementWithViewProviderBlock: @convention(block) (UIMenuElement) -> UIView = { _ in return CustomContentView() }
-let customViewMenuElement = UICustomViewMenuElement
-    .perform(elementWithViewProviderSelector, with: elementWithViewProviderBlock)
-    .takeUnretainedValue() as! UIMenuElement
-
-let primaryActionHandlerSelector = NSSelectorFromString("setPrimaryActionHandler:")
-let primaryActionHandlerBlock: @convention(block) (UIMenuElement) -> Void = { _ in print("Hello, World!") }
-customViewMenuElement.perform(primaryActionHandlerSelector, with: primaryActionHandlerBlock)
-```
+The Swift declarations describe the private Objective-C API in Swift terms. UIKit does not expose these symbols through its public Swift module.
 
 ## Example
 
-Here is a full example of this implementation:
+Use `ViewController` as the root of a navigation controller, and add an image named `avatar` to your asset catalog. Tap the Edit button to open the menu.
+
 ```swift
 import UIKit
 
@@ -130,3 +120,15 @@ class CustomContentView: UICollectionReusableView {
 ## Credits
 
  - [Seb Vidal](https://x.com/SebJVidal)
+
+## Topics
+
+### Creating an element
+
+- ``UICustomViewMenuElement/init(viewProvider:)``
+
+### Content and behavior
+
+- ``UICustomViewMenuElement/viewProvider``
+- ``UICustomViewMenuElement/contentView``
+- ``UICustomViewMenuElement/primaryActionHandler``

@@ -1,27 +1,33 @@
-# contentViewController
+# ``UIAlertController/contentViewController``
 
 @Metadata {
     @TitleHeading("Instance Property")
     @PageColor(green)
 }
 
-Embed a custom view controller inside a `UIAlertController`.
+A view controller displayed between the message and the actions.
 
 ## Overview
 
-`contentViewController` is a private property of `UIAlertController` that allows you to insert your own `UIViewController` inside the alert's main content area, beneath the title and message.
+Set this property before presenting the alert to show your own content below the title and message. For example, display an image, a map, or a custom control that gives context for the actions.
 
-This property is used internally by Apple in various system alerts, such as permission sheets with embedded maps. Using this property enables similar custom views inside alerts, such as images, custom layout views, or complex controls.
+![An alert with a custom view below its message](contentViewController-Image)
 
-> Warning: It is unknown when `contentViewController` was added to `UIAlertController` and exactly which operating systems/versions support it. Testing is required before release into production and `contentViewController` may be removed in the future.
+Give the view controller's view a height with a constraint or `preferredContentSize`. The alert sets the width.
 
-![An example of this UI](contentViewController-Image)
+## Default Value
 
-## Method
+`nil` on a new alert controller in the iOS 27 simulator.
 
-You can access `contentViewController` through Swift’s key-value coding interface:
+> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `contentViewController` may be removed at any time.
+
+## Example
+
+Replace `ContentViewController` with your own view controller. The alert keeps its standard appearance if the setter is unavailable.
 
 ```swift
+import UIKit
+
 extension UIAlertController {
     var contentViewController: UIViewController? {
         get {
@@ -36,15 +42,7 @@ extension UIAlertController {
         }
     }
 }
-```
 
-This dynamic property wrapper allows you to safely interact with the undocumented `contentViewController` property at runtime.
-
-## Example
-
-This example demonstrates embedding a custom image view controller inside a `UIAlertController`:
-
-```swift
 class ViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
@@ -57,12 +55,6 @@ class ViewController: UIViewController {
     }
 }
 ```
-
-This displays a simple alert with a bold system image embedded under the title/message content area.
-
-## Notes
-
-- `UIAlertController` will layout the embedded content automatically, but constraints should be carefully considered.
 
 ## Credits
 

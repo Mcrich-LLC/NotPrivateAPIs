@@ -1,23 +1,29 @@
-# \_separatedHeaderContentViewController(\_:)
+# ``UIAlertController/_separatedHeaderContentViewController``
 
 @Metadata {
-    @TitleHeading("Instance Method")
-    @PageColor(red)
+    @TitleHeading("Instance Property")
+    @PageColor(green)
 }
 
-Use a separate view controller as a custom header for your alert content.
+A view controller displayed above the alert as a separate header.
 
 ## Overview
 
-`_separatedHeaderContentViewController(_:)` is a private property of `UIAlertController` that allows you to assign a custom `UIViewController` to act as a header above the alert's main content.
+Set this property before presenting the alert to show your own content above the title in a separate rounded shape. Use ``UIAlertController/_headerContentViewController`` for a header that is part of the alert's background.
 
-Unlike the public `setValue(_:forKey:)` approach for modifying `title` and `message`, this API lets you embed fully custom layouts — including images, labels, or any UIKit view — above the system alert buttons and actions, without needing to subclass or reimplement the entire alert.
+![An alert with a separate custom header](_separatedHeaderContentViewController-Image)
 
-> Warning: It is unknown when `_separatedHeaderContentViewController(_:)` was introduced and exactly which operating systems/versions support it. Testing is required before release into production and this property may be removed in the future.
+Give the view controller's view a height with a constraint or `preferredContentSize`. The alert sets the width. The Objective-C setter is `_setSeparatedHeaderContentViewController:`.
 
-![An example of this UI](_separatedHeaderContentViewController-Image)
+## Default Value
+
+`nil` on a new alert controller in the iOS 27 simulator.
+
+> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_separatedHeaderContentViewController` may be removed at any time.
 
 ## Example
+
+Replace `SeparatedHeaderContentViewController` with your own view controller. The alert keeps its standard appearance if the setter is unavailable.
 
 ```swift
 import UIKit
@@ -49,12 +55,6 @@ class ViewController: UIViewController {
     }
 }
 ```
-
-## Notes
-
-- `UIAlertController` still performs internal layout of this custom view controller.
-- The height of the header must be explicitly set via constraints.
-- Best results are seen with `.alert` style rather than `.actionSheet`.
 
 ## Credits
 
