@@ -15,6 +15,10 @@ Check what each researcher post actually demonstrates. Related posts may describ
 
 Check public API alternatives mentioned by the source or user. Distinguish when an API became available from when an Apple app adopted it. Attribute researcher observations that have not been independently verified.
 
+## API reference and version history
+
+Keep the behavior-first overview and examples, and add a reference for the API. Compare the relevant versioned runtime headers, not just the class or the latest researcher post. Record exact declarations, parameter and return types, property mutability and verified defaults. Create separate linked reference pages for meaningful initializers, methods, and properties. Include changes to signatures or parameters over time and use `@Available` when supported by evidence. Cite the source headers and distinguish the earliest observed declaration from the introduction date. Mark behavior that has not been verified rather than inferring it from a selector name.
+
 ## Writing style
 
 - **No semicolons in prose.** Use separate sentences or rewrite with a natural connection. Do not mechanically substitute punctuation and leave an awkward transition.

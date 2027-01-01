@@ -34,6 +34,8 @@ This file serves as a reference for contributing to the NotPrivateAPIs DocC bund
   ```
 - **Short Description**: Provide a brief, one-line summary directly below the `@Metadata` block.
 - **Overview**: A `## Overview` section detailing the API's purpose, background, and typical usage.
+- **API Reference**: Include a `## Declaration` with the exact signature or property declaration. When an Objective-C SPI is not imported into Swift, provide the equivalent Swift signature and the Objective-C selector or declaration. Document initializer and method parameters and return values, property types and mutability, verified defaults, and constraints. Keep the overview and examples alongside the reference.
+- **Availability and Version History**: Compare versioned headers to identify when the class, methods, properties, signatures, and parameters first appear or change. Use `@Available` where supported by the evidence, link pinned headers, and distinguish earliest observed declarations from confirmed introductions and behavior.
 - **Warnings**: For private/internal APIs, include a GitHub-style blockquote warning such as: `> Warning: It is unknown when [API] was added... Testing is required...`
   ```markdown
   > Warning: It is unknown when `_setHeaderContentViewController(_:)` was added to `UIAlertController` and exactly which operating systems/versions support it. Testing is required before release into production and `_setHeaderContentViewController(_:)` may be removed in the future.
