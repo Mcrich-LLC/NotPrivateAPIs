@@ -13,4 +13,4 @@ Set ``_UISheetAnimationController/sourceFrame`` or ``_UISheetAnimationController
 
 A new controller reports a transition duration of 0.4 seconds in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `init()` may be removed at any time.
+> Warning: It is unknown when `init()` will change or be removed. Test it on each version you support before using it in production.

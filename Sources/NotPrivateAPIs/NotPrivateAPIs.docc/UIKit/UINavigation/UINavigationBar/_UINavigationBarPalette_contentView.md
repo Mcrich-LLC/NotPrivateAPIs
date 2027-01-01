@@ -11,4 +11,4 @@ The view displayed in the palette.
 
 Supply this view with ``_UINavigationBarPalette/init(contentView:)``. The palette resizes it to fill the available width and height.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `contentView` may be removed at any time.
+> Warning: It is unknown when `contentView` will change or be removed. Test it on each version you support before using it in production.

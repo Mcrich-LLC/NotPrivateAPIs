@@ -31,4 +31,4 @@ if ([cls instancesRespondToSelector:@selector(initWithSourceView:)]) {
 
 The class example shows how to initialize without this selector from Swift.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `init(sourceView:)` may be removed at any time.
+> Warning: It is unknown when `init(sourceView:)` will change or be removed. Test it on each version you support before using it in production.

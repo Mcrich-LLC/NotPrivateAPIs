@@ -15,4 +15,4 @@ Creates an alert action that displays a view controller, without a handler.
 
 The Objective-C selector is `_actionWithContentViewController:style:`. Use ``UIAlertAction/_action(withContentViewController:style:handler:)`` to run code when a person selects the action.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_action(withContentViewController:style:)` may be removed at any time.
+> Warning: It is unknown when `_action(withContentViewController:style:)` will change or be removed. Test it on each version you support before using it in production.

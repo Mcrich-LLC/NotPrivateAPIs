@@ -11,4 +11,4 @@ The context of the current transition.
 
 The animation controller holds a weak reference to the context UIKit supplies for the transition. You do not need to set it when you return the animation controller from a transitioning delegate.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `transitionContext` may be removed at any time.
+> Warning: It is unknown when `transitionContext` will change or be removed. Test it on each version you support before using it in production.

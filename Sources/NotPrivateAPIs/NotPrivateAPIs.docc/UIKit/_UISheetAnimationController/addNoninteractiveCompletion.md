@@ -13,4 +13,4 @@ Adds a block that runs when the sheet transition finishes.
 
 Use this method to restore or remove views that you changed for the transition. For example, show the docked view again after the sheet collapses into it. Add the block before the transition starts.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `addNoninteractiveCompletion(_:)` may be removed at any time.
+> Warning: It is unknown when `addNoninteractiveCompletion(_:)` will change or be removed. Test it on each version you support before using it in production.

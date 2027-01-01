@@ -20,7 +20,7 @@ The result block receives a Boolean value and an error, unlike the completion ha
 
 > Tip: The public [setAlternateIconName(_:completionHandler:)](https://developer.apple.com/documentation/uikit/uiapplication/setalternateiconname%28_:completionhandler:%29) method also changes the icon, and it does not depend on a private selector.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `setAlternateIconName(_:withResult:)` may be removed at any time.
+> Warning: It is unknown when `setAlternateIconName(_:withResult:)` will change or be removed. Test it on each version you support before using it in production.
 
 ## Example
 

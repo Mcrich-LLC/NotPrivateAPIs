@@ -13,7 +13,7 @@ Use an action to add a button to an alert. Create it with a title, a style, and 
 
 The private ``UIAlertAction/_action(withContentViewController:style:handler:)`` method creates an action that displays a view controller instead of a title.
 
-> Warning: Availability of the private members is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and the private members may be removed at any time.
+> Warning: It is unknown when the private members will change or be removed. Test them on each version you support before using them in production. The minimum versions come from the earliest runtime headers checked, so the members may also exist in earlier versions or on other platforms.
 
 The Swift declarations describe the private Objective-C API in Swift terms. UIKit does not expose these symbols through its public Swift module.
 

@@ -17,7 +17,7 @@ For example, an attachment of `1` and an alignment of `8` place the accessory ab
 
 All fields are `0` on a newly initialized accessory in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `anchor` may be removed at any time.
+> Warning: It is unknown when `anchor` will change or be removed. Test it on each version you support before using it in production.
 
 ## Credits
 

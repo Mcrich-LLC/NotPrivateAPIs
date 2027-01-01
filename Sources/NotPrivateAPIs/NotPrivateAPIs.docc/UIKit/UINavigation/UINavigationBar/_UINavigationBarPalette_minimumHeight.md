@@ -15,4 +15,4 @@ The effect of changing this value has not been verified. Use ``_UINavigationBarP
 
 `-1` on a newly initialized palette in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `minimumHeight` may be removed at any time.
+> Warning: It is unknown when `minimumHeight` will change or be removed. Test it on each version you support before using it in production.

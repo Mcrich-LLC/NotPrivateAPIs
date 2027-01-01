@@ -15,4 +15,4 @@ Set the height of the content view's frame before creating the palette. The pale
 
 The Objective-C selector is `initWithContentView:`. The ``_UINavigationBarPalette`` example shows how to call it from Swift.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `init(contentView:)` may be removed at any time.
+> Warning: It is unknown when `init(contentView:)` will change or be removed. Test it on each version you support before using it in production.

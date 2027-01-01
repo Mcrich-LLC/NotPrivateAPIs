@@ -35,7 +35,7 @@ The runtime headers declare `edge` as an unsigned 64-bit integer. Its values mat
 
 > Tip: If you only need the standard animation, use the public `setNavigationBarHidden(_:animated:)` method.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_setNavigationBarHidden(_:edge:duration:)` may be removed at any time.
+> Warning: It is unknown when `_setNavigationBarHidden(_:edge:duration:)` will change or be removed. Test it on each version you support before using it in production.
 
 ## Example
 

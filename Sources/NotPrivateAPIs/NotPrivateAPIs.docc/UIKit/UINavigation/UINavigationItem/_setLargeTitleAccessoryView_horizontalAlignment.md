@@ -21,4 +21,4 @@ Use this method to move the accessory away from the trailing edge. The horizonta
 
 See ``UINavigationItem/_largeTitleAccessoryView`` for an example of an accessory.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_setLargeTitleAccessoryView(_:alignToBaseline:horizontalAlignment:)` may be removed at any time.
+> Warning: It is unknown when `_setLargeTitleAccessoryView(_:alignToBaseline:horizontalAlignment:)` will change or be removed. Test it on each version you support before using it in production.

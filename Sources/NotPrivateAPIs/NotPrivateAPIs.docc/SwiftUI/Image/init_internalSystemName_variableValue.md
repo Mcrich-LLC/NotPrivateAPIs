@@ -16,4 +16,4 @@ Use this initializer for symbols that change their appearance with a value, such
 
 > Tip: For public symbols, use [init(systemName:variableValue:)](https://developer.apple.com/documentation/swiftui/image/init%28systemname:variablevalue:%29).
 
-> Warning: This API is not documented by Apple. Testing is required before production use, and `init(_internalSystemName:variableValue:)` may be removed at any time.
+> Warning: This API is not documented by Apple. It is unknown when `init(_internalSystemName:variableValue:)` will change or be removed. Test it on each version you support before using it in production.

@@ -13,4 +13,4 @@ The meaning of each value has not been verified.
 
 > Tip: To tell an iPhone from an iPad, use the public [userInterfaceIdiom](https://developer.apple.com/documentation/uikit/uidevice/userinterfaceidiom) property.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `type` may be removed at any time.
+> Warning: It is unknown when `type` will change or be removed. Test it on each version you support before using it in production.

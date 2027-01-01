@@ -15,4 +15,4 @@ The coordinate space of the point and the effect of changing it have not been ve
 
 `(0, 0)` on a newly initialized animation controller in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `attachmentPoint` may be removed at any time.
+> Warning: It is unknown when `attachmentPoint` will change or be removed. Test it on each version you support before using it in production.

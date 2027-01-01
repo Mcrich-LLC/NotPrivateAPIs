@@ -15,4 +15,4 @@ This flag is separate from ``_UIPortalView/forwardsClientHitTestingToSourceView`
 
 `false` on a newly initialized portal in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `allowsHitTesting` may be removed at any time.
+> Warning: It is unknown when `allowsHitTesting` will change or be removed. Test it on each version you support before using it in production.

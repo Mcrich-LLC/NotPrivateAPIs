@@ -17,4 +17,4 @@ Set the property with ``UINavigationItem/_setBottomPalette(_:)``. See ``_UINavig
 
 `nil` on a newly initialized navigation item in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_bottomPalette` may be removed at any time.
+> Warning: It is unknown when `_bottomPalette` will change or be removed. Test it on each version you support before using it in production.

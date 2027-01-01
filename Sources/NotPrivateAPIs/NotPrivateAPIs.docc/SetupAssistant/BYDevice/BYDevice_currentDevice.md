@@ -15,4 +15,4 @@ Load the SetupAssistant framework before you call this method. The ``BYDevice`` 
 
 The Objective-C selector is `currentDevice`.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `current()` may be removed at any time.
+> Warning: It is unknown when `current()` will change or be removed. Test it on each version you support before using it in production.

@@ -19,4 +19,4 @@ Use this method for symbols that change their appearance with a value, such as a
 
 > Tip: For public symbols, use [init(systemName:variableValue:configuration:)](https://developer.apple.com/documentation/uikit/uiimage/init%28systemname:variablevalue:configuration:%29).
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_systemImageNamed(_:variableValue:with:allowPrivate:)` may be removed at any time.
+> Warning: It is unknown when `_systemImageNamed(_:variableValue:with:allowPrivate:)` will change or be removed. Test it on each version you support before using it in production.

@@ -13,4 +13,4 @@ Returns the custom accent color of the app.
 
 Use ``NSApplication/_setAccentColor(_:)`` to change the color.
 
-> Warning: It is unknown exactly which macOS versions support this API. Testing is required before production use, and `_accentColor()` may be removed at any time.
+> Warning: It is unknown when `_accentColor()` will change or be removed. Test it on each version you support before using it in production.

@@ -17,4 +17,4 @@ The iOS 13.2 and iOS 13.3 runtime headers declare this property as `int`. Later 
 
 `0` on a newly initialized accessory in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `trackingAxis` may be removed at any time.
+> Warning: It is unknown when `trackingAxis` will change or be removed. Test it on each version you support before using it in production.

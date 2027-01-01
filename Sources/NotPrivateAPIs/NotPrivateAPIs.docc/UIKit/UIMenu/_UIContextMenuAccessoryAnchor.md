@@ -13,7 +13,7 @@ Set ``_UIContextMenuAccessoryView/anchor`` to choose the edge and the alignment 
 
 The runtime headers show this C structure without a name. The type name used here describes its purpose, and the field names come from [Seb Vidal's description](https://sebvidal.com/blog/accessorise-your-context-menu-interactions/). To use the structure in your own code, declare a structure with the same fields in the same order, as shown in the ``_UIContextMenuAccessoryView`` example.
 
-> Warning: Availability is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and `_UIContextMenuAccessoryAnchor` may be removed at any time.
+> Warning: It is unknown when `_UIContextMenuAccessoryAnchor` will change or be removed. Test it on each version you support before using it in production. The minimum version comes from the earliest runtime header checked, so this API may also exist in earlier versions or on other platforms.
 
 ## Topics
 

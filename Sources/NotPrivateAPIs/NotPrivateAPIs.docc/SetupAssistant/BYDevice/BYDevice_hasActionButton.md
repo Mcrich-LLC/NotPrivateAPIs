@@ -11,4 +11,4 @@ Indicates whether the device has an Action button.
 
 Read this property with the function in the ``BYDevice`` example.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `hasActionButton` may be removed at any time.
+> Warning: It is unknown when `hasActionButton` will change or be removed. Test it on each version you support before using it in production.
