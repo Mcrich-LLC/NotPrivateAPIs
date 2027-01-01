@@ -5,21 +5,21 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-API_AVAILABLE(ios(12.0))
+API_AVAILABLE(ios(11.0))
 @interface _UIPortalView : UIView
 
 - (id)initWithFrame:(CGRect)frame API_AVAILABLE(ios(13.0));
 - (id)initWithSourceView:(id)sourceView API_AVAILABLE(ios(13.4));
 
-@property (nonatomic, weak) UIView * _Nullable sourceView API_AVAILABLE(ios(12.0));
-@property (nonatomic) BOOL matchesPosition API_AVAILABLE(ios(12.0));
-@property (nonatomic) BOOL matchesTransform API_AVAILABLE(ios(12.0));
-@property (nonatomic) BOOL matchesAlpha API_AVAILABLE(ios(12.0));
-@property (nonatomic) BOOL hidesSourceView API_AVAILABLE(ios(12.0));
+@property (nonatomic, weak) UIView * _Nullable sourceView API_AVAILABLE(ios(11.0));
+@property (nonatomic) BOOL matchesPosition API_AVAILABLE(ios(11.0));
+@property (nonatomic) BOOL matchesTransform API_AVAILABLE(ios(11.0));
+@property (nonatomic) BOOL matchesAlpha API_AVAILABLE(ios(11.0));
+@property (nonatomic) BOOL hidesSourceView API_AVAILABLE(ios(11.0));
 @property (nonatomic) double sourceViewAlphaScale API_AVAILABLE(ios(26.0));
 @property (nonatomic) BOOL hidesSourceLayerInOtherPortals API_AVAILABLE(ios(26.0));
 @property (nonatomic) BOOL allowsBackdropGroups API_AVAILABLE(ios(12.0));
-@property (nonatomic, readonly) CAPortalLayer *portalLayer API_AVAILABLE(ios(12.0));
+@property (nonatomic, readonly) CAPortalLayer *portalLayer API_AVAILABLE(ios(11.0));
 @property (nonatomic, copy) NSString * _Nullable name API_AVAILABLE(ios(13.4));
 
 @property (nonatomic) BOOL allowsHitTesting API_AVAILABLE(ios(13.0));
