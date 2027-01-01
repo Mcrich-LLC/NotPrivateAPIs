@@ -20,10 +20,10 @@ The primary way to contribute is by adding documentation for undocumented or pri
 
 1. **Verify the API:** Ensure that the private API functions as expected. Note any OS version requirements or specific behaviors.
 2. **Follow the Style Guide:** We have a specific styling format for our DocC bundle. Please refer to [StyleGuide.md](StyleGuide.md) for the **DocC Documentation Style Guide**. This includes:
-   - Proper folder organization (`Framework/Class/Method`).
-   - Adding required `@Metadata` (including the precise `@PageColor` and `@TitleHeading`).
-   - Maintaining the warning blocks acknowledging the risks of using private APIs.
-   - Providing concrete code `<Examples>` and crediting the original researcher.
+   - Native API reference pages with Swift and Objective-C language representations where applicable, using the symbol graphs and DocC availability metadata.
+   - Proper framework and type organization, shared documentation extensions, and required page metadata.
+   - Behavior-focused overviews, practical examples, warnings and researcher credits.
+   - Header evidence and verification of the declarations, language variants, availability, and media.
 3. **Link Your Pages:** Make sure any new method, property, or initializer pages are linked in their parent class/struct file under the `## Topics` section. This ensures that it properly renders in the DocC documentation.
 
 ### Pull Request Process
