@@ -56,6 +56,24 @@ API_AVAILABLE(ios(12.0))
 - Add availability attributes to each type and member based on its own header evidence.
 - Prefer the Swift spelling produced by the Swift importer. Use `NS_SWIFT_NAME` only when an explicit mapping is needed, such as preserving an existing reference's Swift property name.
 
+For private members of a class that the public SDK declares, add a category named `NotPrivateAPIs` in `ClassName+Private.h`. Put it in the folder of the framework that declares the class. For example:
+
+```objc
+#import <UIKit/UIKit.h>
+
+API_AVAILABLE(ios(8.0), macCatalyst(13.1), tvos(9.0), visionos(1.0))
+@interface UIAlertController (NotPrivateAPIs)
+
+@property (nonatomic, retain) UIViewController * _Nullable contentViewController API_AVAILABLE(ios(8.0));
+
+@end
+```
+
+- The generator takes the class declaration from the SDK, so the class gets its own reference page next to its private members.
+- Use the `API_AVAILABLE` line above the category for the public availability of the class. Give each private member its own availability.
+- Keep the `+Private` suffix. A header with the same name as the SDK's header would replace it during generation.
+- Leave the category empty if the page of a public class only groups related private types.
+
 For Swift-only APIs, declare the API in `APIInterfaces/<sdk>/NotPrivateAPIs.swiftinterface`. Use one interface per SDK. Import the required public frameworks and write the actual declaration, without method bodies or placeholder implementations. Include the Swift interface format and module flags. For example:
 
 ```swift

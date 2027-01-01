@@ -23,6 +23,12 @@ PREFIX = "NPADocCPrivate"
 # Clang's ExtractAPI omits reserved identifiers. Alias them in a temporary
 # header copy only, then restore the real names in the compiler's graph.
 PRIVATE_IDENTIFIER = re.compile(r"\b_(?!Nullable\b|Nonnull\b|Null_unspecified\b|Null_resettable\b)[A-Za-z]\w*")
+# A category documents private members of a class that the public SDK declares.
+# The extractors only report the SDK's own platform, so an API_AVAILABLE line
+# above the category supplies the availability of the class on every platform.
+CATEGORY = re.compile(r"^(?:API_AVAILABLE\((.+)\)\n)?@interface\s+(\w+)\s*\(", re.MULTILINE)
+PLATFORM = re.compile(r"(\w+)\((\d+)(?:\.(\d+))?(?:\.(\d+))?\)")
+DOMAINS = {domain.lower(): domain for domain in ("iOS", "macOS", "macCatalyst", "tvOS", "visionOS", "watchOS")}
 
 
 def run(*args):
@@ -49,6 +55,70 @@ def availability(symbol):
         }
         for item in symbol.get("availability", [])
     }
+
+
+def public_type_graphs(sdk, sdk_path, source, headers, work):
+    """Return the SDK's own Swift and Objective-C declarations of the classes that categories extend."""
+    extended = {}
+    for header in headers:
+        for platforms, name in CATEGORY.findall((source / header).read_text()):
+            extended.setdefault(header.parts[0], {})[name] = [
+                {"domain": DOMAINS[platform.lower()],
+                 "introduced": dict(zip(("major", "minor", "patch"), (int(part or 0) for part in version)))}
+                for platform, *version in PLATFORM.findall(platforms)
+            ]
+
+    graphs = {"swift": {"symbols": [], "relationships": []}, "occ": {"symbols": [], "relationships": []}}
+    for framework, names in extended.items():
+        output = work / "sdk" / framework
+        output.mkdir(parents=True)
+        run("xcrun", "swift-symbolgraph-extract", "-module-name", framework, "-target", TARGETS[sdk],
+            "-sdk", sdk_path, "-module-cache-path", str(work / "cache"), "-minimum-access-level", "public",
+            "-skip-synthesized-members", "-skip-inherited-docs", "-output-dir", str(output))
+        declaration = re.compile(rf"^\s*@interface\s+(?:{'|'.join(sorted(names))})\s*[:<]", re.MULTILINE)
+        sdk_headers = Path(sdk_path, "System/Library/Frameworks", f"{framework}.framework", "Headers")
+        declaring = [path for path in sorted(sdk_headers.glob("*.h")) if declaration.search(path.read_text(errors="replace"))]
+        run("xcrun", "clang", "-extract-api", "-x", "objective-c-header", "-target", TARGETS[sdk],
+            "-isysroot", sdk_path, "-fmodules", f"-fmodules-cache-path={work / 'cache'}",
+            f"--product-name={framework}", *map(str, declaring), "-o", str(output / "occ.json"))
+
+        identifiers = {f"c:objc(cs){name}" for name in names}
+        for language, path in (("swift", output / f"{framework}.symbols.json"), ("occ", output / "occ.json")):
+            graph = read_graph(path)
+            symbols = [symbol for symbol in graph["symbols"] if symbol["identifier"]["precise"] in identifiers]
+            missing = identifiers - {symbol["identifier"]["precise"] for symbol in symbols}
+            if missing:
+                raise ValueError(f"{sdk}: {framework} does not declare {missing}")
+            for symbol in symbols:
+                # The catalog supplies the documentation for these pages.
+                symbol.pop("docComment", None)
+                symbol["availability"] = names[symbol["identifier"]["precise"].split(")", 1)[1]] or symbol.get("availability", [])
+            graphs[language]["symbols"] += symbols
+            graphs[language]["relationships"] += [
+                relation for relation in graph["relationships"]
+                if relation["source"] in identifiers and (
+                    relation["kind"] == "inheritsFrom"
+                    or relation["kind"] == "memberOf" and relation["target"] in identifiers)
+            ]
+    return graphs
+
+
+def merge_extensions(directory, public_types, restore_names=False):
+    """Combine the module's graph with its categories' graphs and the classes that they extend."""
+    graph = read_graph(directory / GRAPH, restore_names)
+    for path in sorted(directory.glob(f"{MODULE}@*.symbols.json")):
+        extension = read_graph(path, restore_names)
+        for key in ("symbols", "relationships"):
+            graph[key] += extension[key]
+        path.unlink()
+    for key in ("symbols", "relationships"):
+        graph[key] += public_types[key]
+    # Swift adds initializers to imported C structures that have no Objective-C counterpart.
+    synthesized = {symbol["identifier"]["precise"] for symbol in graph["symbols"]
+                   if not symbol["identifier"]["precise"].startswith("c:")}
+    graph["symbols"] = [symbol for symbol in graph["symbols"] if symbol["identifier"]["precise"] not in synthesized]
+    graph["relationships"] = [relation for relation in graph["relationships"] if relation["source"] not in synthesized]
+    return graph
 
 
 def generate(sdk, source, work, destination):
@@ -91,10 +161,11 @@ def generate(sdk, source, work, destination):
         "-isysroot", sdk_path, "-fmodules", f"-fmodules-cache-path={work / 'cache'}",
         f"--product-name={MODULE}", "-I", str(clang_include),
         *[str(clang_include / header) for header in headers],
-        "-o", str(destination / "occ" / GRAPH))
+        "--emit-extension-symbol-graphs", f"--symbol-graph-dir={destination / 'occ'}")
 
-    swift = read_graph(destination / "swift" / GRAPH)
-    occ = read_graph(destination / "occ" / GRAPH, restore_names=True)
+    public_types = public_type_graphs(sdk, sdk_path, source, headers, work)
+    swift = merge_extensions(destination / "swift", public_types["swift"])
+    occ = merge_extensions(destination / "occ", public_types["occ"], restore_names=True)
     swift_symbols = {symbol["identifier"]["precise"]: symbol for symbol in swift["symbols"]}
     occ_symbols = {symbol["identifier"]["precise"]: symbol for symbol in occ["symbols"]}
     if not swift_symbols or swift_symbols.keys() != occ_symbols.keys():
