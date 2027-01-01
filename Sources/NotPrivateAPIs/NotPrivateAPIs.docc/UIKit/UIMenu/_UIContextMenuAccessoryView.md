@@ -27,68 +27,65 @@ The Swift declarations describe the private Objective-C API in Swift terms. UIKi
 
 ## Example
 
-The anchor is a C structure, so this example uses Objective-C. Touch and hold the blue view to open a menu with an accessory above it.
+Use `AccessoryMenuController` as your root view controller. Touch and hold the blue view to open a menu with an accessory above it. The menu opens without the accessory if the class or a selector is unavailable.
 
-```objc
-#import <UIKit/UIKit.h>
+Swift cannot call the setter for ``_UIContextMenuAccessoryView/anchor`` directly, because its parameter is a C structure that UIKit does not declare publicly. The example declares a Swift structure with the same fields in the same order, and sets it with key-value coding. The `objCType` string lists the types of the fields.
 
-typedef struct {
-    unsigned long attachment;
-    unsigned long alignment;
-    double attachmentOffset;
-    double alignmentOffset;
-    long gravity;
-} AccessoryAnchor;
+```swift
+import UIKit
 
-@interface UIView (ContextMenuAccessory)
-@property (nonatomic) unsigned long location;
-@property (nonatomic) AccessoryAnchor anchor;
-@end
-
-@interface AccessoryMenuController : UIViewController <UIContextMenuInteractionDelegate>
-@end
-
-@implementation AccessoryMenuController
-
-- (void)viewDidLoad {
-    [super viewDidLoad];
-    self.view.backgroundColor = UIColor.systemBackgroundColor;
-    UIView *message = [[UIView alloc] initWithFrame:CGRectMake(80, 300, 220, 80)];
-    message.backgroundColor = UIColor.systemBlueColor;
-    message.layer.cornerRadius = 20;
-    [message addInteraction:[[UIContextMenuInteraction alloc] initWithDelegate:self]];
-    [self.view addSubview:message];
+struct AccessoryAnchor {
+    var attachment: UInt = 0
+    var alignment: UInt = 0
+    var attachmentOffset: Double = 0
+    var alignmentOffset: Double = 0
+    var gravity: Int = 0
 }
 
-- (UIContextMenuConfiguration *)contextMenuInteraction:(UIContextMenuInteraction *)interaction
-                        configurationForMenuAtLocation:(CGPoint)location {
-    return [UIContextMenuConfiguration configurationWithIdentifier:nil
-                                                   previewProvider:nil
-                                                    actionProvider:^UIMenu *(NSArray<UIMenuElement *> *suggestedActions) {
-        UIAction *copy = [UIAction actionWithTitle:@"Copy"
-                                             image:[UIImage systemImageNamed:@"doc.on.doc"]
-                                        identifier:nil
-                                           handler:^(UIAction *action) {}];
-        return [UIMenu menuWithChildren:@[copy]];
-    }];
-}
+final class AccessoryMenuController: UIViewController, UIContextMenuInteractionDelegate {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .systemBackground
 
-- (NSArray *)_contextMenuInteraction:(UIContextMenuInteraction *)interaction
-  accessoriesForMenuWithConfiguration:(UIContextMenuConfiguration *)configuration {
-    Class accessoryClass = NSClassFromString(@"_UIContextMenuAccessoryView");
-    if (![accessoryClass instancesRespondToSelector:@selector(setLocation:)] ||
-        ![accessoryClass instancesRespondToSelector:@selector(setAnchor:)]) {
-        return @[];
+        let message = UIView(frame: CGRect(x: 80, y: 300, width: 220, height: 80))
+        message.backgroundColor = .systemBlue
+        message.layer.cornerRadius = 20
+        message.addInteraction(UIContextMenuInteraction(delegate: self))
+        view.addSubview(message)
     }
-    UIView *accessory = [[accessoryClass alloc] initWithFrame:CGRectMake(0, 0, 180, 50)];
-    accessory.backgroundColor = UIColor.systemPurpleColor;
-    accessory.layer.cornerRadius = 25;
-    accessory.location = 1;
-    accessory.anchor = (AccessoryAnchor){ .attachment = 1, .alignment = 8 };
-    return @[accessory];
-}
 
-@end
+    func contextMenuInteraction(
+        _ interaction: UIContextMenuInteraction,
+        configurationForMenuAtLocation location: CGPoint
+    ) -> UIContextMenuConfiguration? {
+        UIContextMenuConfiguration(actionProvider: { _ in
+            UIMenu(children: [
+                UIAction(title: "Copy", image: UIImage(systemName: "doc.on.doc")) { _ in }
+            ])
+        })
+    }
+
+    @objc(_contextMenuInteraction:accessoriesForMenuWithConfiguration:)
+    func contextMenuInteraction(
+        _ interaction: UIContextMenuInteraction,
+        accessoriesForMenuWith configuration: UIContextMenuConfiguration
+    ) -> [UIView] {
+        guard let accessoryClass = NSClassFromString("_UIContextMenuAccessoryView") as? UIView.Type,
+              accessoryClass.instancesRespond(to: NSSelectorFromString("setLocation:")),
+              accessoryClass.instancesRespond(to: NSSelectorFromString("setAnchor:")) else {
+            return []
+        }
+
+        let accessory = accessoryClass.init(frame: CGRect(x: 0, y: 0, width: 180, height: 50))
+        accessory.backgroundColor = .systemPurple
+        accessory.layer.cornerRadius = 25
+        accessory.setValue(1, forKey: "location")
+
+        var anchor = AccessoryAnchor(attachment: 1, alignment: 8)
+        accessory.setValue(NSValue(bytes: &anchor, objCType: "{?=QQddq}"), forKey: "anchor")
+        return [accessory]
+    }
+}
 ```
 
 ## Credits
