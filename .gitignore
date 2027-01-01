@@ -94,3 +94,6 @@ iOSInjectionProject/
 /Sources/NotPrivateApis/NotPrivateApis.docc/.docc-build
 Package.resolved
 /DocBuild
+
+# Generated DocC symbol graphs
+/Sources/NotPrivateAPIs/NotPrivateAPIs.docc/SymbolGraphs/
