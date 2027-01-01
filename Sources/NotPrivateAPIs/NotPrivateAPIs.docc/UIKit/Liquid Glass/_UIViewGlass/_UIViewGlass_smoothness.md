@@ -15,4 +15,4 @@ Set the value with this property or ``_UIViewGlass/init(variant:smoothness:)``. 
 
 `0` on a newly initialized glass object in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `smoothness` may be removed at any time.
+> Warning: It is unknown when `smoothness` will change or be removed. Test it on each version you support before using it in production.

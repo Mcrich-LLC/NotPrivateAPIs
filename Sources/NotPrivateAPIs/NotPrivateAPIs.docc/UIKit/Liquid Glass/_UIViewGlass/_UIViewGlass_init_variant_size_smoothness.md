@@ -17,4 +17,4 @@ The Objective-C selector is `initWithVariant:size:smoothness:`. Use ``_UIViewGla
 
 The property values you pass for size and smoothness are available from ``_UIViewGlass/size`` and ``_UIViewGlass/smoothness``.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `init(variant:size:smoothness:)` may be removed at any time.
+> Warning: It is unknown when `init(variant:size:smoothness:)` will change or be removed. Test it on each version you support before using it in production.

@@ -11,4 +11,4 @@ A flag for enabling the glass without Solarium.
 
 The setter is `_setEnabledWithoutSolarium:`. The exact effect has not been verified.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_enabledWithoutSolarium` may be removed at any time.
+> Warning: It is unknown when `_enabledWithoutSolarium` will change or be removed. Test it on each version you support before using it in production.

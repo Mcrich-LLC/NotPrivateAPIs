@@ -32,7 +32,7 @@ For an app that compares the variants, see [GlassVariants](https://github.com/Mc
 
 > Tip: If you only need regular or clear glass, use the public [init(style:)](https://developer.apple.com/documentation/uikit/uiglasseffect/init%28style:%29) initializer of `UIGlassEffect`.
 
-> Warning: Availability is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and `_UIViewGlass` may be removed at any time.
+> Warning: It is unknown when `_UIViewGlass` will change or be removed. Test it on each version you support before using it in production. The minimum version comes from the earliest runtime header checked, so this API may also exist in earlier versions or on other platforms.
 
 The Swift declarations describe the private Objective-C API in Swift terms. UIKit does not expose these symbols through its public Swift module.
 

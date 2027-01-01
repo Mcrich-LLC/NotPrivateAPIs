@@ -19,7 +19,7 @@ The presented view draws on top of this background, so use a clear or translucen
 
 `nil` on a sheet presentation controller in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_largeBackground` may be removed at any time.
+> Warning: It is unknown when `_largeBackground` will change or be removed. Test it on each version you support before using it in production.
 
 ## Example
 

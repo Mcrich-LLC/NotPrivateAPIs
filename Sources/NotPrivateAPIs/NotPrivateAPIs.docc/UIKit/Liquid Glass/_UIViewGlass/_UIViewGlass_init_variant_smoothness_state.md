@@ -15,4 +15,4 @@ Creates a glass object with a variant, smoothness, and state.
 
 The Objective-C selector is `initWithVariant:smoothness:state:`. Use ``_UIViewGlass/init(variant:)`` if you only need to choose a variant.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `init(variant:smoothness:state:)` may be removed at any time.
+> Warning: It is unknown when `init(variant:smoothness:state:)` will change or be removed. Test it on each version you support before using it in production.

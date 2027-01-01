@@ -17,4 +17,4 @@ Choose the variant when you create the object with ``_UIViewGlass/init(variant:)
 
 `0` on a newly initialized glass object in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `variant` may be removed at any time.
+> Warning: It is unknown when `variant` will change or be removed. Test it on each version you support before using it in production.

@@ -15,4 +15,4 @@ See ``_UILiquidLensView/liftedContentView`` for the related view. The meaning of
 
 `0` on a newly initialized lens in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `liftedContentMode` may be removed at any time.
+> Warning: It is unknown when `liftedContentMode` will change or be removed. Test it on each version you support before using it in production.

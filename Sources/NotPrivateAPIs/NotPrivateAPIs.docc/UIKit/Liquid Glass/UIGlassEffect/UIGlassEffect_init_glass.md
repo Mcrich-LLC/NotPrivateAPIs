@@ -17,7 +17,7 @@ Configure the glass before you create the effect. The ``_UIViewGlass`` example c
 
 > Tip: If you only need regular or clear glass, use the public [init(style:)](https://developer.apple.com/documentation/uikit/uiglasseffect/init%28style:%29) initializer.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `init(glass:)` may be removed at any time.
+> Warning: It is unknown when `init(glass:)` will change or be removed. Test it on each version you support before using it in production.
 
 ## Example
 

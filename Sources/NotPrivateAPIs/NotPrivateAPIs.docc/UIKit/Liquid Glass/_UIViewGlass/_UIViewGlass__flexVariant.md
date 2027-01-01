@@ -11,4 +11,4 @@ A value for the variant of flexible glass.
 
 The setter is `_setFlexVariant:`. See ``_UIViewGlass/flexible`` for the related flag. The meaning of each value has not been verified.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_flexVariant` may be removed at any time.
+> Warning: It is unknown when `_flexVariant` will change or be removed. Test it on each version you support before using it in production.

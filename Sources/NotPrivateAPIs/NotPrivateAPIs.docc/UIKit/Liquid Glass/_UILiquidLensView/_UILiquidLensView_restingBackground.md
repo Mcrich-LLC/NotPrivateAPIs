@@ -11,4 +11,4 @@ The background view of the resting lens.
 
 Supply your own view with ``_UILiquidLensView/init(restingBackground:)``. Use ``_UILiquidLensView/restingBackgroundColor`` to change only the color.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `restingBackground` may be removed at any time.
+> Warning: It is unknown when `restingBackground` will change or be removed. Test it on each version you support before using it in production.

@@ -13,4 +13,4 @@ Creates a glass object with a variant.
 
 The Objective-C selector is `initWithVariant:`. Set the other properties on the new object before passing it to ``UIGlassEffect/init(glass:)``. The ``_UIViewGlass`` example shows how to call this initializer from Swift.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `init(variant:)` may be removed at any time.
+> Warning: It is unknown when `init(variant:)` will change or be removed. Test it on each version you support before using it in production.

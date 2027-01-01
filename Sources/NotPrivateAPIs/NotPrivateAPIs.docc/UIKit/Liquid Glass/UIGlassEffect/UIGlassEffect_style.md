@@ -11,4 +11,4 @@ The style of the effect.
 
 The public SDK lets you choose a style only when you create the effect. This private property makes the style readable and writable. Changing the style of an effect that a view already displays has not been verified.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `style` may be removed at any time.
+> Warning: It is unknown when `style` will change or be removed. Test it on each version you support before using it in production.

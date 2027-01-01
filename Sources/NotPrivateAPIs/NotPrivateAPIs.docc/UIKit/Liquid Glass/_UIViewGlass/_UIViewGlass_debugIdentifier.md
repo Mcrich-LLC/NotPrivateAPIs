@@ -11,4 +11,4 @@ A string that identifies the glass while debugging.
 
 How UIKit uses the identifier has not been verified.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `debugIdentifier` may be removed at any time.
+> Warning: It is unknown when `debugIdentifier` will change or be removed. Test it on each version you support before using it in production.

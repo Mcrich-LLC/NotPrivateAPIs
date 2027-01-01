@@ -18,4 +18,4 @@ Lift the lens when a person starts to drag or press it, and return it to rest af
 
 The ``_UILiquidLensView`` example shows how to call this method from Swift.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `setLifted(_:animated:alongsideAnimations:completion:)` may be removed at any time.
+> Warning: It is unknown when `setLifted(_:animated:alongsideAnimations:completion:)` will change or be removed. Test it on each version you support before using it in production.

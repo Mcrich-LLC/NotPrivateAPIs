@@ -15,4 +15,4 @@ The name suggests that it removes the shadow around the glass. The exact effect 
 
 `false` on a newly initialized glass object in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `excludingShadow` may be removed at any time.
+> Warning: It is unknown when `excludingShadow` will change or be removed. Test it on each version you support before using it in production.

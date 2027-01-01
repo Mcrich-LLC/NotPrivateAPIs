@@ -15,4 +15,4 @@ The name suggests content that the lens displays while lifted. See ``_UILiquidLe
 
 `nil` on a newly initialized lens in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `liftedContentView` may be removed at any time.
+> Warning: It is unknown when `liftedContentView` will change or be removed. Test it on each version you support before using it in production.

@@ -16,4 +16,4 @@ Creates a glass object with a variant, size, smoothness, and subdued appearance.
 
 The Objective-C selector is `initWithVariant:size:smoothness:subdued:`. Use ``_UIViewGlass/init(variant:)`` if you only need to choose a variant.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `init(variant:size:smoothness:subdued:)` may be removed at any time.
+> Warning: It is unknown when `init(variant:size:smoothness:subdued:)` will change or be removed. Test it on each version you support before using it in production.

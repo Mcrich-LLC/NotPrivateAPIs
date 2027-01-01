@@ -15,4 +15,4 @@ Set `excludingPlatter` to `true` to remove the filled background of the regular 
 
 `false` on a newly initialized glass object in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `excludingPlatter` may be removed at any time.
+> Warning: It is unknown when `excludingPlatter` will change or be removed. Test it on each version you support before using it in production.

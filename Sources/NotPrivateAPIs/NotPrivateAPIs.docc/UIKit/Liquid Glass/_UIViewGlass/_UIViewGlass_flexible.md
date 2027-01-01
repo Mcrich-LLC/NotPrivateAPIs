@@ -15,4 +15,4 @@ See ``_UIViewGlass/_flexVariant`` for the related value. The exact effect has no
 
 `false` on a newly initialized glass object in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `flexible` may be removed at any time.
+> Warning: It is unknown when `flexible` will change or be removed. Test it on each version you support before using it in production.

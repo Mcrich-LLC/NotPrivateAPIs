@@ -25,7 +25,7 @@ Pass `true` to draw the track and the selected segment with Liquid Glass. Read t
 
 The parameter is a Boolean value rather than an object, so do not call the method with `perform(_:with:)`.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_setUseGlass(_:)` may be removed at any time.
+> Warning: It is unknown when `_setUseGlass(_:)` will change or be removed. Test it on each version you support before using it in production.
 
 ## Example
 

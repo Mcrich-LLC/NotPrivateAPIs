@@ -13,7 +13,7 @@ Use `UIGlassEffect` with a `UIVisualEffectView` to display a view's content on L
 
 The private ``UIGlassEffect/init(glass:)`` initializer uses a ``_UIViewGlass`` object instead of a style, which gives you access to variants that the public styles do not include.
 
-> Warning: Availability of the private members is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and the private members may be removed at any time.
+> Warning: It is unknown when the private members will change or be removed. Test them on each version you support before using them in production. The minimum versions come from the earliest runtime headers checked, so the members may also exist in earlier versions or on other platforms.
 
 The Swift declarations describe the private Objective-C API in Swift terms. UIKit does not expose these symbols through its public Swift module.
 
