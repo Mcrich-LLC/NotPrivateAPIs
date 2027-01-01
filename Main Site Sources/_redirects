@@ -38,3 +38,17 @@
 /documentation/notprivateapis/setalternateiconname/ /documentation/notprivateapis/lsapplicationproxy/setalternateiconname(_:withresult:)/ 301
 /documentation/notprivateapis/bundleproxyforcurrentprocess /documentation/notprivateapis/lsbundleproxy/forcurrentprocess()/ 301
 /documentation/notprivateapis/bundleproxyforcurrentprocess/ /documentation/notprivateapis/lsbundleproxy/forcurrentprocess()/ 301
+/documentation/notprivateapis/_systemimagenamed /documentation/notprivateapis/uiimage/_systemimagenamed(_:with:allowprivate:)/ 301
+/documentation/notprivateapis/_systemimagenamed/ /documentation/notprivateapis/uiimage/_systemimagenamed(_:with:allowprivate:)/ 301
+/documentation/notprivateapis/_setaccentcolor /documentation/notprivateapis/nsapplication/_setaccentcolor(_:)/ 301
+/documentation/notprivateapis/_setaccentcolor/ /documentation/notprivateapis/nsapplication/_setaccentcolor(_:)/ 301
+/documentation/notprivateapis/init_internalsystemname /documentation/notprivateapis/swiftuicore/image/init(_internalsystemname:)/ 301
+/documentation/notprivateapis/init_internalsystemname/ /documentation/notprivateapis/swiftuicore/image/init(_internalsystemname:)/ 301
+/documentation/notprivateapis/viewmodifier /documentation/notprivateapis/swiftuicore/view/ 301
+/documentation/notprivateapis/viewmodifier/ /documentation/notprivateapis/swiftuicore/view/ 301
+/documentation/notprivateapis/variableblur /documentation/notprivateapis/swiftuicore/view/variableblur(maxradius:mask:opaque:)/ 301
+/documentation/notprivateapis/variableblur/ /documentation/notprivateapis/swiftuicore/view/variableblur(maxradius:mask:opaque:)/ 301
+/documentation/notprivateapis/hasdynamcisland /documentation/notprivateapis/bydevice/hasdynamicisland/ 301
+/documentation/notprivateapis/hasdynamcisland/ /documentation/notprivateapis/bydevice/hasdynamicisland/ 301
+/documentation/notprivateapis/image /documentation/notprivateapis/swiftuicore/image/ 301
+/documentation/notprivateapis/image/ /documentation/notprivateapis/swiftuicore/image/ 301

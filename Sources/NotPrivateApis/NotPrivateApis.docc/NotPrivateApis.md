@@ -68,7 +68,7 @@ At compile time, PrivateObfuscationMacro will do the heavy lifting for you and c
 - ``UINavigationBar``
 - ``UINavigationItem``
 - ``UITextView``
-- <doc:UIImage>
+- ``UIImage``
 - ``UISegmentedControl``
 - ``UISheetPresentationController``
 - ``_UISheetAnimationController``
@@ -76,13 +76,13 @@ At compile time, PrivateObfuscationMacro will do the heavy lifting for you and c
 
 ### AppKit
 
-- <doc:NSApplication>
+- ``NSApplication``
 
 ### SwiftUI
 
-- <doc:Image>
-- <doc:ViewModifier>
+- ``SwiftUICore/Image``
+- ``SwiftUICore/View``
 
-### NSObject
+### SetupAssistant
 
-- <doc:ByDevice>
+- ``BYDevice``

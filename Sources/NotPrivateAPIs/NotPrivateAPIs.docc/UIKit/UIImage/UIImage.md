@@ -1,16 +1,11 @@
-# UIImage
-An object that manages image data in your app.
+# ``UIImage``
 
 @Metadata {
     @TitleHeading("Class")
-    @Available(iOS, introduced: "2.0")
-    @Available("iPadOS", introduced: "2.0")
-    @Available("Mac Catalyst", introduced: "13.1")
-    @Available(tvOS, introduced: "9.0")
-    @Available(visionOS, introduced: "1.0")
-    @Available(watchOS, introduced: "2.0")
     @PageColor(blue)
 }
+
+An object that manages image data in your app.
 
 ## Overview
 
@@ -24,8 +19,21 @@ You can use image objects in several different ways:
 
 Although image objects support all platform-native image formats, it’s recommended that you use PNG or JPEG files for most images in your app. Image objects are optimized for reading and displaying both formats, and those formats offer better performance than most other image formats. Because the PNG format is lossless, it’s especially recommended for the images you use in your app’s interface.
 
+To load a system symbol that is not available to apps, use the private ``UIImage/_systemImageNamed(_:with:allowPrivate:)`` method.
+
+> Warning: Availability of the private members is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and the private members may be removed at any time.
+
+The Swift declarations describe the private Objective-C API in Swift terms. UIKit does not expose these symbols through its public Swift module.
+
 Full Documentation [Here](https://developer.apple.com/documentation/uikit/uiimage)
+
+## Credits
+
+ - [Seb Vidal](https://x.com/SebJVidal)
 
 ## Topics
 
-- <doc:_systemImageNamed>
+### Private system symbols
+
+- ``UIImage/_systemImageNamed(_:with:allowPrivate:)``
+- ``UIImage/_systemImageNamed(_:variableValue:with:allowPrivate:)``
