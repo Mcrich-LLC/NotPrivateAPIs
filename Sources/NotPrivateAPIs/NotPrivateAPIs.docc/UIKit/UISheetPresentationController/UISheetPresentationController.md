@@ -1,14 +1,11 @@
-# UISheetPresentationController
-A presentation controller that manages the appearance and behavior of a sheet.
+# ``UISheetPresentationController``
 
 @Metadata {
     @TitleHeading("Class")
-    @Available(iOS, introduced: "15.0")
-    @Available("iPadOS", introduced: "15.0")
-    @Available("Mac Catalyst", introduced: "15.0")
-    @Available(visionOS, introduced: "1.0")
     @PageColor(blue)
 }
+
+A presentation controller that manages the appearance and behavior of a sheet.
 
 ## Overview
 
@@ -29,16 +26,80 @@ func showMyViewControllerInACustomizedSheet() {
 ```
 Sheet presentation controllers specify a sheet’s size based on a _detent_, a height where a sheet naturally rests. Detents allow a sheet to resize from one edge of its fully expanded frame while the other three edges remain fixed. You specify the detents that a sheet supports using [`detents`](https://developer.apple.com/documentation/uikit/uisheetpresentationcontroller/detents), and monitor its most recently selected detent using [`selectedDetentIdentifier`](https://developer.apple.com/documentation/uikit/uisheetpresentationcontroller/selecteddetentidentifier).
 
+UIKit also has private options for the size and background of a sheet. Set ``UISheetPresentationController/_wantsFullScreen`` to fill the screen and ``UISheetPresentationController/_allowsInteractiveDismissWhenFullScreen`` to keep swipe dismissal. Set ``UISheetPresentationController/_largeBackground`` and ``UISheetPresentationController/_nonLargeBackground`` to use a different background for each detent size.
+
+![A full-screen sheet presented and dismissed with a swipe](_wantsFullScreen-Video.gif)
+
+> Tip: The public [ZoomNavigationTransition](https://developer.apple.com/documentation/swiftui/zoomnavigationtransition) creates an Apple Music-style Now Playing transition. Apply `.navigationTransition(.zoom(sourceID:in:))` to the presented view and `.matchedTransitionSource(id:in:)` to its source view, using the same identifier and namespace.
+
+> Warning: Availability of the private members is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and the private members may be removed at any time.
+
+The Swift declarations describe the private Objective-C API in Swift terms. UIKit does not expose these symbols through its public Swift module.
+
 Full Documentation [Here](https://developer.apple.com/documentation/uikit/uisheetpresentationcontroller)
+
+## Example
+
+Use `FullScreenSheetController` as your root view controller. It configures the sheet before presenting it, and the sheet keeps its standard size if a setter is unavailable.
+
+```swift
+import UIKit
+
+final class FullScreenSheetController: UIViewController {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .systemBackground
+
+        let button = UIButton(type: .system)
+        button.setTitle("Show Full-Screen Sheet", for: .normal)
+        button.addTarget(self, action: #selector(showSheet), for: .touchUpInside)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(button)
+        NSLayoutConstraint.activate([
+            button.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            button.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+        ])
+    }
+
+    @objc private func showSheet() {
+        let controller = UIViewController()
+        controller.view.backgroundColor = .systemPink
+        controller.modalPresentationStyle = .pageSheet
+
+        if let sheet = controller.sheetPresentationController {
+            setFlag("_setWantsFullScreen:", to: true, on: sheet)
+            setFlag("_setAllowsInteractiveDismissWhenFullScreen:", to: true, on: sheet)
+        }
+        present(controller, animated: true)
+    }
+
+    private func setFlag(_ name: String, to value: Bool, on sheet: UISheetPresentationController) {
+        let selector = NSSelectorFromString(name)
+        guard sheet.responds(to: selector) else { return }
+        typealias Setter = @convention(c) (AnyObject, Selector, Bool) -> Void
+        unsafeBitCast(sheet.method(for: selector), to: Setter.self)(sheet, selector, value)
+    }
+}
+```
 
 ## Credits
 
- - [Seb Vidal](https://twitter.com/sebvidal_)
+ - [Seb Vidal](https://x.com/SebJVidal)
+ - [ビスター(Vistar)](https://x.com/vistar941)
 
 ## Topics
 
-- <doc:Detent>
-- <doc:_wantsFullScreen>
-- <doc:_allowsInteractiveDismissWhenFullScreen>
-- <doc:_setLargeBackground>
-- <doc:_setNonLargeBackground>
+### Sizing a sheet
+
+- ``UISheetPresentationController/Detent``
+
+### Full-screen presentation
+
+- ``UISheetPresentationController/_wantsFullScreen``
+- ``UISheetPresentationController/_allowsInteractiveDismissWhenFullScreen``
+
+### Background
+
+- ``UISheetPresentationController/_largeBackground``
+- ``UISheetPresentationController/_nonLargeBackground``
+- ``_UIViewMaterial``

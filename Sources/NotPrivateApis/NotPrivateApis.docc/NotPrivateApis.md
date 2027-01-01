@@ -70,8 +70,8 @@ At compile time, PrivateObfuscationMacro will do the heavy lifting for you and c
 - <doc:UITextView>
 - <doc:UIImage>
 - <doc:UISegmentedControl>
-- <doc:UISheetPresentationController>
-- <doc:_UISheetAnimationController>
+- ``UISheetPresentationController``
+- ``_UISheetAnimationController``
 - ``_UIPortalView``
 
 ### AppKit

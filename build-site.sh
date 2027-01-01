@@ -20,6 +20,8 @@ cp -r './Main Site Sources/' ./Build/ && swift package --allow-writing-to-direct
     --hosting-base-path / \
     --output-path ./DocBuild \
 
+python3 ./remove-module-names.py || exit 1
+
 cp -nr ./DocBuild/. ./Build/ || true
 
 if [ -d "./DocBuild" ]; then

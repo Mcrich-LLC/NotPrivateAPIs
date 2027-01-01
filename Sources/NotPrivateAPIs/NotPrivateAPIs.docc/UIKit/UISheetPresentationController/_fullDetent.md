@@ -1,44 +1,37 @@
-# _fullDetent
+# ``UISheetPresentationController/Detent/_full()``
 
 @Metadata {
-    @TitleHeading("Type Property")
-    @PageColor(green)
+    @TitleHeading("Type Method")
+    @PageColor(red)
 }
 
-Creates a detent that lets a sheet fill the screen.
+Returns a detent that fills the screen.
+
+- Returns: A detent that gives the sheet the full height of the screen.
 
 ## Overview
 
-Assign `_fullDetent` to a sheet presentation controller's `detents` array to let the sheet fill the screen. In SwiftUI, use a `UIViewControllerRepresentable` in the sheet's background to access and configure the parent sheet presentation controller.
+Add the detent to a sheet's `detents` array to let the sheet cover the whole screen. Its identifier is `com.apple.UIKit.full`. In SwiftUI, use a `UIViewControllerRepresentable` in the background of the sheet's content to reach the sheet presentation controller.
 
-![Vistar’s full-screen sheet demonstration](_fullDetent-Video.gif)
+![A SwiftUI sheet that covers the whole screen](_fullDetent-Video.gif)
 
-> Tip: An Apple Music-style Now Playing transition can now be achieved using only public APIs. Apple Music uses [`ZoomNavigationTransition`](https://developer.apple.com/documentation/swiftui/zoomnavigationtransition) starting in iOS 26. Apply `.navigationTransition(.zoom(sourceID:in:))` to the presented view and `.matchedTransitionSource(id:in:)` to its source view, using the same identifier and namespace.
+To set full-screen presentation on the controller rather than through its detents, see ``UISheetPresentationController/_wantsFullScreen``.
 
-> Warning: `_fullDetent` is a private API with unknown availability. Test it on each supported OS version before using it in production. Apple may change or remove it in a future release.
+> Tip: The public [ZoomNavigationTransition](https://developer.apple.com/documentation/swiftui/zoomnavigationtransition) creates an Apple Music-style Now Playing transition. Apply `.navigationTransition(.zoom(sourceID:in:))` to the presented view and `.matchedTransitionSource(id:in:)` to its source view, using the same identifier and namespace.
 
-For full-screen presentation with interactive dismissal, see <doc:_wantsFullScreen> and <doc:_allowsInteractiveDismissWhenFullScreen>, demonstrated in [vistar’s earlier post](https://x.com/vistar941/status/1920030828165263472).
+The Objective-C selector is `_fullDetent`.
 
-## Property
-
-Access the detent using key-value coding on `UISheetPresentationController.Detent`, then assign it to the sheet's `detents` array:
-
-```swift
-let fullDetent = UISheetPresentationController.Detent.value(forKey: "_fullDetent")
-    as! UISheetPresentationController.Detent
-sheetPresentationController.detents = [fullDetent]
-```
+> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_full()` may be removed at any time.
 
 ## Example
 
-This example configures the sheet when the embedded view controller is attached to its parent. The public `.presentationBackground(_:)` modifier requires iOS 16.4 or later. Availability of the private `_fullDetent` property still needs to be tested on each supported OS version.
+The example configures the sheet when the embedded controller is added to its parent. The sheet keeps its standard detents if the method is unavailable.
 
 ```swift
 import SwiftUI
 import UIKit
 
-@available(iOS 16.4, *)
-struct ContentView: View {
+struct FullSheetView: View {
     @State private var isPresented = false
 
     var body: some View {
@@ -75,9 +68,12 @@ private struct FullDetentSheetController: UIViewControllerRepresentable {
 
         override func didMove(toParent parent: UIViewController?) {
             super.didMove(toParent: parent)
-            let fullDetent = UISheetPresentationController.Detent.value(forKey: "_fullDetent")
-                as! UISheetPresentationController.Detent
-            parent?.sheetPresentationController?.detents = [fullDetent]
+            let selector = NSSelectorFromString("_fullDetent")
+            let detentClass: AnyObject = UISheetPresentationController.Detent.self
+            guard detentClass.responds(to: selector),
+                  let detent = detentClass.perform(selector)?.takeUnretainedValue()
+                    as? UISheetPresentationController.Detent else { return }
+            parent?.sheetPresentationController?.detents = [detent]
         }
     }
 

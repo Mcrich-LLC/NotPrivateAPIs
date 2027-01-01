@@ -56,6 +56,24 @@ API_AVAILABLE(ios(12.0))
 - Add availability attributes to each type and member based on its own header evidence.
 - Prefer the Swift spelling produced by the Swift importer. Use `NS_SWIFT_NAME` only when an explicit mapping is needed, such as preserving an existing reference's Swift property name.
 
+For private members of a class that the public SDK declares, add a category named `NotPrivateAPIs` in `ClassName+Private.h`. Put it in the folder of the framework that declares the class. For example:
+
+```objc
+#import <UIKit/UIKit.h>
+
+API_AVAILABLE(ios(8.0), macCatalyst(13.1), tvos(9.0), visionos(1.0))
+@interface UIAlertController (NotPrivateAPIs)
+
+@property (nonatomic, retain) UIViewController * _Nullable contentViewController API_AVAILABLE(ios(8.0));
+
+@end
+```
+
+- The generator takes the class declaration from the SDK, so the class gets its own reference page next to its private members.
+- Use the `API_AVAILABLE` line above the category for the public availability of the class. Give each private member its own availability.
+- Keep the `+Private` suffix. A header with the same name as the SDK's header would replace it during generation.
+- Leave the category empty if the page of a public class only groups related private types.
+
 For Swift-only APIs, declare the API in `APIInterfaces/<sdk>/NotPrivateAPIs.swiftinterface`. Use one interface per SDK. Import the required public frameworks and write the actual declaration, without method bodies or placeholder implementations. Include the Swift interface format and module flags. For example:
 
 ```swift
@@ -75,6 +93,8 @@ Use `@available` on the Swift declarations. The Swift symbol graph extractor rea
 Run `python3 generate-symbol-graphs.py` to generate native symbol graphs from the headers and Swift interfaces. The generator uses Clang ExtractAPI and the Swift symbol graph extractor. It restores underscore-prefixed Objective-C names that Clang would otherwise omit and checks that the header-derived graphs contain matching symbols and version attributes. The Swift interface contributes only Swift symbols.
 
 The generated JSON lives in the catalog's `SymbolGraphs/` directory and is not checked into the repo. Do not edit it by hand. `build-site.sh` runs the generator automatically before building DocC. Run the generator first when building or previewing the catalog directly.
+
+DocC shows "NotPrivateAPIs" and the framework's name beside the availability badges when an API extends a type from another framework. After building DocC, `build-site.sh` runs `remove-module-names.py` so that these pages only show platforms. The names still appear when previewing the catalog directly.
 
 DocC combines both representations into one reference page and displays the appropriate declaration when the reader changes the language. Do not add a second Markdown page, a pair of labeled Swift/Objective-C declarations, or a tab navigator to imitate the language selector.
 

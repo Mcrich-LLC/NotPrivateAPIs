@@ -1,68 +1,29 @@
-# _wantsFullScreen
+# ``UISheetPresentationController/_wantsFullScreen``
 
 @Metadata {
     @TitleHeading("Instance Property")
     @PageColor(green)
 }
 
-Requests a full-screen sheet presentation.
+Controls whether the sheet fills the screen.
 
 ## Overview
 
-Set `_wantsFullScreen` to `true` to request a full-screen sheet with a receding effect on the underlying view. Enable <doc:_allowsInteractiveDismissWhenFullScreen> to allow swipe dismissal while the sheet is full screen.
+Set `_wantsFullScreen` to `true` before presenting a sheet to extend it over the whole screen, including the area behind the status bar. Without it, the large detent leaves a gap at the top. Set ``UISheetPresentationController/_allowsInteractiveDismissWhenFullScreen`` as well to allow swipe dismissal.
 
-![Vistar’s demonstration of full-screen sheet presentation and swipe dismissal](_wantsFullScreen-Video.gif)
+![A full-screen sheet presented and dismissed with a swipe](_wantsFullScreen-Video.gif)
 
-> Tip: An Apple Music-style Now Playing transition can now be achieved using only public APIs. Apple Music uses [`ZoomNavigationTransition`](https://developer.apple.com/documentation/swiftui/zoomnavigationtransition) starting in iOS 26. Apply `.navigationTransition(.zoom(sourceID:in:))` to the presented view and `.matchedTransitionSource(id:in:)` to its source view, using the same identifier and namespace.
+The Objective-C setter is `_setWantsFullScreen:`. Call the setter directly, as shown in the ``UISheetPresentationController`` example. In the iOS 27 simulator, `setValue(_:forKey:)` raises an `NSUnknownKeyException` for this key because the setter name starts with an underscore.
 
-> Warning: `_wantsFullScreen` is a private API with unknown availability. Test it on each supported OS version before using it in production. Apple may change or remove it in a future release.
+To choose full-screen sizing through the sheet's detents instead, see ``UISheetPresentationController/Detent/_full()``.
 
-## Property
+> Tip: The public [ZoomNavigationTransition](https://developer.apple.com/documentation/swiftui/zoomnavigationtransition) creates an Apple Music-style Now Playing transition. Apply `.navigationTransition(.zoom(sourceID:in:))` to the presented view and `.matchedTransitionSource(id:in:)` to its source view, using the same identifier and namespace.
 
-Set the Boolean property using key-value coding:
+## Default Value
 
-```swift
-sheetPresentationController.setValue(true, forKey: "_wantsFullScreen")
-```
+`false` on a sheet presentation controller in the iOS 27 simulator.
 
-## Example
-
-Configure full-screen presentation and interactive dismissal before presenting the sheet:
-
-```swift
-import UIKit
-
-@available(iOS 15.0, *)
-final class ViewController: UIViewController {
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        view.backgroundColor = .systemBackground
-
-        let button = UIButton(type: .system)
-        button.setTitle("Show Full-Screen Sheet", for: .normal)
-        button.addTarget(self, action: #selector(showSheet), for: .touchUpInside)
-        button.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(button)
-        NSLayoutConstraint.activate([
-            button.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            button.centerYAnchor.constraint(equalTo: view.centerYAnchor)
-        ])
-    }
-
-    @objc private func showSheet() {
-        let controller = UIViewController()
-        controller.view.backgroundColor = .systemPink
-        controller.modalPresentationStyle = .pageSheet
-
-        if let sheet = controller.sheetPresentationController {
-            sheet.setValue(true, forKey: "_wantsFullScreen")
-            sheet.setValue(true, forKey: "_allowsInteractiveDismissWhenFullScreen")
-        }
-
-        present(controller, animated: true)
-    }
-}
-```
+> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_wantsFullScreen` may be removed at any time.
 
 ## Credits
 

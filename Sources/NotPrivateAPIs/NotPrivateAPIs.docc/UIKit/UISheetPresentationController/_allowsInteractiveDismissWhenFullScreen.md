@@ -1,68 +1,25 @@
-# _allowsInteractiveDismissWhenFullScreen
+# ``UISheetPresentationController/_allowsInteractiveDismissWhenFullScreen``
 
 @Metadata {
     @TitleHeading("Instance Property")
     @PageColor(green)
 }
 
-Allows interactive dismissal while a sheet is full screen.
+Controls whether a full-screen sheet can be dismissed with a swipe.
 
 ## Overview
 
-Set `_allowsInteractiveDismissWhenFullScreen` to `true` to allow swipe dismissal of a sheet presented full screen using <doc:_wantsFullScreen>.
+Set `_allowsInteractiveDismissWhenFullScreen` to `true` along with ``UISheetPresentationController/_wantsFullScreen`` to let people swipe down to dismiss the sheet while it fills the screen.
 
-![Vistar’s demonstration of full-screen sheet presentation and swipe dismissal](_wantsFullScreen-Video.gif)
+![A full-screen sheet presented and dismissed with a swipe](_wantsFullScreen-Video.gif)
 
-> Tip: An Apple Music-style Now Playing transition can now be achieved using only public APIs. Apple Music uses [`ZoomNavigationTransition`](https://developer.apple.com/documentation/swiftui/zoomnavigationtransition) starting in iOS 26. Apply `.navigationTransition(.zoom(sourceID:in:))` to the presented view and `.matchedTransitionSource(id:in:)` to its source view, using the same identifier and namespace.
+The Objective-C setter is `_setAllowsInteractiveDismissWhenFullScreen:`. Call the setter directly, as shown in the ``UISheetPresentationController`` example. In the iOS 27 simulator, `setValue(_:forKey:)` raises an `NSUnknownKeyException` for this key because the setter name starts with an underscore.
 
-> Warning: `_allowsInteractiveDismissWhenFullScreen` is a private API with unknown availability. Test it on each supported OS version before using it in production. Apple may change or remove it in a future release.
+## Default Value
 
-## Property
+`false` on a sheet presentation controller in the iOS 27 simulator.
 
-Set the Boolean property using key-value coding:
-
-```swift
-sheetPresentationController.setValue(true, forKey: "_allowsInteractiveDismissWhenFullScreen")
-```
-
-## Example
-
-Configure full-screen presentation and interactive dismissal before presenting the sheet:
-
-```swift
-import UIKit
-
-@available(iOS 15.0, *)
-final class ViewController: UIViewController {
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        view.backgroundColor = .systemBackground
-
-        let button = UIButton(type: .system)
-        button.setTitle("Show Full-Screen Sheet", for: .normal)
-        button.addTarget(self, action: #selector(showSheet), for: .touchUpInside)
-        button.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(button)
-        NSLayoutConstraint.activate([
-            button.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            button.centerYAnchor.constraint(equalTo: view.centerYAnchor)
-        ])
-    }
-
-    @objc private func showSheet() {
-        let controller = UIViewController()
-        controller.view.backgroundColor = .systemPink
-        controller.modalPresentationStyle = .pageSheet
-
-        if let sheet = controller.sheetPresentationController {
-            sheet.setValue(true, forKey: "_wantsFullScreen")
-            sheet.setValue(true, forKey: "_allowsInteractiveDismissWhenFullScreen")
-        }
-
-        present(controller, animated: true)
-    }
-}
-```
+> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_allowsInteractiveDismissWhenFullScreen` may be removed at any time.
 
 ## Credits
 
