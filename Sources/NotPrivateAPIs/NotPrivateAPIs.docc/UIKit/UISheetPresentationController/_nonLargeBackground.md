@@ -23,23 +23,12 @@ The presented view draws on top of this background, so use a clear or translucen
 
 ## Example
 
-Configure the sheet before presenting it:
+Configure the sheet before presenting it. This example creates the glass with the function on the ``_UIViewGlass`` page.
 
 ```swift
-import UIKit
-
-@MainActor
-func presentSheet(_ controller: UIViewController, from presenter: UIViewController) {
-    controller.view.backgroundColor = .clear
-    if let sheet = controller.sheetPresentationController {
-        sheet.detents = [.medium(), .large()]
-        let selector = NSSelectorFromString("_setNonLargeBackground:")
-        if sheet.responds(to: selector) {
-            sheet.perform(selector, with: UIColor.systemTeal)
-        }
-    }
-    presenter.present(controller, animated: true)
-}
+// Example: Setting a glass background for non-large detents
+let glassView = _UIViewGlass(variant: 4)
+sheetPresentationController.perform(NSSelectorFromString("_setNonLargeBackground:"), with: glassView)
 ```
 
 ## Credits

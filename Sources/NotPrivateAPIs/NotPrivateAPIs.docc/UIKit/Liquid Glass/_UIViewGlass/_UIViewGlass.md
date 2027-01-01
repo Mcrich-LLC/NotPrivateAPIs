@@ -38,68 +38,28 @@ The Swift declarations describe the private Objective-C API in Swift terms. UIKi
 
 ## Example
 
-Use `GlassVariantsController` as your root view controller. It displays each variant over a gradient, and it shows an empty view if the class or a selector is unavailable.
+Use this function to create a glass object. To display it, pass the object to ``UIGlassEffect/init(glass:)`` and set the effect on a `UIVisualEffectView`.
+
+The function assumes that the class exists. Check for it first in production, because the app crashes if Apple removes it.
 
 ```swift
-import UIKit
-
-func makeGlass(variant: Int) -> NSObject? {
-    let selector = NSSelectorFromString("initWithVariant:")
-    guard let glassClass = NSClassFromString("_UIViewGlass") as? NSObject.Type,
-          glassClass.instancesRespond(to: selector),
-          let object = glassClass.perform(NSSelectorFromString("alloc"))?.takeUnretainedValue() as? NSObject else {
-        return nil
-    }
-    typealias Initializer = @convention(c) (AnyObject, Selector, Int) -> Unmanaged<NSObject>?
-    let initialize = unsafeBitCast(object.method(for: selector), to: Initializer.self)
-    return initialize(object, selector, variant)?.takeRetainedValue()
+public func _UIViewGlass(variant: Int) -> NSObject? {
+    let glassClass = objc_lookUpClass("_UIViewGlass")! as AnyObject
+    let glass = glassClass._alloc()._init(variant: variant)
+    return glass as? NSObject
 }
 
-@MainActor
-func makeEffect(glass: NSObject) -> UIVisualEffect? {
-    let selector = NSSelectorFromString("effectWithGlass:")
-    let effectClass: AnyObject = UIGlassEffect.self
-    guard effectClass.responds(to: selector) else { return nil }
-    return effectClass.perform(selector, with: glass)?.takeUnretainedValue() as? UIVisualEffect
-}
+/// Registers Objective-C methods Swift needs.
+fileprivate final class PrivateSelectors: NSObject {
 
-final class GlassVariantsController: UIViewController {
-    private let gradient = CAGradientLayer()
-    private var glassViews: [UIView] = []
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        gradient.colors = [UIColor.systemOrange.cgColor, UIColor.systemPurple.cgColor, UIColor.systemBlue.cgColor]
-        view.layer.addSublayer(gradient)
-
-        for variant in 0..<16 {
-            guard let glass = makeGlass(variant: variant),
-                  let effect = makeEffect(glass: glass) else { return }
-            let effectView = UIVisualEffectView(effect: effect)
-            effectView.cornerConfiguration = .corners(radius: 20)
-            let label = UILabel(frame: effectView.bounds)
-            label.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-            label.text = "\(variant)"
-            label.textAlignment = .center
-            effectView.contentView.addSubview(label)
-            view.addSubview(effectView)
-            glassViews.append(effectView)
-        }
+    @objc(alloc)
+    func _alloc() -> AnyObject {
+        fatalError("Do not call")
     }
 
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        gradient.frame = view.bounds
-        let area = view.bounds.inset(by: view.safeAreaInsets).insetBy(dx: 16, dy: 16)
-        let cell = CGSize(width: area.width / 4, height: min(area.height / 4, 120))
-        for (index, glassView) in glassViews.enumerated() {
-            glassView.frame = CGRect(
-                x: area.minX + CGFloat(index % 4) * cell.width,
-                y: area.minY + CGFloat(index / 4) * cell.height,
-                width: cell.width,
-                height: cell.height
-            ).insetBy(dx: 6, dy: 6)
-        }
+    @objc(initWithVariant:)
+    func _init(variant: Int) -> AnyObject {
+        fatalError("Do not call")
     }
 }
 ```
