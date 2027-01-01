@@ -1,4 +1,4 @@
-# \_UISheetAnimationController
+# ``_UISheetAnimationController``
 
 @Metadata {
     @TitleHeading("Class")
@@ -15,17 +15,19 @@ Animates a sheet to and from a specified rectangle.
 
 To use this animation in your own app, return an instance of `_UISheetAnimationController` from `animationController(forPresented:presenting:source:)` and `animationController(forDismissed:)` in the sheet's `UIViewControllerTransitioningDelegate`.
 
-Set `sourceFrame` to the docked view's frame in the window's coordinate space. For dismissal, set `isReversed` to `true`. Keep the original source frame as the presenting view may be scaled while the sheet is open.
+Set ``_UISheetAnimationController/sourceFrame`` to the docked view's frame in the window's coordinate space, or set ``_UISheetAnimationController/sourceView`` to the docked view itself. For dismissal, set ``_UISheetAnimationController/isReversed`` to `true`. Keep the original source frame, as the presenting view may be scaled while the sheet is open.
 
 ![A sheet animating to and from a docked view](_UISheetAnimationController-Video.gif)
 
 For example, [this Apple Music-style transition](https://x.com/SebJVidal/status/2137806322212929574) combines the animation controller with ``_UIPortalView`` to share album artwork between the mini player and the Now Playing sheet.
 
-The animation controller does not create the docked view. You must create it and show or hide it during the transition. Use `addNoninteractiveAnimations:` to crossfade the content of the docked view and the sheet. Use `addNoninteractiveCompletion:` or override `animationEnded(_:)` in a subclass to clean up after the transition.
+The animation controller does not create the docked view. You must create it and show or hide it during the transition. Use ``_UISheetAnimationController/addNoninteractiveAnimations(_:)`` to crossfade the content of the docked view and the sheet. Use ``_UISheetAnimationController/addNoninteractiveCompletion(_:)`` or override `animationEnded(_:)` in a subclass to clean up after the transition.
 
 > Tip: To implement a similar animation using public APIs, create a custom [UIViewControllerAnimatedTransitioning](https://developer.apple.com/documentation/uikit/uiviewcontrolleranimatedtransitioning) animator and return it from a [UIViewControllerTransitioningDelegate](https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioningdelegate).
 
-> Warning: The class, `sourceFrame`, and `isReversed` are present in the [iOS 13.4.1 runtime headers](https://github.com/dlevi309/iOS-Runtime-Headers/blob/ba6ba4d71595f5d1bbf06665d2ccc62ccfe6d3ca/iOS13/System/Library/PrivateFrameworks/UIKitCore.framework/_UISheetAnimationController.h). The two additive animation and completion methods are listed in the [iOS 18.2 runtime headers](https://github.com/qingralf/iOS18-Runtime-Headers/blob/cfdd406d3a0bbac8473571dda5482e155b1cc402/PrivateFrameworks/UIKitCore.framework/_UISheetAnimationController.h). It is unknown exactly when this class and its methods were added and which operating systems and versions support them. Testing is required before production use, and `_UISheetAnimationController` may be removed at any time.
+> Warning: Availability is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and `_UISheetAnimationController` may be removed at any time.
+
+The Swift declarations describe the private Objective-C API in Swift terms. UIKit does not expose these symbols through its public Swift module.
 
 ## Example
 
@@ -114,3 +116,33 @@ final class DockViewController: UIViewController {
 ## Credits
 
  - [Seb Vidal](https://x.com/SebJVidal)
+
+## Topics
+
+### Creating an animation controller
+
+- ``_UISheetAnimationController/init()``
+
+### Source and direction
+
+- ``_UISheetAnimationController/sourceFrame``
+- ``_UISheetAnimationController/sourceView``
+- ``_UISheetAnimationController/defaultSourceFrameProvider``
+- ``_UISheetAnimationController/isReversed``
+- ``_UISheetAnimationController/isForward``
+
+### Animating alongside the transition
+
+- ``_UISheetAnimationController/addNoninteractiveAnimations(_:)``
+- ``_UISheetAnimationController/addNoninteractiveCompletion(_:)``
+- ``_UISheetAnimationController/noninteractiveAnimations``
+- ``_UISheetAnimationController/noninteractiveCompletion``
+
+### Transition state
+
+- ``_UISheetAnimationController/forwardView``
+- ``_UISheetAnimationController/forwardViewFullFrame``
+- ``_UISheetAnimationController/interactiveFrame``
+- ``_UISheetAnimationController/attachmentPoint``
+- ``_UISheetAnimationController/propertyAnimator``
+- ``_UISheetAnimationController/transitionContext``
