@@ -1,55 +1,196 @@
 # NotPrivateAPIs DocC Documentation Style Guide
 
-This file serves as a reference for contributing to the NotPrivateAPIs DocC bundle. When creating new documentation articles, please adhere to the following conventions.
+Document private APIs the way a developer would expect to find them in Apple's documentation. Every documented API should have both an API reference and an explanation of what it does, how to use it, and where it is useful.
 
-## 1. Organization Style
-- **Framework Directories**: Group articles inside directories corresponding to the Apple framework they belong to (e.g., `UIKit`, `SwiftUI`, `NSObject`).
-- **Topic Separation**:
-  - Create a primary Markdown file for the main class or structure (e.g., `UIAlertController/UIAlertController.md`).
-  - Create separate Markdown files for each specific method, initializer, or property within the same directory (e.g., `UIAlertController/_setHeaderContentViewController.md`).
-- **Linking**: The primary class/struct file must include a `## Topics` section linking to its child pages using the `<doc:FileName>` syntax.
-  ```markdown
-  ## Topics
+## 1. Organization
 
-  - <doc:_setHeaderContentViewController>
-  ```
+Group documentation by framework and then by type. Give each class, structure, protocol, initializer, method, and property its own reference page. Group related members into Topics on the type's page. Add separate conceptual articles when an explanation or example spans multiple APIs.
 
-## 2. Writing Style
-- **Title**: Begin with an H1 (`#`) matching the exact API name (e.g., `# _setHeaderContentViewController(_:)`).
-- **Metadata**: Include a `@Metadata` block immediately after the title specifying:
-  - `@TitleHeading("Type")` where "Type" is "Class", "Structure", "Instance Method", "Initializer", etc.
-  - `@Available` tags to specify OS availability if known.
-  - `@PageColor(colorName)` based on the following correlation with `@TitleHeading`:
-    - **blue**: `Class`, `Structure`
-    - **red**: `Instance Method`, `Initializer`, `Technology Overview`
-    - **green**: `Instance Property`
-    - **orange**: `Protocol`
-    - **purple**: `Tool`
-  ```markdown
-  @Metadata {
-      @TitleHeading("Instance Method")
-      @Available(iOS, introduced: "8.0")
-      @PageColor(red)
-  }
-  ```
-- **Short Description**: Provide a brief, one-line summary directly below the `@Metadata` block.
-- **Overview**: A `## Overview` section detailing the API's purpose, background, and typical usage.
-- **API Reference**: Use native DocC symbol declarations for Swift and Objective-C. For private Objective-C APIs without compiler-emitted symbol graphs, supply documentation-only symbol graphs under `SymbolGraphs/swift` and `SymbolGraphs/occ`, using the same precise identifier for both language representations. Use a shared documentation extension for the symbol’s prose. Document initializer and method parameters and return values, property types and mutability, verified defaults, and constraints. Keep the overview and examples alongside the reference.
-- **Availability**: Compare versioned headers for class, method, property, signature, and parameter availability. Use DocC’s native availability and deprecation metadata where supported by evidence. For native symbols, put the availability entries in both language graphs. For articles, use `@Available`. Cite pinned headers in the PR and do not add a redundant version history to the article. Distinguish first observed declarations from confirmed introductions and behavior.
-- **Warnings**: For private/internal APIs, include a GitHub-style blockquote warning such as: `> Warning: It is unknown when [API] was added... Testing is required...`
-  ```markdown
-  > Warning: It is unknown when `_setHeaderContentViewController(_:)` was added to `UIAlertController` and exactly which operating systems/versions support it. Testing is required before release into production and `_setHeaderContentViewController(_:)` may be removed in the future.
-  ```
-- **Sections**: Depending on the API, include `## Method`, `## Parameters`, or equivalent sections.
-- **Examples**: A `## Example` section featuring a complete, compilable Swift code snippet (such as a full `UIViewController` or SwiftUI `ContentView`).
-- **Credits**: Use a `## Credits` section with one bullet per researcher, linking their display name to their social profile. When a researcher already appears elsewhere in the documentation, reuse that name and profile link. Put links to specific posts or implementation sources beside the relevant explanation.
-  ```markdown
-  ## Credits
+For example:
 
-   - [Developer Name](https://x.com/username)
-  ```
+```text
+NotPrivateAPIs.docc/
+├── UIKit/
+│   └── _UIPortalView/
+│       ├── _UIPortalView.md
+│       ├── init_sourceView.md
+│       └── matchesAlpha.md
+├── SymbolGraphs/
+│   ├── swift/
+│   │   └── NotPrivateAPIs.symbols.json
+│   └── occ/
+│       └── NotPrivateAPIs.symbols.json
+└── Resources/
+    └── _UIPortalView-Confetti.gif
+```
 
-## 3. Image Layout Style 
-- **Demo media**: Convert video recordings to looping GIFs and store them in the DocC `Resources` directory with an API-specific name. Keep the demonstration readable while limiting file size.
-- **Formatting**: Use standard Markdown image syntax for images and GIFs: `![Description](API-Video.gif)`.
-- **Placement**: Place graphical examples inline directly within the `## Overview` section to visually demonstrate what the API does.
+Link symbols using DocC symbol links with double backticks. Use `<doc:ArticleName>` for conceptual articles. Curate types in the appropriate framework section of the main documentation page.
+
+Use this structure for new documentation and substantial revisions to existing APIs. Older article-only reference pages are not the template for new work.
+
+## 2. API Reference
+
+### Symbol Graphs and Language Representations
+
+Use DocC's native symbol reference pages rather than constructing API declarations from Markdown code blocks. Where a symbol graph is not available from the compiler, add a documentation-only symbol to the appropriate graph in `SymbolGraphs`. Do not add an executable shim to the package to create documentation.
+
+For APIs callable from Swift and Objective-C, add both language representations:
+
+- Store Swift symbols in `SymbolGraphs/swift/NotPrivateAPIs.symbols.json` with `interfaceLanguage: "swift"`.
+- Store Objective-C symbols in `SymbolGraphs/occ/NotPrivateAPIs.symbols.json` with `interfaceLanguage: "occ"`.
+- Use the same precise identifier for both representations of the same API. Use a separate identifier for each distinct overload or symbol.
+- Give each language its actual symbol kind, name, path, declaration fragments, and function signature. Preserve Objective-C selectors and parameter types, including distinctions that are not visible in Swift.
+- Relate members to their containing type with a `memberOf` relationship in each graph. Use native relationships for inheritance or conformance when known.
+- Keep availability and other shared facts consistent across the language graphs.
+
+Use the existing [Swift graph](Sources/NotPrivateAPIs/NotPrivateAPIs.docc/SymbolGraphs/swift/NotPrivateAPIs.symbols.json) and [Objective-C graph](Sources/NotPrivateAPIs/NotPrivateAPIs.docc/SymbolGraphs/occ/NotPrivateAPIs.symbols.json) as templates. Keep the file names the same in their separate language folders so DocC treats both as primary symbol graphs.
+
+DocC combines the representations into one reference page and displays the appropriate declaration when the reader changes the language. Do not add a second Markdown page, a pair of labeled Swift/Objective-C code blocks, or a tab navigator to imitate the language selector.
+
+A private Objective-C API may not be imported by UIKit's public Swift module. A Swift representation describes the API as it would appear when exposed to Swift, not a claim that the public SDK declares it.
+
+### Documentation Extensions
+
+Add the prose for a symbol in one shared Markdown documentation extension. Begin with its fully qualified DocC symbol link. Use the Swift spelling when the symbol is available in Swift.
+
+For example, the property reference can be written as:
+
+```markdown
+# ``_UIPortalView/matchesAlpha``
+
+@Metadata {
+    @TitleHeading("Instance Property")
+    @PageColor(green)
+}
+
+Controls whether the portal matches the alpha of its source view.
+
+## Overview
+
+Set `matchesAlpha` to `true` to mirror changes to the source view's
+opacity. Set it to `false` to control the portal's opacity independently.
+
+## Default Value
+
+`false` on a newly initialized portal in the iOS 27 simulator.
+```
+
+The type's extension should curate the members in the appropriate Topics groups:
+
+```markdown
+## Topics
+
+### Initializers
+
+- ``_UIPortalView/init(frame:)``
+- ``_UIPortalView/init(sourceView:)``
+
+### Instance Properties
+
+- ``_UIPortalView/sourceView``
+- ``_UIPortalView/matchesAlpha``
+```
+
+### What to Document
+
+- **Types:** Describe the type's purpose, how it fits into the framework, and relevant inheritance or conformance. Link its initializers, methods, and properties in Topics.
+- **Initializers and methods:** Include the exact declaration in the symbol graph. Describe each parameter using `- Parameter name:` (or a `- Parameters:` list), the result using `- Returns:` when applicable, and any errors using `- Throws:`. Explain required setup, side effects, and meaningful constraints.
+- **Properties:** Include the property type, whether it is read-only or read-write, and its getter or setter when the selector differs from the property name. Describe the default value if verified, valid values where known, and how changing the property affects behavior. Use a `## Default Value` section for a meaningful default.
+- **Relationships:** Link companion properties and methods where their behavior depends on one another. Do not repeat a related symbol's full explanation.
+
+The API reference should make it possible to look up a signature, parameter, or property without having to read through the full example.
+
+## 3. Availability and Deprecation
+
+Compare versioned runtime headers for the exact API before assigning availability. Check the containing type and each member separately. Account for changes to parameter lists, property types, selectors, or return types rather than assuming every member was introduced with the class.
+
+Use DocC's native availability information:
+
+- For native symbols, add availability entries in both language graphs. Use the appropriate `introduced`, `deprecated`, or `obsoleted` version values where supported by evidence.
+- For conceptual articles, use `@Available(iOS, introduced: "12.0")` in the `@Metadata` block when applicable.
+- Document a known deprecation or removal using the corresponding metadata. Use the same semantic version object for `deprecated` and `obsoleted` as for `introduced`. Add a DocC deprecation summary if a replacement or migration detail is useful. Do not mark an API as deprecated merely because it is private.
+- Do not infer availability on one operating system from another, or from a public API used in the example. Distinguish the earliest observed declaration in the headers from a confirmed introduction.
+
+For example, a symbol available in iOS 12 can include the following graph entry:
+
+```json
+"availability": [
+    {
+        "domain": "iOS",
+        "introduced": { "major": 12, "minor": 0, "patch": 0 }
+    }
+]
+```
+
+Use the availability badges rather than adding a separate version history or repeating availability in each Overview. If a compatibility detail cannot be represented in the metadata and affects usage, explain it beside the relevant API. Include links to pinned runtime headers and the basis for any availability claims in the PR description.
+
+## 4. Page Metadata
+
+Use `@TitleHeading` and `@PageColor` to identify the kind of page. The first paragraph after the metadata is the abstract and should be a short description of the API.
+
+| Page type | Color |
+| --- | --- |
+| Class, Structure | Blue |
+| Instance Method, Type Method, Initializer, Technology Overview | Red |
+| Instance Property, Type Property | Green |
+| Protocol | Orange |
+| Tool | Purple |
+
+For a conceptual article, use a plain H1 title with the article's name. For a native reference page, use a symbol link in the H1 as shown above. Do not repeat a native symbol's declaration in a separate Markdown section.
+
+## 5. Overview and Examples
+
+Use a `## Overview` to explain the API's behavior, its purpose, and the settings or companion APIs needed to use it. Start with what the API does rather than who discovered it.
+
+- Give a concrete use case. Introduce examples as examples, such as “For example, a portal can keep shared artwork visible during a transition.”
+- Describe how Apple uses the API when there is evidence for that use. Do not infer an implementation from a similar-looking effect.
+- Use a `## Example` for complete, compilable example code when the API is practical to demonstrate. Link a shared example from individual members when a full duplicate would add no value.
+- Guard access to private classes and selectors where appropriate. Explain required setup, including any dependency on a particular view hierarchy or public API version.
+- Use properly labeled Swift or Objective-C code fences for example code. Example code is distinct from the native language-specific API declaration.
+- Use `> Tip:` to explain a public API alternative if one exists for the effect. Do not claim it replaces behavior it does not reproduce.
+
+Write plainly. Use direct verbs, complete sentences, and no semicolons in prose. Do not add unnecessary discovery history, patch-version details, unverified claims about implementation, or filler. Preserve relevant constraints and uncertainty.
+
+### Warnings
+
+Include a brief warning for private APIs. If availability is unknown, use the established wording:
+
+```markdown
+> Warning: It is unknown when this class was added, and exactly which operating systems and versions support it. Testing is required before production use, and `APIName` may be removed at any time.
+```
+
+Adapt the subject and availability wording to the API where evidence establishes an introduction. Do not repeat a known version already displayed in the availability badge. Distinguish header evidence from runtime behavior.
+
+## 6. Visual Examples
+
+Use visual demonstrations for UI APIs when they help explain the effect. Prefer an original researcher's relevant demo when it can be reused, or record a meaningful example on a simulator or device. Do not publish arbitrary test screens just because they were used for verification.
+
+- Convert recordings to looping GIFs and store them in `Resources` with an API-specific filename.
+- Use clear screenshots or side-by-side comparisons for properties where a static comparison explains the effect better.
+- Embed the media in the Overview using normal Markdown image syntax, such as `![One confetti animation mirrored in two previews](_UIPortalView-Confetti.gif)`.
+- Use meaningful captions or alternative text. Keep the recording readable and the file size reasonable.
+- Describe what the example actually demonstrates. Verify the rendered media and distinguish original recordings from third-party demonstrations.
+
+## 7. Credits and Sources
+
+Use a `## Credits` section with one bullet per researcher:
+
+```markdown
+## Credits
+
+- [Bryce Bostwick](https://bryce.co)
+```
+
+Use the established display name and profile URL wherever a researcher already appears in the docs. Link to specific posts, articles, code or recordings beside the relevant explanation. Keep Credits before Topics so that DocC does not interpret credit links as curated symbols.
+
+Research beyond the initial post. Look for original articles, gists, demos, relevant implementations, and versioned runtime headers. Attribute unverified researcher observations, and cite the header evidence used to establish declarations and availability in the PR.
+
+## 8. Verification
+
+Before opening or updating a PR:
+
+1. Compare source declarations with the relevant headers. Check the exact selector, parameter and return types, property mutability, defaults, and availability. Do not infer behavior solely from a name.
+2. Compile and run practical examples when possible. Test the property or method itself rather than relying on the example's deployment target. Report what was observed and what remains unverified.
+3. Build the DocC catalog, including the compiler-produced and documentation-only symbol graphs. Verify the native language selector, declarations, parameter sections, and matching availability in both languages.
+4. Check that Topics, links, examples, images, and GIFs resolve and render correctly. Check for new build warnings and report any existing warnings separately.
+5. Confirm the PR contains the reference pages, prose, examples, source evidence, and validation results needed for the API.
