@@ -6,7 +6,7 @@ An object that manages image data in your app.
     @Available(iOS, introduced: "2.0")
     @Available("iPadOS", introduced: "2.0")
     @Available("Mac Catalyst", introduced: "13.1")
-    @Available(tvOS)
+    @Available(tvOS, introduced: "9.0")
     @Available(visionOS, introduced: "1.0")
     @Available(watchOS, introduced: "2.0")
     @PageColor(blue)

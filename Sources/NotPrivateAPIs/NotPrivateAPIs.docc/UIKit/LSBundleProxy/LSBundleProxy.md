@@ -11,13 +11,13 @@ Not much is known about `LSBundleProxy`, but it seems to manage components of ap
 
 > Important: `LSBundleProxy` is not available until runtime. Adding the following linker flag in the build settings will alleviate this issue: `-Wl,-U,_OBJC_CLASS_$_LSBundleProxy`
 
-## Topics
-
-- <doc:bundleProxyForCurrentProcess>
-
 ## Credits
 
  - [Bryce Bostwick](https://bryce.co)
+
+## Topics
+
+- <doc:bundleProxyForCurrentProcess>
 
 ## See Also
 
