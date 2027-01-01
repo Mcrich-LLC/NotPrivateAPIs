@@ -30,19 +30,26 @@ The extension returns `nil` if the method or the symbol is unavailable:
 import UIKit
 
 extension UIImage {
-    static func privateSymbol(named name: String, configuration: UIImage.Configuration? = nil) -> UIImage? {
+    static func privateSymbol(named name: String) -> UIImage? {
         let selector = NSSelectorFromString("_systemImageNamed:withConfiguration:allowPrivate:")
+        
         guard responds(to: selector) else { return nil }
-        typealias SystemImage = @convention(c) (AnyClass, Selector, NSString, UIImage.Configuration?, Bool) -> UIImage?
-        let systemImage = unsafeBitCast(method(for: selector), to: SystemImage.self)
-        return systemImage(self, selector, name as NSString, configuration, true)
+        
+        // Define the function type matching the objective-c selector signature
+        let type = (@convention(c) (AnyClass, Selector, String, UIImage.SymbolConfiguration?, Bool) -> UIImage?).self
+        let implementation = UIImage.method(for: selector)
+        let method = unsafeBitCast(implementation, to: type)
+        
+        // Call the method with allowPrivate set to true
+        return method(UIImage.self, selector, name, nil, true)
     }
 }
+```
 
-@MainActor
-func makeSymbolView() -> UIImageView {
-    UIImageView(image: UIImage.privateSymbol(named: "apple.visual.intelligence"))
-}
+Then load a private symbol by name:
+
+```swift
+let image = UIImage.privateSymbol(named: "apple.visual.intelligence")
 ```
 
 ## Credits

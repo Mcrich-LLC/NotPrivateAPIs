@@ -28,10 +28,10 @@ Display a private symbol:
 ```swift
 import SwiftUI
 
-struct PrivateSymbolView: View {
+struct ContentView: View {
     var body: some View {
+        // Example: Using a private symbol
         Image(_internalSystemName: "apple.visual.intelligence")
-            .font(.largeTitle)
     }
 }
 ```

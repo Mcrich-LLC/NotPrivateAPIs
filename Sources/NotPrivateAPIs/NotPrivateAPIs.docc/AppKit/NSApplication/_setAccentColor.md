@@ -23,20 +23,20 @@ Call the method on the main thread before you create the app's interface.
 
 ## Example
 
-The function leaves the accent color unchanged if the method is unavailable:
+The accent color stays the same if the method is unavailable:
 
 ```swift
 import AppKit
 
-@MainActor
-func useCustomAccentColor() {
-    let app = NSApplication.shared
-    let selector = NSSelectorFromString("_setAccentColor:")
-    guard app.responds(to: selector) else { return }
+let app = NSApplication.shared
+let selector = NSSelectorFromString("_setAccentColor:")
 
+if app.responds(to: selector) {
     let accent = NSColor(srgbRed: 0.12, green: 0.65, blue: 0.52, alpha: 1)
-    app.perform(selector, with: accent)
+    _ = app.perform(selector, with: accent)
 }
+
+print(NSColor.controlAccentColor.usingColorSpace(.sRGB) as Any)
 ```
 
 ## Credits
