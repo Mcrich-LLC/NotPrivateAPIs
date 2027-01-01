@@ -1,43 +1,54 @@
-# setAttributedPlaceholder(\_:)
-A placeholder for UITextViews
+# ``UITextView/setAttributedPlaceholder(_:)``
 
 @Metadata {
     @TitleHeading("Instance Method")
     @PageColor(red)
 }
 
+Sets the text to display while the text view is empty.
+
+- Parameter attributedPlaceholder: The placeholder text, or `nil` to remove it.
+
 ## Overview
 
-Adding a placeholder string has been possible for a long time with [`UITextField`](https://developer.apple.com/documentation/uikit/UITextField), but for some reason not (publicly) with the [`UITextView`](<doc:UITextView>) counterpart. No more subclassing [`UITextView`](<doc:UITextView>) and manually showing/hiding a [`UILabel`](https://developer.apple.com/documentation/uikit/UILabel)
+Use this method to add a placeholder to a text view without placing a label over it. `UITextField` has a similar public [attributedPlaceholder](https://developer.apple.com/documentation/uikit/uitextfield/attributedplaceholder) property.
 
-> Warning: It is unknown when `setAttributedPlaceholder(_:)` was added to `UITextView` and exactly which operating systems/versions support it. Testing is required before release into production and `setAttributedPlaceholder(_:)` may be removed in the future.
+![A text view that hides its placeholder when text is entered](setAttributedPlaceholder-Video)
 
-![An example of this UI](setAttributedPlaceholder-Video)
+UIKit hides the placeholder when the text view contains text. The placeholder uses the font of the text view unless the attributed string includes its own font. Attributes such as a foreground color are also applied.
+
+> Tip: For a single line of text, use a public [UITextField](https://developer.apple.com/documentation/uikit/uitextfield) instead.
+
+> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `setAttributedPlaceholder(_:)` may be removed at any time.
 
 ## Example
 
-Here is a full example of this implementation:
+Use `PlaceholderController` as your root view controller. The text view has no placeholder if the method is unavailable.
+
 ```swift
 import UIKit
 
-class TextViewController: UIViewController (
-    override func viewDidLoad) {
+final class PlaceholderController: UIViewController {
+    override func viewDidLoad() {
         super.viewDidLoad()
+        view.backgroundColor = .systemBackground
 
         let textView = UITextView()
-        textView.font = .preferredFont(forTextStyle: .body) 
+        textView.font = .preferredFont(forTextStyle: .body)
         textView.backgroundColor = .secondarySystemBackground
         textView.translatesAutoresizingMaskIntoConstraints = false
 
-        let string = NSAttributedString(string: "Placeholder")
-        textView.perform(NSSelectorFromString("setAttributedPlaceholder:"), with: string)
+        let selector = NSSelectorFromString("setAttributedPlaceholder:")
+        if textView.responds(to: selector) {
+            textView.perform(selector, with: NSAttributedString(string: "Placeholder"))
+        }
 
         view.addSubview(textView)
-
         NSLayoutConstraint.activate([
-            textView.centerXAnchor.constraint(equalto: view.centerXAnchor),
+            textView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             textView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-            textView.widthAnchor.constraint(equalToConstant: 200), textView.heightAnchor.constraint(equalToConstant: 200),
+            textView.widthAnchor.constraint(equalToConstant: 200),
+            textView.heightAnchor.constraint(equalToConstant: 200)
         ])
     }
 }

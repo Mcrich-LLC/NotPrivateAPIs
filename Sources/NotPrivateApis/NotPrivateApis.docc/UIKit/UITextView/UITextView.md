@@ -1,18 +1,15 @@
-# UITextView
+# ``UITextView``
 
 @Metadata {
     @TitleHeading("Class")
-    @Available(iOS, introduced: "2.0")
-    @Available("iPadOS", introduced: "2.0")
-    @Available("Mac Catalyst", introduced: "13.1")
-    @Available(tvOS, introduced: "9.0")
-    @Available(visionOS, introduced: "1.0")
     @PageColor(blue)
 }
+
 A scrollable, multiline text region.
 
 ## Overview
-UITextView supports the display of text using custom style information and also supports text editing. You typically use a text view to display multiple lines of text, such as when displaying the body of a large text document.
+
+`UITextView` supports the display of text using custom style information and also supports text editing. You typically use a text view to display multiple lines of text, such as when displaying the body of a large text document.
 This class supports multiple text styles through use of the [`attributedText`](https://developer.apple.com/documentation/uikit/uitextview/1618626-attributedtext) property. (Styled text isn’t supported in versions of iOS earlier than iOS 6.) Setting a value for this property causes the text view to use the style information provided in the attributed string. You can still use the [`font`](https://developer.apple.com/documentation/uikit/uitextview/1618600-font), [`textColor`](https://developer.apple.com/documentation/uikit/uitextview/1618601-textcolor), and [`textAlignment`](https://developer.apple.com/documentation/uikit/uitextview/1618618-textalignment) properties to set style attributes, but those properties apply to all of the text in the text view. It’s recommended that you use a text view—and not a [`UIWebView`](https://developer.apple.com/documentation/uikit/uiwebview) object—to display both plain and rich text in your app.
 
 ### Manage the keyboard
@@ -35,8 +32,22 @@ In iOS 6 and later, if you assign a value to this view’s [`restorationIdentifi
 During the next launch cycle, the view attempts to restore these properties to their saved values. If the selection range can’t be applied to the text in the restored view, no text is selected. For more information about how state preservation and restoration works, see [App Programming Guide for iOS](https://developer.apple.com/library/archive/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/Introduction/Introduction.html#//apple_ref/doc/uid/TP40007072).
 For design guidance, see [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/components/content/text-views/).
 
+### Placeholder text
+The private ``UITextView/setAttributedPlaceholder(_:)`` method displays placeholder text while the text view is empty.
+
+> Warning: Availability of the private members is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and the private members may be removed at any time.
+
+The Swift declarations describe the private Objective-C API in Swift terms. UIKit does not expose these symbols through its public Swift module.
+
 Full Documentation [Here](https://developer.apple.com/documentation/uikit/UITextView)
+
+## Credits
+
+ - [Seb Vidal](https://x.com/SebJVidal)
 
 ## Topics
 
-- <doc:setAttributedPlaceholder>
+### Placeholder text
+
+- ``UITextView/setAttributedPlaceholder(_:)``
+- ``UITextView/attributedPlaceholder()``

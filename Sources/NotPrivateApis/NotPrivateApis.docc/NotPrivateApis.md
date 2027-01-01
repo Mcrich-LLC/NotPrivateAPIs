@@ -64,10 +64,10 @@ At compile time, PrivateObfuscationMacro will do the heavy lifting for you and c
 - ``UIAlertController``
 - <doc:UIApplication>
 - ``UIMenu``
-- <doc:UINavigationController>
-- <doc:UINavigationBar>
-- <doc:UINavigationItem>
-- <doc:UITextView>
+- ``UINavigationController``
+- ``UINavigationBar``
+- ``UINavigationItem``
+- ``UITextView``
 - <doc:UIImage>
 - ``UISegmentedControl``
 - ``UISheetPresentationController``

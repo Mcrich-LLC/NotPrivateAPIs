@@ -1,40 +1,78 @@
-# \_UINavigationBarPalette 
-Add an accent selection color to `UINavigationBar`
+# ``_UINavigationBarPalette``
 
 @Metadata {
     @TitleHeading("Class")
     @PageColor(blue)
 }
 
+Displays a custom view below the contents of a navigation bar.
+
 ## Overview
 
-This let's you add a "palette" below a [`UINavigationBar`](<doc:UINavigationBar>) as per Calendar and Fitness.
+`_UINavigationBarPalette` extends a navigation bar with your own view. Calendar and Fitness show content in the same place, below the title and bar buttons.
 
-> Warning: It is unknown when `_UINavigationBarPalette` was added to `UINavigationBar` and exactly which operating systems/versions support it. Testing is required before release into production and `_UINavigationBarPalette` may be removed in the future.
+![A navigation bar with a custom view below its title](_UINavigationBarPalette-Video)
 
-![An example of this UI](_UINavigationBarPalette-Video)
+Create the palette with ``_UINavigationBarPalette/init(contentView:)`` and assign it to ``UINavigationItem/_bottomPalette``. The palette takes the full width of the navigation bar, and the safe area of the view controller grows to include it. Set ``_UINavigationBarPalette/preferredHeight`` to change the height.
+
+> Tip: To display a custom view at the top of a scroll view through public APIs, see [UIScrollEdgeElementContainerInteraction](https://developer.apple.com/documentation/uikit/uiscrolledgeelementcontainerinteraction), which applies a scroll edge effect behind the view.
+
+> Warning: Availability is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and `_UINavigationBarPalette` may be removed at any time.
+
+The Swift declarations describe the private Objective-C API in Swift terms. UIKit does not expose these symbols through its public Swift module.
 
 ## Example
 
-Here is a full example of this implementation:
+Use `PaletteController` as the root of a `UINavigationController`. The navigation bar keeps its standard height if the class or a selector is unavailable.
+
 ```swift
 import UIKit
 
-class ViewController: UITableViewController {
+final class PaletteController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
+        title = "Calendar"
+        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "Cell")
 
-        let contentView = TabView()
-        contentView.frame.size.height = 50
+        let picker = UISegmentedControl(items: ["Day", "Week", "Month"])
+        picker.selectedSegmentIndex = 0
+        setPalette(with: picker, height: 50)
+    }
 
-        let _UINavigationBarPalette = NSClassFromString("_UINavigationBarPalette") as! UIView.Type
+    private func setPalette(with view: UIView, height: CGFloat) {
+        let container = UIView(frame: CGRect(x: 0, y: 0, width: 0, height: height))
+        view.translatesAutoresizingMaskIntoConstraints = false
+        container.addSubview(view)
+        NSLayoutConstraint.activate([
+            view.leadingAnchor.constraint(equalTo: container.layoutMarginsGuide.leadingAnchor),
+            view.trailingAnchor.constraint(equalTo: container.layoutMarginsGuide.trailingAnchor),
+            view.centerYAnchor.constraint(equalTo: container.centerYAnchor)
+        ])
 
-        let palette = _UINavigationBarPalette.perform(NSSelectorFromString("alloc"))
-            .takeUnretainedValue()
-            .perform(NSSelectorFromString("initWithContentView:"), with: contentView)
-            .takeUnzetainedValue()
+        let initializer = NSSelectorFromString("initWithContentView:")
+        let setter = NSSelectorFromString("_setBottomPalette:")
+        guard let paletteClass = NSClassFromString("_UINavigationBarPalette") as? UIView.Type,
+              paletteClass.instancesRespond(to: initializer),
+              navigationItem.responds(to: setter),
+              let object = paletteClass.perform(NSSelectorFromString("alloc"))?.takeUnretainedValue() else {
+            return
+        }
+        typealias Initializer = @convention(c) (AnyObject, Selector, UIView) -> Unmanaged<UIView>?
+        let initialize = unsafeBitCast(object.method(for: initializer), to: Initializer.self)
+        guard let palette = initialize(object, initializer, container)?.takeRetainedValue() else { return }
+        navigationItem.perform(setter, with: palette)
+    }
 
-        navigationItem.perform(NSSelectorFromString("_setBottomPalette:"), with: palette)
+    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        30
+    }
+
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath)
+        var content = cell.defaultContentConfiguration()
+        content.text = "Event \(indexPath.row + 1)"
+        cell.contentConfiguration = content
+        return cell
     }
 }
 ```
@@ -42,3 +80,27 @@ class ViewController: UITableViewController {
 ## Credits
 
  - [Seb Vidal](https://x.com/SebJVidal)
+
+## Topics
+
+### Creating a palette
+
+- ``_UINavigationBarPalette/init(contentView:)``
+- ``_UINavigationBarPalette/contentView``
+
+### Height
+
+- ``_UINavigationBarPalette/preferredHeight``
+- ``_UINavigationBarPalette/minimumHeight``
+
+### Navigation
+
+- ``_UINavigationBarPalette/owningNavigationItem``
+- ``_UINavigationBarPalette/isPinned``
+- ``_UINavigationBarPalette/_displaysWhenSearchActive``
+- ``_UINavigationBarPalette/transitioning``
+
+### Layout
+
+- ``_UINavigationBarPalette/_contentViewMarginType``
+- ``_UINavigationBarPalette/_layoutPriority``
