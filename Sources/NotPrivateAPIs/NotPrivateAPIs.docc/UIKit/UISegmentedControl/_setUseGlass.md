@@ -1,45 +1,57 @@
-# \_setUseGlass(\_:)
-
-Enables or disables the Liquid Glass appearance for the segmented control.
+# ``UISegmentedControl/_setUseGlass(_:)``
 
 @Metadata {
     @TitleHeading("Instance Method")
     @PageColor(red)
 }
 
+Sets whether the segmented control uses Liquid Glass.
+
+- Parameter useGlass: `true` to use Liquid Glass, or `false` to use the default appearance.
+
 ## Overview
 
-This private method enables the Liquid Glass material on a `UISegmentedControl`. When enabled, the segmented control adopts the glassy appearance consistent with iOS 26's Liquid Glass design language. This works for both UIKit and SwiftUI (via `UIViewRepresentable` or appearance proxies) on UIKit devices.
-
-> Warning: It is suspected that `_setUseGlass(_:)` was added to `UISegmentedControl` in iOS 26.0, but it is unknown exactly which operating systems/versions support it. Testing is required before release into production and `_setUseGlass(_:)` may be removed in the future.
-
-## Demo
+Pass `true` to draw the track and the selected segment with Liquid Glass. Read the current setting with ``UISegmentedControl/_useGlass()``.
 
 @TabNavigator {
     @Tab("Default") {
-        ![Default segmented control](_setUseGlass-default)
+        ![A segmented control with the default appearance](_setUseGlass-default)
     }
 
     @Tab("Glass") {
-        ![Glass segmented control](_setUseGlass-glass)
+        ![A segmented control with Liquid Glass](_setUseGlass-glass)
     }
 }
 
+The parameter is a Boolean value rather than an object, so do not call the method with `perform(_:with:)`.
+
+> Warning: It is unknown when `_setUseGlass(_:)` will change or be removed. Test it on each version you support before using it in production.
+
 ## Example
 
-You can access this method using `perform(_:with:)`.
+Declare the selector in an Objective-C protocol to pass the Boolean value correctly. To change every segmented control, including those in SwiftUI, call the method on the appearance proxy before creating the controls.
 
 ```swift
-let segmentedControl = UISegmentedControl(items: ["One", "Two", "Three"])
-segmentedControl.perform(NSSelectorFromString("_setUseGlass:"), with: true)
-```
+import UIKit
 
-## Setting all UISegmentedControls to use glass
+@objc private protocol SegmentedControlGlass {
+    @objc(_setUseGlass:)
+    func setUseGlass(_ useGlass: Bool)
+}
 
-To set all `UISegmentedControl` instances to use glass, you can use the following code:
+extension UISegmentedControl {
+    private static let supportsGlass = instancesRespond(to: NSSelectorFromString("_setUseGlass:"))
 
-```swift
-UISegmentedControl.appearance().perform(NSSelectorFromString("_setUseGlass:"), with: true)
+    func useGlass(_ useGlass: Bool) {
+        guard Self.supportsGlass else { return }
+        unsafeBitCast(self, to: (any SegmentedControlGlass).self).setUseGlass(useGlass)
+    }
+
+    static func useGlassEverywhere() {
+        guard supportsGlass else { return }
+        unsafeBitCast(appearance(), to: (any SegmentedControlGlass).self).setUseGlass(true)
+    }
+}
 ```
 
 ## Credits

@@ -1,15 +1,11 @@
-# UISegmentedControl
-A horizontal control that consists of multiple segments, each segment functioning as a discrete button.
+# ``UISegmentedControl``
 
 @Metadata {
     @TitleHeading("Class")
-    @Available(iOS, introduced: "2.0")
-    @Available("iPadOS", introduced: "2.0")
-    @Available("Mac Catalyst", introduced: "13.1")
-    @Available(tvOS, introduced: "9.0")
-    @Available(visionOS, introduced: "1.0")
     @PageColor(blue)
 }
+
+A horizontal control that consists of multiple segments, each segment functioning as a discrete button.
 
 ## Overview
 
@@ -20,7 +16,7 @@ You register the target-action methods for a segmented control using the [`valu
 @TabNavigator {
     @Tab("Swift") {
         ```swift
-        segmentedControl.addTarget(self, action: "action:", forControlEvents: .valueChanged)
+        segmentedControl.addTarget(self, action: #selector(action(_:)), for: .valueChanged)
         ```
     }
 
@@ -39,8 +35,13 @@ How you configure a segmented control can affect its display behavior:
 - If you set a segmented control to have a momentary style, a segment doesn’t show itself as selected (blue background) when the user touches it. The disclosure button is always momentary and doesn’t affect the actual selection.    
 - In versions of iOS prior to 3.0, if a segmented control has only two segments, then it behaves like a switch — tapping the currently-selected segment causes the other segment to be selected. In iOS 3.0 and later, tapping the currently-selected segment doesn’t cause the other segment to be selected.
 
+To use the Liquid Glass appearance, call ``UISegmentedControl/_setUseGlass(_:)``.
+
 Full Documentation [Here](https://developer.apple.com/documentation/uikit/uisegmentedcontrol)
 
 ## Topics
 
-- <doc:_setUseGlass>
+### Liquid Glass
+
+- ``UISegmentedControl/_setUseGlass(_:)``
+- ``UISegmentedControl/_useGlass()``

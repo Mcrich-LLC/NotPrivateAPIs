@@ -9,7 +9,7 @@ The background of the sheet at non-large detents.
 
 ## Overview
 
-Assign a `UIColor`, a `UIVisualEffect`, or a <doc:_UIViewGlass> to replace the sheet's background while it rests at a smaller detent, such as medium. These types conform to the private ``_UIViewMaterial`` protocol. Use ``UISheetPresentationController/_largeBackground`` for the other detents.
+Assign a `UIColor`, a `UIVisualEffect`, or a ``_UIViewGlass`` to replace the sheet's background while it rests at a smaller detent, such as medium. These types conform to the private ``_UIViewMaterial`` protocol. Use ``UISheetPresentationController/_largeBackground`` for the other detents.
 
 The presented view draws on top of this background, so use a clear or translucent view background to keep it visible. The Objective-C setter is `_setNonLargeBackground:`.
 
@@ -19,7 +19,7 @@ The presented view draws on top of this background, so use a clear or translucen
 
 `nil` on a sheet presentation controller in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_nonLargeBackground` may be removed at any time.
+> Warning: It is unknown when `_nonLargeBackground` will change or be removed. Test it on each version you support before using it in production.
 
 ## Example
 

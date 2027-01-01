@@ -199,13 +199,27 @@ Write plainly. Use direct verbs, complete sentences, and no semicolons in prose.
 
 ### Warnings
 
-Include a brief warning for private APIs. If availability is unknown, use the established wording:
+Include a brief warning for private APIs. If the page shows a minimum version, warn that the API can change rather than that its availability is unknown:
+
+```markdown
+> Warning: It is unknown when `APIName` will change or be removed. Test it on each version you support before using it in production.
+```
+
+On the page of a type, also explain where the version comes from. Members do not need to repeat this:
+
+```markdown
+> Warning: It is unknown when `TypeName` will change or be removed. Test it on each version you support before using it in production. The minimum version comes from the earliest runtime header checked, so this API may also exist in earlier versions or on other platforms.
+```
+
+For a public class with private members, use "the private members" as the subject.
+
+If there is no evidence for a minimum version, use this wording instead:
 
 ```markdown
 > Warning: It is unknown when this class was added, and exactly which operating systems and versions support it. Testing is required before production use, and `APIName` may be removed at any time.
 ```
 
-Adapt the subject and availability wording to the API where evidence establishes an introduction. Do not repeat a known version already displayed in the availability badge. Distinguish header evidence from runtime behavior.
+Do not repeat a version already displayed in the availability badge. Distinguish header evidence from runtime behavior.
 
 ## 6. Visual Examples
 
