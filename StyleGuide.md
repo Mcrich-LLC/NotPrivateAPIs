@@ -94,6 +94,8 @@ Run `python3 generate-symbol-graphs.py` to generate native symbol graphs from th
 
 The generated JSON lives in the catalog's `SymbolGraphs/` directory and is not checked into the repo. Do not edit it by hand. `build-site.sh` runs the generator automatically before building DocC. Run the generator first when building or previewing the catalog directly.
 
+DocC shows "NotPrivateAPIs" and the framework's name beside the availability badges when an API extends a type from another framework. After building DocC, `build-site.sh` runs `remove-module-names.py` so that these pages only show platforms. The names still appear when previewing the catalog directly.
+
 DocC combines both representations into one reference page and displays the appropriate declaration when the reader changes the language. Do not add a second Markdown page, a pair of labeled Swift/Objective-C declarations, or a tab navigator to imitate the language selector.
 
 A private Objective-C API may not be imported by UIKit's public Swift module. A generated Swift representation describes the documentation-only declaration as imported into Swift, not a claim that the public SDK declares it.
