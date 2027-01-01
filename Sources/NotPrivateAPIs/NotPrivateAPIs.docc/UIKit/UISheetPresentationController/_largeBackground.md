@@ -11,7 +11,7 @@ The background of the sheet at large detents.
 
 Assign a `UIColor`, a `UIVisualEffect`, or a ``_UIViewGlass`` to replace the sheet's background while it rests at a large detent. These types conform to the private ``_UIViewMaterial`` protocol. Use ``UISheetPresentationController/_nonLargeBackground`` for the other detents.
 
-The presented view draws on top of this background, so use a clear or translucent view background to keep it visible. The Objective-C setter is `_setLargeBackground:`.
+The presented view draws on top of this background, so use a clear or translucent view background to keep it visible. Set the property with ``UISheetPresentationController/_setLargeBackground(_:)``.
 
 > Tip: To use one visual effect for every detent, set the public [backgroundEffect](https://developer.apple.com/documentation/uikit/uisheetpresentationcontroller/backgroundeffect) property on iOS 26.1 and later.
 

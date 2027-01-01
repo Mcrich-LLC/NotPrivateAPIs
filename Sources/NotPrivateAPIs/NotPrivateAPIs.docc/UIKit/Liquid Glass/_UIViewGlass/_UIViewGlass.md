@@ -143,6 +143,7 @@ final class GlassVariantsController: UIViewController {
 
 - ``_UIViewGlass/flexible``
 - ``_UIViewGlass/_flexVariant``
+- ``_UIViewGlass/_setFlexVariant(_:)``
 - ``_UIViewGlass/highlightsDisplayAngle``
 - ``_UIViewGlass/contentLensing``
 - ``_UIViewGlass/intelligence``
@@ -162,3 +163,4 @@ final class GlassVariantsController: UIViewController {
 - ``_UIViewGlass/identifier``
 - ``_UIViewGlass/debugIdentifier``
 - ``_UIViewGlass/_enabledWithoutSolarium``
+- ``_UIViewGlass/_setEnabledWithoutSolarium(_:)``

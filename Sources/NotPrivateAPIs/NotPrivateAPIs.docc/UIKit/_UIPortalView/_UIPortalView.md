@@ -196,6 +196,11 @@ final class PortalController: UIViewController {
 ### Internal configuration
 
 - ``_UIPortalView/_geometryFrozen``
+- ``_UIPortalView/_isGeometryFrozen()``
+- ``_UIPortalView/_setGeometryFrozen(_:)``
 - ``_UIPortalView/_additionalAnimatableKeyPaths``
+- ``_UIPortalView/_setAdditionalAnimatableKeypaths(_:)``
 - ``_UIPortalView/_allowedInContextTransform``
+- ``_UIPortalView/_setAllowed(inContextTransform:)``
 - ``_UIPortalView/_prefersClientLayer``
+- ``_UIPortalView/_setPrefersClientLayer(_:)``

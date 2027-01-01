@@ -43,4 +43,12 @@ API_AVAILABLE(ios(26.0))
 
 @end
 
+// The extractors omit accessors that a class declares next to the property.
+@interface _UIViewGlass (Accessors)
+
+- (void)_setFlexVariant:(long long)flexVariant API_AVAILABLE(ios(26.0));
+- (void)_setEnabledWithoutSolarium:(BOOL)enabled API_AVAILABLE(ios(27.0));
+
+@end
+
 NS_ASSUME_NONNULL_END

@@ -13,7 +13,7 @@ Set this property before presenting the alert to show your own content above the
 
 ![An alert with a separate custom header](_separatedHeaderContentViewController-Image)
 
-Give the view controller's view a height with a constraint or `preferredContentSize`. The alert sets the width. The Objective-C setter is `_setSeparatedHeaderContentViewController:`.
+Give the view controller's view a height with a constraint or `preferredContentSize`. The alert sets the width. Set the property with ``UIAlertController/_setSeparatedHeaderContentViewController(_:)``.
 
 ## Default Value
 

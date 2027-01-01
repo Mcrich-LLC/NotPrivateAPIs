@@ -43,7 +43,9 @@ Full Documentation [Here](https://developer.apple.com/documentation/uikit/UIAler
 
 - ``UIAlertController/contentViewController``
 - ``UIAlertController/_headerContentViewController``
+- ``UIAlertController/_setHeaderContentViewController(_:)``
 - ``UIAlertController/_separatedHeaderContentViewController``
+- ``UIAlertController/_setSeparatedHeaderContentViewController(_:)``
 
 ### Actions
 
