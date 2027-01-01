@@ -9,17 +9,21 @@ Group documentation by framework and then by type. Give each class, structure, p
 For example:
 
 ```text
+APIHeaders/
+└── iphoneos/
+    └── UIKit/
+        └── _UIPortalView.h
+
+APIInterfaces/
+└── iphoneos/
+    └── NotPrivateAPIs.swiftinterface
+
 NotPrivateAPIs.docc/
 ├── UIKit/
 │   └── _UIPortalView/
 │       ├── _UIPortalView.md
 │       ├── init_sourceView.md
 │       └── matchesAlpha.md
-├── SymbolGraphs/
-│   ├── swift/
-│   │   └── NotPrivateAPIs.symbols.json
-│   └── occ/
-│       └── NotPrivateAPIs.symbols.json
 └── Resources/
     └── _UIPortalView-Confetti.gif
 ```
@@ -30,24 +34,51 @@ Use this structure for new documentation and substantial revisions to existing A
 
 ## 2. API Reference
 
-### Symbol Graphs and Language Representations
+### API Declarations and Language Representations
 
-Use DocC's native symbol reference pages rather than constructing API declarations from Markdown code blocks. Where a symbol graph is not available from the compiler, add a documentation-only symbol to the appropriate graph in `SymbolGraphs`. Do not add an executable shim to the package to create documentation.
+Use DocC's native symbol reference pages rather than constructing API declarations from Markdown code blocks. For Objective-C APIs, write declarations in documentation-only headers under `APIHeaders/<sdk>/<framework>/`. The headers are not compiled into the package or linked into an app.
 
-For APIs callable from Swift and Objective-C, add both language representations:
+For example:
 
-- Store Swift symbols in `SymbolGraphs/swift/NotPrivateAPIs.symbols.json` with `interfaceLanguage: "swift"`.
-- Store Objective-C symbols in `SymbolGraphs/occ/NotPrivateAPIs.symbols.json` with `interfaceLanguage: "occ"`.
-- Use the same precise identifier for both representations of the same API. Use a separate identifier for each distinct overload or symbol.
-- Give each language its actual symbol kind, name, path, declaration fragments, and function signature. Preserve Objective-C selectors and parameter types, including distinctions that are not visible in Swift.
-- Relate members to their containing type with a `memberOf` relationship in each graph. Use native relationships for inheritance or conformance when known.
-- Keep availability and other shared facts consistent across the language graphs.
+```objc
+#import <UIKit/UIKit.h>
 
-Use the existing [Swift graph](Sources/NotPrivateAPIs/NotPrivateAPIs.docc/SymbolGraphs/swift/NotPrivateAPIs.symbols.json) and [Objective-C graph](Sources/NotPrivateAPIs/NotPrivateAPIs.docc/SymbolGraphs/occ/NotPrivateAPIs.symbols.json) as templates. Keep the file names the same in their separate language folders so DocC treats both as primary symbol graphs.
+API_AVAILABLE(ios(12.0))
+@interface _UIPortalView : UIView
 
-DocC combines the representations into one reference page and displays the appropriate declaration when the reader changes the language. Do not add a second Markdown page, a pair of labeled Swift/Objective-C code blocks, or a tab navigator to imitate the language selector.
+@property (nonatomic) BOOL matchesAlpha API_AVAILABLE(ios(12.0));
+- (id)initWithSourceView:(id)sourceView API_AVAILABLE(ios(13.4));
 
-A private Objective-C API may not be imported by UIKit's public Swift module. A Swift representation describes the API as it would appear when exposed to Swift, not a claim that the public SDK declares it.
+@end
+```
+
+- Use the actual Objective-C declarations, including selectors, parameter and return types, property attributes, and explicit nullability when known.
+- Add availability attributes to each type and member based on its own header evidence.
+- Prefer the Swift spelling produced by the Swift importer. Use `NS_SWIFT_NAME` only when an explicit mapping is needed, such as preserving an existing reference's Swift property name.
+
+For Swift-only APIs, declare the API in `APIInterfaces/<sdk>/NotPrivateAPIs.swiftinterface`. Use one interface per SDK. Import the required public frameworks and write the actual declaration, without method bodies or placeholder implementations. Include the Swift interface format and module flags. For example:
+
+```swift
+// swift-interface-format-version: 1.0
+// swift-module-flags: -target arm64-apple-ios12.0 -enable-library-evolution -module-name NotPrivateAPIs
+import Swift
+
+@available(iOS 16.0, *)
+public struct _Example {
+    public init(value: Swift.Int)
+    public var value: Swift.Int { get set }
+}
+```
+
+Use `@available` on the Swift declarations. The Swift symbol graph extractor reads the interface directly, generating Swift-only reference pages. Do not invent Objective-C declarations for these APIs.
+
+Run `python3 generate-symbol-graphs.py` to generate native symbol graphs from the headers and Swift interfaces. The generator uses Clang ExtractAPI and the Swift symbol graph extractor. It restores underscore-prefixed Objective-C names that Clang would otherwise omit and checks that the header-derived graphs contain matching symbols and version attributes. The Swift interface contributes only Swift symbols.
+
+The generated JSON lives in the catalog's `SymbolGraphs/` directory and is not checked into the repo. Do not edit it by hand. `build-site.sh` runs the generator automatically before building DocC. Run the generator first when building or previewing the catalog directly.
+
+DocC combines both representations into one reference page and displays the appropriate declaration when the reader changes the language. Do not add a second Markdown page, a pair of labeled Swift/Objective-C declarations, or a tab navigator to imitate the language selector.
+
+A private Objective-C API may not be imported by UIKit's public Swift module. A generated Swift representation describes the documentation-only declaration as imported into Swift, not a claim that the public SDK declares it.
 
 ### Documentation Extensions
 
@@ -94,7 +125,7 @@ The type's extension should curate the members in the appropriate Topics groups:
 ### What to Document
 
 - **Types:** Describe the type's purpose, how it fits into the framework, and relevant inheritance or conformance. Link its initializers, methods, and properties in Topics.
-- **Initializers and methods:** Include the exact declaration in the symbol graph. Describe each parameter using `- Parameter name:` (or a `- Parameters:` list), the result using `- Returns:` when applicable, and any errors using `- Throws:`. Explain required setup, side effects, and meaningful constraints.
+- **Initializers and methods:** Include the exact declaration in the header or Swift interface. Describe each parameter using `- Parameter name:` (or a `- Parameters:` list), the result using `- Returns:` when applicable, and any errors using `- Throws:`. Explain required setup, side effects, and meaningful constraints.
 - **Properties:** Include the property type, whether it is read-only or read-write, and its getter or setter when the selector differs from the property name. Describe the default value if verified, valid values where known, and how changing the property affects behavior. Use a `## Default Value` section for a meaningful default.
 - **Relationships:** Link companion properties and methods where their behavior depends on one another. Do not repeat a related symbol's full explanation.
 
@@ -106,20 +137,15 @@ Compare versioned runtime headers for the exact API before assigning availabilit
 
 Use DocC's native availability information:
 
-- For native symbols, add availability entries in both language graphs. Use the appropriate `introduced`, `deprecated`, or `obsoleted` version values where supported by evidence.
+- For native Objective-C symbols, use `API_AVAILABLE`, `API_DEPRECATED`, and `API_UNAVAILABLE` on the declaration. Use Clang's availability attribute for an evidenced obsoletion. For Swift declarations, use `@available`. The compiler-generated graphs carry the metadata into DocC.
 - For conceptual articles, use `@Available(iOS, introduced: "12.0")` in the `@Metadata` block when applicable.
-- Document a known deprecation or removal using the corresponding metadata. Use the same semantic version object for `deprecated` and `obsoleted` as for `introduced`. Add a DocC deprecation summary if a replacement or migration detail is useful. Do not mark an API as deprecated merely because it is private.
+- Add a DocC deprecation summary when a replacement or migration detail is useful. Do not mark an API as deprecated merely because it is private.
 - Do not infer availability on one operating system from another, or from a public API used in the example. Distinguish the earliest observed declaration in the headers from a confirmed introduction.
 
-For example, a symbol available in iOS 12 can include the following graph entry:
+For example, a property first observed in iOS 12 can be declared as:
 
-```json
-"availability": [
-    {
-        "domain": "iOS",
-        "introduced": { "major": 12, "minor": 0, "patch": 0 }
-    }
-]
+```objc
+@property (nonatomic) BOOL matchesAlpha API_AVAILABLE(ios(12.0));
 ```
 
 Use the availability badges rather than adding a separate version history or repeating availability in each Overview. If a compatibility detail cannot be represented in the metadata and affects usage, explain it beside the relevant API. Include links to pinned runtime headers and the basis for any availability claims in the PR description.
@@ -191,6 +217,6 @@ Before opening or updating a PR:
 
 1. Compare source declarations with the relevant headers. Check the exact selector, parameter and return types, property mutability, defaults, and availability. Do not infer behavior solely from a name.
 2. Compile and run practical examples when possible. Test the property or method itself rather than relying on the example's deployment target. Report what was observed and what remains unverified.
-3. Build the DocC catalog, including the compiler-produced and documentation-only symbol graphs. Verify the native language selector, declarations, parameter sections, and matching availability in both languages.
+3. Generate the symbol graphs and build the DocC catalog. Verify the native declarations, parameter sections, and availability. For APIs with both Swift and Objective-C representations, verify the language switch and matching badges.
 4. Check that Topics, links, examples, images, and GIFs resolve and render correctly. Check for new build warnings and report any existing warnings separately.
 5. Confirm the PR contains the reference pages, prose, examples, source evidence, and validation results needed for the API.

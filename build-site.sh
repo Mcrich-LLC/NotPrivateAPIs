@@ -1,5 +1,7 @@
 #! /bin/bash
 
+python3 ./generate-symbol-graphs.py || exit 1
+
 if [ -d "./Build" ]; then
     rm -rf ./Build
 fi
