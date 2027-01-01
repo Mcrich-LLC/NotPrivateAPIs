@@ -5,7 +5,7 @@ description: Add or refine NotPrivateAPIs native DocC API references and concept
 
 # Document an API
 
-Read [StyleGuide.md](../../../StyleGuide.md) in full before editing. It is the standard for both native symbol reference pages and conceptual documentation. Inspect related pages and existing symbol graphs before adding new entries. Follow [write-in-my-voice](../write-in-my-voice/SKILL.md) for prose and [comments-docc](../comments-docc/SKILL.md) for DocC and Swift comments.
+Read [StyleGuide.md](../../../StyleGuide.md) in full before editing. It is the standard for both native symbol reference pages and conceptual documentation. Inspect related pages and existing symbol graphs before adding new entries. Follow [write-in-my-voice](../write-in-my-voice/SKILL.md) for prose.
 
 ## Research and establish behavior
 
