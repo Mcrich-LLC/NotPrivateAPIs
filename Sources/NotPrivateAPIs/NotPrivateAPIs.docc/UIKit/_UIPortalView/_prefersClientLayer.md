@@ -9,7 +9,7 @@ A flag associated with the portal’s choice of client layer.
 
 ## Overview
 
-The exact layer selection behavior has not been verified.
+The exact layer selection behavior has not been verified. Set the property with ``_UIPortalView/_setPrefersClientLayer(_:)``.
 
 ## Default Value
 

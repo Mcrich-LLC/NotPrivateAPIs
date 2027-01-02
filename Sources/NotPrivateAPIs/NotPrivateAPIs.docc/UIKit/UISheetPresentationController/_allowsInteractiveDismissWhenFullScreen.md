@@ -13,7 +13,7 @@ Set `_allowsInteractiveDismissWhenFullScreen` to `true` along with ``UISheetPres
 
 ![A full-screen sheet presented and dismissed with a swipe](_wantsFullScreen-Video.gif)
 
-The Objective-C setter is `_setAllowsInteractiveDismissWhenFullScreen:`. Call the setter directly, as shown in the ``UISheetPresentationController`` example. In the iOS 27 simulator, `setValue(_:forKey:)` raises an `NSUnknownKeyException` for this key because the setter name starts with an underscore.
+Set the property with ``UISheetPresentationController/_setAllowsInteractiveDismiss(whenFullScreen:)``. See the ``UISheetPresentationController`` example.
 
 ## Default Value
 

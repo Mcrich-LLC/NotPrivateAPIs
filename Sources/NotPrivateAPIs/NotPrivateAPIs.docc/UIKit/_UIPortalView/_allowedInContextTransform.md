@@ -9,7 +9,7 @@ A flag associated with contextual transforms.
 
 ## Overview
 
-The exact condition this flag controls has not been verified.
+The exact condition this flag controls has not been verified. Set the property with ``_UIPortalView/_setAllowed(inContextTransform:)``.
 
 ## Default Value
 

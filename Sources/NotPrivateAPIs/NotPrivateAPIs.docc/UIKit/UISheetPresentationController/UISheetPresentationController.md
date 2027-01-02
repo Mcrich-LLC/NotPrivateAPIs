@@ -96,10 +96,14 @@ final class FullScreenSheetController: UIViewController {
 ### Full-screen presentation
 
 - ``UISheetPresentationController/_wantsFullScreen``
+- ``UISheetPresentationController/_setWantsFullScreen(_:)``
 - ``UISheetPresentationController/_allowsInteractiveDismissWhenFullScreen``
+- ``UISheetPresentationController/_setAllowsInteractiveDismiss(whenFullScreen:)``
 
 ### Background
 
 - ``UISheetPresentationController/_largeBackground``
+- ``UISheetPresentationController/_setLargeBackground(_:)``
 - ``UISheetPresentationController/_nonLargeBackground``
+- ``UISheetPresentationController/_setNonLargeBackground(_:)``
 - ``_UIViewMaterial``

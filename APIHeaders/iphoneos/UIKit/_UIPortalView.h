@@ -34,4 +34,15 @@ API_AVAILABLE(ios(11.0))
 
 @end
 
+// The extractors omit accessors that a class declares next to the property.
+@interface _UIPortalView (Accessors)
+
+- (BOOL)_isGeometryFrozen API_AVAILABLE(ios(13.4));
+- (void)_setGeometryFrozen:(BOOL)geometryFrozen API_AVAILABLE(ios(13.4));
+- (void)_setAdditionalAnimatableKeypaths:(NSSet * _Nullable)keyPaths API_AVAILABLE(ios(18.2));
+- (void)_setAllowedInContextTransform:(BOOL)allowed API_AVAILABLE(ios(18.2));
+- (void)_setPrefersClientLayer:(BOOL)prefersClientLayer API_AVAILABLE(ios(18.2));
+
+@end
+
 NS_ASSUME_NONNULL_END

@@ -9,7 +9,7 @@ A flag for freezing portal geometry.
 
 ## Overview
 
-The getter is `_isGeometryFrozen` and the setter is `_setGeometryFrozen:`. The precise effect and when UIKit changes the flag have not been verified.
+Read the property with ``_UIPortalView/_isGeometryFrozen()`` and set it with ``_UIPortalView/_setGeometryFrozen(_:)``. The precise effect and when UIKit changes the flag have not been verified.
 
 ## Default Value
 

@@ -15,7 +15,7 @@ For example, the action sheet below displays a calendar above its Cancel button.
 
 ![A calendar displayed in an action sheet](_headerContentViewController-Video)
 
-Give the view controller's view a height with a constraint or `preferredContentSize`. The alert sets the width. The Objective-C setter is `_setHeaderContentViewController:`.
+Give the view controller's view a height with a constraint or `preferredContentSize`. The alert sets the width. Set the property with ``UIAlertController/_setHeaderContentViewController(_:)``.
 
 ## Default Value
 
