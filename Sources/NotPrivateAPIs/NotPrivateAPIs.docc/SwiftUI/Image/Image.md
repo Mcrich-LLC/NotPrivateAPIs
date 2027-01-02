@@ -1,17 +1,18 @@
-# Image
-A view that displays an image.
+# ``SwiftUICore/Image``
 
 @Metadata {
     @TitleHeading("Structure")
     @Available(iOS, introduced: "13.0")
     @Available("iPadOS", introduced: "13.0")
     @Available("Mac Catalyst", introduced: "13.0")
-    @Available("macOS", introduced: "10.15")
+    @Available(macOS, introduced: "10.15")
     @Available(tvOS, introduced: "13.0")
     @Available(visionOS, introduced: "1.0")
     @Available(watchOS, introduced: "6.0")
     @PageColor(blue)
 }
+
+A view that displays an image.
 
 ## Overview
 
@@ -31,10 +32,17 @@ Image("Landscape_4")
 Text("Water wheel")
 ```
 
+To load a system symbol that is not available through the public initializers, use ``SwiftUICore/Image/init(_internalSystemName:)``.
+
 Full Documentation [Here](https://developer.apple.com/documentation/swiftui/image)
+
+## Credits
+
+ - [ビスター(Vistar)](https://x.com/vistar941)
 
 ## Topics
 
-### Initializers
+### Private system symbols
 
-- <doc:init_internalSystemName>
+- ``SwiftUICore/Image/init(_internalSystemName:)``
+- ``SwiftUICore/Image/init(_internalSystemName:variableValue:)``

@@ -1,25 +1,29 @@
-# \_setAccentColor(\_:)
-
-Sets the accent color of an AppKit application.
+# ``NSApplication/_setAccentColor(_:)``
 
 @Metadata {
     @TitleHeading("Instance Method")
     @PageColor(red)
 }
 
+Sets the accent color of the app.
+
+- Parameter accentColor: The new accent color, or `nil` to remove the custom color.
+
 ## Overview
 
-Pass an `NSColor` to `_setAccentColor(_:)` on the shared application to set the app's accent color at runtime.
+Call this method on the shared application to change the accent color at runtime. The public `NSColor.controlAccentColor` then resolves to the new color. Pass `nil` to return to the color from System Settings.
 
-[PopTalk](https://github.com/thirteen37/PopTalk/commit/7bd31414ee1af0d10359b50c84e35595ed5b2040) uses this method during application launch to color the selected Settings toolbar item's label and icon, which SwiftUI's `.tint(_:)` on the content did not reach.
+For example, [PopTalk](https://github.com/thirteen37/PopTalk/commit/7bd31414ee1af0d10359b50c84e35595ed5b2040) calls the method at launch to color the selected toolbar item in its Settings window. SwiftUI's `.tint(_:)` modifier on the content did not change that item.
 
-> Tip: To set a fixed app-wide accent color, use an asset catalog color set and set the target's Global Accent Color Name build setting. See Apple's [NSAccentColorName](https://developer.apple.com/documentation/bundleresources/information-property-list/nsaccentcolorname) documentation.
+Call the method on the main thread before you create the app's interface.
 
-> Warning: The method is private. Its earliest supported macOS version is unknown, and Apple may change or remove it in a future release.
+> Tip: To set a fixed accent color, add a color set to your asset catalog and choose it in the target's Global Accent Color Name build setting. See [NSAccentColorName](https://developer.apple.com/documentation/bundleresources/information-property-list/nsaccentcolorname).
+
+> Warning: It is unknown exactly which macOS versions support this API. Testing is required before production use, and `_setAccentColor(_:)` may be removed at any time.
 
 ## Example
 
-Call this on the main thread before constructing the app's interface. If the selector is unavailable, leave the existing accent color unchanged.
+The accent color stays the same if the method is unavailable:
 
 ```swift
 import AppKit

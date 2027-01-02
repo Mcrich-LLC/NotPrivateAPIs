@@ -1,27 +1,30 @@
-# \_systemImageNamed(\_:withConfiguration:allowPrivate:)
-
-Creates a system symbol image with the specified name, configuration, and private access.
+# ``UIImage/_systemImageNamed(_:with:allowPrivate:)``
 
 @Metadata {
     @TitleHeading("Type Method")
     @PageColor(red)
 }
 
+Creates an image from a system symbol, including private symbols.
+
+- Parameter name: The name of the system symbol.
+- Parameter configuration: A configuration for the symbol, such as its size and weight, or `nil` for the default.
+- Parameter allowPrivate: `true` to include private symbols, or `false` to load only public symbols.
+- Returns: The symbol image, or `nil` if there is no symbol with that name.
+
 ## Overview
 
-This private method allows you to load system images (SF Symbols), including private symbols that are normally not accessible via the public `systemImage(named:)` API. See [PrivateSymbols](https://github.com/quentinfasquel/PrivateSymbols) for discovering private symbols.
+Pass `true` for `allowPrivate` to load SF Symbols that Apple reserves for its own apps. For example, `apple.visual.intelligence` loads when `allowPrivate` is `true` and returns `nil` when it is `false`. See [PrivateSymbols](https://github.com/quentinfasquel/PrivateSymbols) to find the names of private symbols.
 
-> Warning: It is unknown when `_systemImageNamed(_:withConfiguration:allowPrivate:)` was added to `UIImage` and exactly which operating systems/versions support it. Testing is required before release into production and `_systemImageNamed(_:withConfiguration:allowPrivate:)` may be removed in the future.
+In SwiftUI, use ``SwiftUICore/Image/init(_internalSystemName:)``.
 
-### Parameters
+> Tip: For public symbols, use [init(systemName:withConfiguration:)](https://developer.apple.com/documentation/uikit/uiimage/init%28systemname:withconfiguration:%29).
 
-- `name`: The name of the system symbol to load.
-- `configuration`: An optional `UIImage.SymbolConfiguration` to apply to the image.
-- `allowPrivate`: A boolean indicating whether to allow loading of private symbols. Set this to `true` to access private symbols.
+> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_systemImageNamed(_:with:allowPrivate:)` may be removed at any time.
 
 ## Example
 
-You can access this method using `unsafeBitCast` to bypass the private API restriction.
+The extension returns `nil` if the method or the symbol is unavailable:
 
 ```swift
 import UIKit
@@ -43,11 +46,12 @@ extension UIImage {
 }
 ```
 
-Then you simply use it like this:
+Then load a private symbol by name:
+
 ```swift
-let image = UIImage.privateSymbol(named: "apple.visual.intelligencess")
+let image = UIImage.privateSymbol(named: "apple.visual.intelligence")
 ```
 
 ## Credits
 
- - [Seb Vidal](https://twitter.com/sebvidal_)
+ - [Seb Vidal](https://x.com/SebJVidal)

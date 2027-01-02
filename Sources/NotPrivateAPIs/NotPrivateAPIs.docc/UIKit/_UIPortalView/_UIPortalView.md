@@ -17,7 +17,7 @@ For example, a portal can preview the same animated confetti at different sizes 
 
 ![A single confetti animation mirrored in light and dark previews](_UIPortalView-Confetti.gif)
 
-For another example, a portal can keep shared artwork visible during a transition, as shown in [this Apple Music-style sheet transition](https://x.com/SebJVidal/status/2137806322212929574). See <doc:_UISheetAnimationController> for the sheet animation itself. For examples of shared coordinates, reflections and distortion effects, see [this exploration of the class](https://livsycode.com/uikit/exploring-_uiportalview-live-view-replication-without-copying-or-snapshots/).
+For another example, a portal can keep shared artwork visible during a transition, as shown in [this Apple Music-style sheet transition](https://x.com/SebJVidal/status/2137806322212929574). See ``_UISheetAnimationController`` for the sheet animation itself. For examples of shared coordinates, reflections and distortion effects, see [this exploration of the class](https://livsycode.com/uikit/exploring-_uiportalview-live-view-replication-without-copying-or-snapshots/).
 
 > Tip: If the content does not need to update while it is mirrored, use the public [snapshotView(afterScreenUpdates:)](https://developer.apple.com/documentation/uikit/uiview/snapshotview%28afterscreenupdates:%29) method instead. For repeated layer content with a uniform transform, see [CAReplicatorLayer](https://developer.apple.com/documentation/quartzcore/careplicatorlayer).
 

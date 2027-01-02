@@ -1,0 +1,17 @@
+// swift-interface-format-version: 1.0
+// swift-module-flags: -target arm64-apple-ios12.0 -enable-library-evolution -module-name NotPrivateAPIs
+import CoreGraphics
+import Swift
+import SwiftUI
+
+@available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, visionOS 1.0, *)
+extension SwiftUI.Image {
+    public init(_internalSystemName systemName: Swift.String)
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, visionOS 1.0, *)
+    public init(_internalSystemName systemName: Swift.String, variableValue: Swift.Double?)
+}
+
+@available(iOS 17.0, *)
+extension SwiftUI.View {
+    public func variableBlur(maxRadius: CoreGraphics.CGFloat, mask: SwiftUI.Image, opaque: Swift.Bool) -> some SwiftUI.View
+}

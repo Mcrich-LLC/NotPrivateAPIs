@@ -1,23 +1,29 @@
-# init(_internalSystemName:)
-
-Creates an image from a system symbol name, allowing access to internal symbols.
+# ``SwiftUICore/Image/init(_internalSystemName:)``
 
 @Metadata {
     @TitleHeading("Initializer")
     @PageColor(red)
 }
 
+Creates an image from a system symbol, including private symbols.
+
+- Parameter systemName: The name of the system symbol.
+
 ## Overview
 
-This initializer allows you to create an `Image` using a system symbol name, akin to `Image(systemName:)`. However, unlike the public API, this initializer allows access to internal/private system symbols that are not publicly exposed. See [PrivateSymbols](https://github.com/quentinfasquel/PrivateSymbols) for discovering private symbols.
+This initializer works like `Image(systemName:)` and can also load SF Symbols that Apple reserves for its own apps. See [PrivateSymbols](https://github.com/quentinfasquel/PrivateSymbols) to find the names of private symbols.
 
-### Parameters
+> Note: The argument label starts with an underscore, but the public SwiftUI interface includes this initializer. You can call it without a runtime lookup.
 
-- `internalSystemName`: The name of the system symbol to load.
+The image is empty if there is no symbol with the name you supply. In UIKit, use ``UIImage/_systemImageNamed(_:with:allowPrivate:)``.
+
+> Tip: For public symbols, use [init(systemName:)](https://developer.apple.com/documentation/swiftui/image/init%28systemname:%29).
+
+> Warning: This API is not documented by Apple. Testing is required before production use, and `init(_internalSystemName:)` may be removed at any time.
 
 ## Example
 
-You can use this initializer directly as it is publicly accessible, despite being intended for internal use.
+Display a private symbol:
 
 ```swift
 import SwiftUI
