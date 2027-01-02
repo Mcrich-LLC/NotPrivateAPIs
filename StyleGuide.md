@@ -74,6 +74,18 @@ API_AVAILABLE(ios(8.0), macCatalyst(13.1), tvos(9.0), visionos(1.0))
 - Keep the `+Private` suffix. A header with the same name as the SDK's header would replace it during generation.
 - Leave the category empty if the page of a public class only groups related private types.
 
+Document a property's setter or getter as its own method when its name does not follow the usual pattern, such as `_setLayoutPriority:` for `_layoutPriority`. Readers need these methods, because key-value coding does not find them. Keep the `setter=` attribute on the property, and declare the method in a category named `Accessors`:
+
+```objc
+@interface _UINavigationBarPalette (Accessors)
+
+- (void)_setLayoutPriority:(long)layoutPriority API_AVAILABLE(ios(13.0));
+
+@end
+```
+
+The extractors omit an accessor that is declared in the same `@interface` as its property. Link the property and its accessors to each other, and list them together in Topics.
+
 For Swift-only APIs, declare the API in `APIInterfaces/<sdk>/NotPrivateAPIs.swiftinterface`. Use one interface per SDK. Import the required public frameworks and write the actual declaration, without method bodies or placeholder implementations. Include the Swift interface format and module flags. For example:
 
 ```swift

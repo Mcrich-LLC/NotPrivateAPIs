@@ -24,3 +24,11 @@
 /documentation/notprivateapis/_actionwithcontentviewcontroller/ /documentation/notprivateapis/uialertaction/_action(withcontentviewcontroller:style:handler:)/ 301
 /documentation/notprivateapis/_menuaccessoryviewprovider /documentation/notprivateapis/_uicontextmenuaccessoryview/ 301
 /documentation/notprivateapis/_menuaccessoryviewprovider/ /documentation/notprivateapis/_uicontextmenuaccessoryview/ 301
+/documentation/notprivateapis/_setnavigationbarhidden /documentation/notprivateapis/uinavigationcontroller/_setnavigationbarhidden(_:edge:duration:)/ 301
+/documentation/notprivateapis/_setnavigationbarhidden/ /documentation/notprivateapis/uinavigationcontroller/_setnavigationbarhidden(_:edge:duration:)/ 301
+/documentation/notprivateapis/_accessoryview /documentation/notprivateapis/uinavigationitem/_largetitleaccessoryview/ 301
+/documentation/notprivateapis/_accessoryview/ /documentation/notprivateapis/uinavigationitem/_largetitleaccessoryview/ 301
+/documentation/notprivateapis/__largetitletwolinemode /documentation/notprivateapis/uinavigationitem/_largetitletwolinemode/ 301
+/documentation/notprivateapis/__largetitletwolinemode/ /documentation/notprivateapis/uinavigationitem/_largetitletwolinemode/ 301
+/documentation/notprivateapis/setattributedplaceholder /documentation/notprivateapis/uitextview/setattributedplaceholder(_:)/ 301
+/documentation/notprivateapis/setattributedplaceholder/ /documentation/notprivateapis/uitextview/setattributedplaceholder(_:)/ 301

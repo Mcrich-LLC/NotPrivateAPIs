@@ -1,18 +1,15 @@
-# UINavigationBar
+# ``UINavigationBar``
 
 @Metadata {
     @TitleHeading("Class")
-    @Available(iOS, introduced: "2.0")
-    @Available("iPadOS", introduced: "2.0")
-    @Available("Mac Catalyst", introduced: "13.1")
-    @Available(tvOS, introduced: "9.0")
-    @Available(visionOS, introduced: "1.0")
     @PageColor(blue)
 }
+
 Navigational controls that display in a bar along the top of the screen, usually in conjunction with a navigation controller.
 
 ## Overview
-A UINavigationBar object is a bar, typically displayed at the top of the window, containing buttons for navigating within a hierarchy of screens. The primary components are a left (back) button, a center title, and an optional right button. You can use a navigation bar as a standalone object or in conjunction with a navigation controller object.
+
+A `UINavigationBar` object is a bar, typically displayed at the top of the window, containing buttons for navigating within a hierarchy of screens. The primary components are a left (back) button, a center title, and an optional right button. You can use a navigation bar as a standalone object or in conjunction with a navigation controller object.
 ![A diagram that identifies the primary components of a navigation bar, including the back item title that connects to the previous view controller, shown on the left side of the diagram, the top item title of the navigation bar and the navigation bar prompt in the middle, and the right bar button item, with the text Done.](UINavigationBar-Image1)
 A navigation bar is most commonly used within a navigation controller. The [`UINavigationController`](https://developer.apple.com/documentation/uikit/uinavigationcontroller) object creates, displays, and manages its associated navigation bar, and uses attributes of the view controllers you add to control the content displayed in the navigation bar.
 To control a navigation bar when using a navigation controller, the following steps are required:
@@ -45,7 +42,7 @@ For more information about creating navigation items, see [`UINavigationItem`](h
 
 ### Customize the appearance of a navigation bar
 Navigation bars have two standard appearance styles: white with dark text or black with light text. Use the [`barStyle`](https://developer.apple.com/documentation/uikit/uinavigationbar/1624955-barstyle) property to select the style. Any changes you make to other navigation bar appearance properties override those inferred from the bar style.
-Navigation bars are translucent by default; their background color is semitransparent. You can make the navigation bar opaque by setting the [`isTranslucent`](https://developer.apple.com/documentation/uikit/uinavigationbar/1624928-istranslucent) property to false.
+Navigation bars are translucent by default, and their background color is semitransparent. You can make the navigation bar opaque by setting the [`isTranslucent`](https://developer.apple.com/documentation/uikit/uinavigationbar/1624928-istranslucent) property to false.
 You can specify a custom tint color for a navigation bar background using the [`barTintColor`](https://developer.apple.com/documentation/uikit/uinavigationbar/1624931-bartintcolor) property. Setting this property overrides the default color inferred from the bar style. As with all [`UIView`](https://developer.apple.com/documentation/uikit/uiview) subclasses, you can control the color of the interactive elements within navigation bars, including button images and titles, using the [`tintColor`](https://developer.apple.com/documentation/uikit/uiview/1622467-tintcolor) property.
 The [`titleTextAttributes`](https://developer.apple.com/documentation/uikit/uinavigationbar/1624953-titletextattributes) property specifies the attributes for displaying the bar’s title text. You can specify the font, text color, text shadow color, and text shadow offset for the title in the text attributes dictionary using the [`font`](https://developer.apple.com/documentation/foundation/nsattributedstring/key/1528839-font), [`foregroundColor`](https://developer.apple.com/documentation/foundation/nsattributedstring/key/1533563-foregroundcolor), and [`shadow`](https://developer.apple.com/documentation/foundation/nsattributedstring/key/1524321-shadow) keys, respectively. For more information about string-formatting attributes, see Character Attributes.
 Use the [`setTitleVerticalPositionAdjustment(_:for:)`](https://developer.apple.com/documentation/uikit/uinavigationbar/1624959-settitleverticalpositionadjustme) method to adjust the vertical position of the title. This method allows you to specify the adjustment dependent on the bar height, which is represented by the [`UIBarMetrics`](https://developer.apple.com/documentation/uikit/uibarmetrics) enum. The following figure shows a navigation bar with custom tint color, title text attributes, and bar tint color.
@@ -76,7 +73,7 @@ Attribute      | Description
 ------------   | ------------------------------------- 
 Title Font     | The font used to render the title in the center of the navigation bar. Access this value at runtime with the value stored against the [`font`](https://developer.apple.com/documentation/foundation/nsattributedstring/key/1528839-font) key in the dictionary in the [`titleTextAttributes`](https://developer.apple.com/documentation/uikit/uinavigationbar/1624953-titletextattributes) property.
 Title Color    | The color used to render the navigation bar title. Access this value at runtime using the [`foregroundColor`](https://developer.apple.com/documentation/foundation/nsattributedstring/key/1533563-foregroundcolor) key in the dictionary in the [`titleTextAttributes`](https://developer.apple.com/documentation/uikit/uinavigationbar/1624953-titletextattributes) property.
-Title Shadow   | Specifies the color and offset of the shadow used when rendering the navigation bar’s title. Access these values at runtime with the dictionary in the [[`titleTextAttributes`](https://developer.apple.com/documentation/uikit/uinavigationbar/1624953-titletextattributes)] property, using the [`shadow`](https://developer.apple.com/documentation/foundation/nsattributedstring/key/1524321-shadow) key.
+Title Shadow   | Specifies the color and offset of the shadow used when rendering the navigation bar’s title. Access these values at runtime with the dictionary in the [`titleTextAttributes`](https://developer.apple.com/documentation/uikit/uinavigationbar/1624953-titletextattributes) property, using the [`shadow`](https://developer.apple.com/documentation/foundation/nsattributedstring/key/1524321-shadow) key.
 
 ### Internationalize a navigation bar
 To internationalize navigation bars, specify a localized string for each of the displayed string properties of the navigation item model objects.
@@ -84,12 +81,17 @@ For more information about internationalizing your interface, see [International
 
 ### Make a navigation bar accessible
 Navigation bars are accessible by default. The default accessibility trait for a navigation bar is User Interaction Enabled.
-With VoiceOver enabled on an iOS device, after the user navigates to a new view in the hierarchy, VoiceOver reads the navigation bar’s title, followed by the name of the left bar button item. When the user taps an element in a navigation bar, VoiceOver reads the name and the type of the element; for example, "General back button," "Keyboard heading," and "Edit button."
+With VoiceOver enabled on an iOS device, after the user navigates to a new view in the hierarchy, VoiceOver reads the navigation bar’s title, followed by the name of the left bar button item. When the user taps an element in a navigation bar, VoiceOver reads the name and the type of the element, such as "General back button," "Keyboard heading," and "Edit button."
 For general information about making your interface accessible, see [Accessibility Programming Guide for iOS](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/iPhoneAccessibility/Introduction/Introduction.html#//apple_ref/doc/uid/TP40008785).
+
+### Add private elements to a navigation bar
+
+To show a view below the navigation bar, create a ``_UINavigationBarPalette`` and assign it to ``UINavigationItem/_bottomPalette``. To show a view beside the large title, set ``UINavigationItem/_largeTitleAccessoryView``.
 
 Full Documentation [Here](https://developer.apple.com/documentation/uikit/UINavigationBar)
 
 ## Topics
 
-- <doc:_accessoryView>
-- <doc:_UINavigationBarPalette>
+### Palettes
+
+- ``_UINavigationBarPalette``

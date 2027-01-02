@@ -1,38 +1,45 @@
-# \_setNavigationBarHidden(\_:edge:duration:)
-
-Hides or shows the navigation bar with a specified animation edge and duration.
+# ``UINavigationController/_setNavigationBarHidden(_:edge:duration:)``
 
 @Metadata {
     @TitleHeading("Instance Method")
     @PageColor(red)
 }
 
+Shows or hides the navigation bar with a specified edge and duration.
+
+- Parameter hidden: `true` to hide the navigation bar, or `false` to show it.
+- Parameter edge: The edge that determines the animation.
+- Parameter duration: The duration of the animation in seconds.
+
 ## Overview
 
-This private method allows you to animate the hidden state of the navigation bar with a specific edge animation and duration, offering more control than the standard `setNavigationBarHidden(_:animated:)`.
+Use this method to fade the navigation bar or slide it in a direction other than up. The public [setNavigationBarHidden(_:animated:)](https://developer.apple.com/documentation/uikit/uinavigationcontroller/setnavigationbarhidden%28_:animated:%29) method always uses the standard animation.
 
-> Warning: It is suspected that `_setNavigationBarHidden(_:edge:duration:)` was added to `UINavigationController` in iOS 26.0, but it is unknown exactly which operating systems/versions support it. Testing is required before release into production and `_setNavigationBarHidden(_:edge:duration:)` may be removed in the future.
-
-### Parameters
-
-- `hidden`: A Boolean value indicating whether the navigation bar should be hidden.
-- `edge`: An integer representing the edge for the animation (e.g., `15`).
-- `duration`: The duration of the animation in seconds.
-
-## Demo
 @TabNavigator {
-    @Tab("With Edge Animation") {
-        ![Toolbar before adopting Liquid Glass](_setNavigationBarHidden-edge.gif)
+    @Tab("Slide") {
+        ![A navigation bar that slides off the top of the screen](_setNavigationBarHidden-edge.gif)
     }
 
-    @Tab("Without Edge Animation") {
-        ![Toolbar after adopting Liquid Glass](_setNavigationBarHidden-fade.gif)
+    @Tab("Fade") {
+        ![A navigation bar that fades in place](_setNavigationBarHidden-fade.gif)
     }
 }
 
+The runtime headers declare `edge` as an unsigned 64-bit integer. Its values match `UIRectEdge`. In the iOS 27 simulator, they have these effects when the bar hides:
+
+- `.top` slides the bar up.
+- `.left` and `.right` slide the bar horizontally, in opposite directions.
+- `.all` fades the bar in place.
+
+`isNavigationBarHidden` changes as soon as you call the method.
+
+> Tip: If you only need the standard animation, use the public `setNavigationBarHidden(_:animated:)` method.
+
+> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_setNavigationBarHidden(_:edge:duration:)` may be removed at any time.
+
 ## Example
 
-You can access this method using `unsafeBitCast`.
+The extension does nothing if the selector is unavailable. Pass `15`, the raw value of `UIRectEdge.all`, to fade the navigation bar.
 
 ```swift
 extension UINavigationController {
@@ -52,4 +59,4 @@ extension UINavigationController {
 
 ## Credits
 
- - [Seb Vidal](https://twitter.com/sebvidal_)
+ - [Seb Vidal](https://x.com/SebJVidal)
