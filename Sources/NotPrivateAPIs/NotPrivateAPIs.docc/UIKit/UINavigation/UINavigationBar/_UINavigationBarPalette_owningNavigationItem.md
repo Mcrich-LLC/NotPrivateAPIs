@@ -15,4 +15,4 @@ UIKit sets this property when you assign the palette to ``UINavigationItem/_bott
 
 `nil` on a newly initialized palette in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `owningNavigationItem` may be removed at any time.
+> Warning: It is unknown when `owningNavigationItem` will change or be removed. Test it on each version you support before using it in production.

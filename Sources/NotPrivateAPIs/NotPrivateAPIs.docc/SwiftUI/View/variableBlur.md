@@ -26,7 +26,7 @@ Apply [compositingGroup()](https://developer.apple.com/documentation/swiftui/vie
 
 > Tip: To apply the same blur to a whole view, use the public [blur(radius:opaque:)](https://developer.apple.com/documentation/swiftui/view/blur%28radius:opaque:%29) modifier.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `variableBlur(maxRadius:mask:opaque:)` may be removed at any time.
+> Warning: It is unknown when `variableBlur(maxRadius:mask:opaque:)` will change or be removed. Test it on each version you support before using it in production.
 
 ## Example
 

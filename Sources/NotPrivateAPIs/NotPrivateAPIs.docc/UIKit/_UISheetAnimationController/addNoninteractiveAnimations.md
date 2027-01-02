@@ -15,4 +15,4 @@ Use this method to animate other views with the sheet. For example, crossfade th
 
 Add the animations before the transition starts. Use ``_UISheetAnimationController/addNoninteractiveCompletion(_:)`` to clean up afterward.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `addNoninteractiveAnimations(_:)` may be removed at any time.
+> Warning: It is unknown when `addNoninteractiveAnimations(_:)` will change or be removed. Test it on each version you support before using it in production.

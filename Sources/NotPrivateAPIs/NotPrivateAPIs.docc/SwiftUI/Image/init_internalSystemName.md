@@ -19,7 +19,7 @@ The image is empty if there is no symbol with the name you supply. In UIKit, use
 
 > Tip: For public symbols, use [init(systemName:)](https://developer.apple.com/documentation/swiftui/image/init%28systemname:%29).
 
-> Warning: This API is not documented by Apple. Testing is required before production use, and `init(_internalSystemName:)` may be removed at any time.
+> Warning: This API is not documented by Apple. It is unknown when `init(_internalSystemName:)` will change or be removed. Test it on each version you support before using it in production.
 
 ## Example
 

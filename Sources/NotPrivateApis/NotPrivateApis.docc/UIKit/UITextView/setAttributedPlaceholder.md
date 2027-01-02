@@ -19,7 +19,7 @@ UIKit hides the placeholder when the text view contains text. The placeholder us
 
 > Tip: For a single line of text, use a public [UITextField](https://developer.apple.com/documentation/uikit/uitextfield) instead.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `setAttributedPlaceholder(_:)` may be removed at any time.
+> Warning: It is unknown when `setAttributedPlaceholder(_:)` will change or be removed. Test it on each version you support before using it in production.
 
 ## Example
 

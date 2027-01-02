@@ -15,4 +15,4 @@ When set to `true`, the portal displays content aligned with the source in a sha
 
 `false` on a newly initialized portal in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `matchesPosition` may be removed at any time.
+> Warning: It is unknown when `matchesPosition` will change or be removed. Test it on each version you support before using it in production.

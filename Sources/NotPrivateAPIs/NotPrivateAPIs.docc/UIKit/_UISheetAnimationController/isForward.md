@@ -15,4 +15,4 @@ This read-only property is the inverse of ``_UISheetAnimationController/isRevers
 
 `true` on a newly initialized animation controller in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `isForward` may be removed at any time.
+> Warning: It is unknown when `isForward` will change or be removed. Test it on each version you support before using it in production.

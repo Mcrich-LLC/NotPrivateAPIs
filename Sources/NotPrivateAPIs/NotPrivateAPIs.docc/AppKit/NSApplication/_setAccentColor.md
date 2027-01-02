@@ -19,7 +19,7 @@ Call the method on the main thread before you create the app's interface.
 
 > Tip: To set a fixed accent color, add a color set to your asset catalog and choose it in the target's Global Accent Color Name build setting. See [NSAccentColorName](https://developer.apple.com/documentation/bundleresources/information-property-list/nsaccentcolorname).
 
-> Warning: It is unknown exactly which macOS versions support this API. Testing is required before production use, and `_setAccentColor(_:)` may be removed at any time.
+> Warning: It is unknown when `_setAccentColor(_:)` will change or be removed. Test it on each version you support before using it in production.
 
 ## Example
 

@@ -15,4 +15,4 @@ The Objective-C property is `pinned`, with the getter `isPinned`. The effect of 
 
 `false` on a newly initialized palette in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `isPinned` may be removed at any time.
+> Warning: It is unknown when `isPinned` will change or be removed. Test it on each version you support before using it in production.

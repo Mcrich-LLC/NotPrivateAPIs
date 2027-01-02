@@ -15,4 +15,4 @@ The portal mirrors the source view rather than creating another instance of it. 
 
 `nil` on a newly initialized portal in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `sourceView` may be removed at any time.
+> Warning: It is unknown when `sourceView` will change or be removed. Test it on each version you support before using it in production.

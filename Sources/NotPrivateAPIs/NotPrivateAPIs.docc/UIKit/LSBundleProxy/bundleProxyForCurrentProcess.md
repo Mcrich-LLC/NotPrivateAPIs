@@ -17,7 +17,7 @@ See ``LSApplicationProxy/setAlternateIconName(_:withResult:)`` for a complete ex
 
 The Objective-C selector is `bundleProxyForCurrentProcess`.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `forCurrentProcess()` may be removed at any time.
+> Warning: It is unknown when `forCurrentProcess()` will change or be removed. Test it on each version you support before using it in production.
 
 ## Credits
 

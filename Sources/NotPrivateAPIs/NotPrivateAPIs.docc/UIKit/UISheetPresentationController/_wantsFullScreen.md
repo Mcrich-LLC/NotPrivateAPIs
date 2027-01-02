@@ -23,7 +23,7 @@ To choose full-screen sizing through the sheet's detents instead, see ``UISheetP
 
 `false` on a sheet presentation controller in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_wantsFullScreen` may be removed at any time.
+> Warning: It is unknown when `_wantsFullScreen` will change or be removed. Test it on each version you support before using it in production.
 
 ## Credits
 

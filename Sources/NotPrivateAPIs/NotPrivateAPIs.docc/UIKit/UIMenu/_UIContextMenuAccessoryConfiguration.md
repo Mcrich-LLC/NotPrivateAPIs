@@ -13,7 +13,7 @@ Pass the configuration to ``_UIContextMenuAccessoryView/init(frame:configuration
 
 The runtime headers show this C structure without a name. The type name used here describes its purpose, and the field names match those properties.
 
-> Warning: Availability is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and `_UIContextMenuAccessoryConfiguration` may be removed at any time.
+> Warning: It is unknown when `_UIContextMenuAccessoryConfiguration` will change or be removed. Test it on each version you support before using it in production. The minimum version comes from the earliest runtime header checked, so this API may also exist in earlier versions or on other platforms.
 
 ## Topics
 

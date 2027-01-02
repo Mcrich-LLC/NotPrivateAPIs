@@ -11,4 +11,4 @@ The full frame associated with the forward view.
 
 This property accompanies ``_UISheetAnimationController/forwardView``. When UIKit sets it and the effect of changing it have not been verified.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `forwardViewFullFrame` may be removed at any time.
+> Warning: It is unknown when `forwardViewFullFrame` will change or be removed. Test it on each version you support before using it in production.

@@ -11,4 +11,4 @@ Indicates whether the device has a camera button.
 
 The name suggests the Camera Control. Read this property with the function in the ``BYDevice`` example.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `hasCameraButton` may be removed at any time.
+> Warning: It is unknown when `hasCameraButton` will change or be removed. Test it on each version you support before using it in production.

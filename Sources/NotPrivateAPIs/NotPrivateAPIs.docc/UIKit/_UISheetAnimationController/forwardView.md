@@ -11,4 +11,4 @@ A view used by the sheet transition.
 
 The name suggests the view that is presented when the transition runs forward. When UIKit sets the property and the effect of changing it have not been verified.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `forwardView` may be removed at any time.
+> Warning: It is unknown when `forwardView` will change or be removed. Test it on each version you support before using it in production.

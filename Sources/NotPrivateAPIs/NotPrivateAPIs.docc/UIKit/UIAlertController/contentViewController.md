@@ -19,7 +19,7 @@ Give the view controller's view a height with a constraint or `preferredContentS
 
 `nil` on a new alert controller in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `contentViewController` may be removed at any time.
+> Warning: It is unknown when `contentViewController` will change or be removed. Test it on each version you support before using it in production.
 
 ## Example
 

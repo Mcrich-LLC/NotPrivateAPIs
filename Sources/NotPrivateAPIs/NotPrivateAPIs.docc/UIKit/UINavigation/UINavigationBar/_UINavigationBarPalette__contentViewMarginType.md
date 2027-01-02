@@ -15,4 +15,4 @@ In the iOS 27 simulator, the default value lets the content view fill the palett
 
 `0` on a newly initialized palette in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_contentViewMarginType` may be removed at any time.
+> Warning: It is unknown when `_contentViewMarginType` will change or be removed. Test it on each version you support before using it in production.

@@ -17,4 +17,4 @@ To use a view rather than a fixed rectangle, set ``_UISheetAnimationController/s
 
 A rectangle with an infinite origin and a size of zero on a newly initialized animation controller in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `sourceFrame` may be removed at any time.
+> Warning: It is unknown when `sourceFrame` will change or be removed. Test it on each version you support before using it in production.

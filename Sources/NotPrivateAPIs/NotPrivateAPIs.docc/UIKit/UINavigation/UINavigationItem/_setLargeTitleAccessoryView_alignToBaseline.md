@@ -14,4 +14,4 @@ Displays a view beside the large title with a vertical alignment.
 
 Use this method instead of ``UINavigationItem/_largeTitleAccessoryView`` to choose whether the accessory follows the baseline of the title. The change moves the accessory by a few points.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_setLargeTitleAccessoryView(_:alignToBaseline:)` may be removed at any time.
+> Warning: It is unknown when `_setLargeTitleAccessoryView(_:alignToBaseline:)` will change or be removed. Test it on each version you support before using it in production.

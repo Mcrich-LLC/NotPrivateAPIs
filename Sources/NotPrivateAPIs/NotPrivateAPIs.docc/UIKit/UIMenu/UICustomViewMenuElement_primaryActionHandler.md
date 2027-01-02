@@ -15,4 +15,4 @@ UIKit passes the menu element to the block. Leave the property as `nil` to displ
 
 `nil` on a new menu element in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `primaryActionHandler` may be removed at any time.
+> Warning: It is unknown when `primaryActionHandler` will change or be removed. Test it on each version you support before using it in production.

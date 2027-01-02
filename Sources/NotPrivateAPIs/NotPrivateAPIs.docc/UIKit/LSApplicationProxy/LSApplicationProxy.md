@@ -15,7 +15,7 @@ The class inherits from ``LSBundleProxy`` and is part of Core Services. Look it 
 
 > Tip: To change the icon of your app, call the public [setAlternateIconName(_:completionHandler:)](https://developer.apple.com/documentation/uikit/uiapplication/setalternateiconname%28_:completionhandler:%29) method.
 
-> Warning: Availability is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and `LSApplicationProxy` may be removed at any time.
+> Warning: It is unknown when `LSApplicationProxy` will change or be removed. Test it on each version you support before using it in production. The minimum version comes from the earliest runtime header checked, so this API may also exist in earlier versions or on other platforms.
 
 The Swift declarations describe the private Objective-C API in Swift terms. Core Services does not expose these symbols through its public Swift module.
 

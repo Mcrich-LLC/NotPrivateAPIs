@@ -15,4 +15,4 @@ Use this property to adjust the position chosen with ``_UIContextMenuAccessoryVi
 
 `(0, 0)` on a newly initialized accessory in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `offset` may be removed at any time.
+> Warning: It is unknown when `offset` will change or be removed. Test it on each version you support before using it in production.

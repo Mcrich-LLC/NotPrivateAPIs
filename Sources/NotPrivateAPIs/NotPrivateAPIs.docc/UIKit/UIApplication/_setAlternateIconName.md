@@ -20,7 +20,7 @@ Call the method on the main thread while the app is active. In the iOS 27 simula
 
 > Tip: The public [setAlternateIconName(_:completionHandler:)](https://developer.apple.com/documentation/uikit/uiapplication/setalternateiconname%28_:completionhandler:%29) method also changes the icon, and it does not depend on a private selector.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_setAlternateIconName(_:completionHandler:)` may be removed at any time.
+> Warning: It is unknown when `_setAlternateIconName(_:completionHandler:)` will change or be removed. Test it on each version you support before using it in production.
 
 ## Example
 

@@ -19,7 +19,7 @@ The Objective-C setter is `_setAllowsInteractiveDismissWhenFullScreen:`. Call th
 
 `false` on a sheet presentation controller in the iOS 27 simulator.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_allowsInteractiveDismissWhenFullScreen` may be removed at any time.
+> Warning: It is unknown when `_allowsInteractiveDismissWhenFullScreen` will change or be removed. Test it on each version you support before using it in production.
 
 ## Credits
 

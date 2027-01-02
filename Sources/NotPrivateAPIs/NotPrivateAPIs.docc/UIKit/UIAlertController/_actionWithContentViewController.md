@@ -20,7 +20,7 @@ Use this method to place a custom control or view among the actions of an alert.
 
 Give the view controller's view a height with a constraint, and add the action with `addAction(_:)`. The new action has no title. The Objective-C selector is `_actionWithContentViewController:style:handler:`.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_action(withContentViewController:style:handler:)` may be removed at any time.
+> Warning: It is unknown when `_action(withContentViewController:style:handler:)` will change or be removed. Test it on each version you support before using it in production.
 
 ## Example
 

@@ -17,7 +17,7 @@ Create the element with ``UICustomViewMenuElement/init(viewProvider:)`` and retu
 
 > Tip: If you only need a title, a subtitle, and an image, use a public [UIAction](https://developer.apple.com/documentation/uikit/uiaction).
 
-> Warning: Availability is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and `UICustomViewMenuElement` may be removed at any time.
+> Warning: It is unknown when `UICustomViewMenuElement` will change or be removed. Test it on each version you support before using it in production. The minimum version comes from the earliest runtime header checked, so this API may also exist in earlier versions or on other platforms.
 
 The Swift declarations describe the private Objective-C API in Swift terms. UIKit does not expose these symbols through its public Swift module.
 

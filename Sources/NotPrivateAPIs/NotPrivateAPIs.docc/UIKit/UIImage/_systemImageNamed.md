@@ -20,7 +20,7 @@ In SwiftUI, use ``SwiftUICore/Image/init(_internalSystemName:)``.
 
 > Tip: For public symbols, use [init(systemName:withConfiguration:)](https://developer.apple.com/documentation/uikit/uiimage/init%28systemname:withconfiguration:%29).
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_systemImageNamed(_:with:allowPrivate:)` may be removed at any time.
+> Warning: It is unknown when `_systemImageNamed(_:with:allowPrivate:)` will change or be removed. Test it on each version you support before using it in production.
 
 ## Example
 

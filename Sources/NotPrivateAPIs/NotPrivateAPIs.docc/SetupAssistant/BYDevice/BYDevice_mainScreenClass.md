@@ -11,4 +11,4 @@ A value for the class of the main screen.
 
 The meaning of each value has not been verified.
 
-> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `mainScreenClass` may be removed at any time.
+> Warning: It is unknown when `mainScreenClass` will change or be removed. Test it on each version you support before using it in production.

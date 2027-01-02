@@ -27,7 +27,7 @@ When configuring an alert with the [`UIAlertController.Style.alert`](https://dev
 
 Alerts can also display your own view controllers through private properties. Set ``UIAlertController/contentViewController`` to place content between the message and the actions, or ``UIAlertController/_headerContentViewController`` and ``UIAlertController/_separatedHeaderContentViewController`` to place content above the title. To use a view controller as an action, see ``UIAlertAction``.
 
-> Warning: Availability of the private members is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and the private members may be removed at any time.
+> Warning: It is unknown when the private members will change or be removed. Test them on each version you support before using them in production. The minimum versions come from the earliest runtime headers checked, so the members may also exist in earlier versions or on other platforms.
 
 The Swift declarations describe the private Objective-C API in Swift terms. UIKit does not expose these symbols through its public Swift module.
 
