@@ -1,50 +1,24 @@
-# bundleProxyForCurrentProcess()
+# ``LSBundleProxy/forCurrentProcess()``
 
 @Metadata {
-    @TitleHeading("Instance Method")
+    @TitleHeading("Type Method")
     @PageColor(red)
 }
 
-Get the current `LSApplicationProxy`.
+Returns the proxy for the process that is running.
+
+- Returns: The proxy for the current process, or `nil` if it has no bundle.
 
 ## Overview
 
-According to [Bryce Bostwick](https://bryce.co), this function gets the current [`LSApplicationProxy`](<doc:LSApplicationProxy>).
+In an app, the method returns an ``LSApplicationProxy``, which you can use to change the app icon. In the iOS 27 simulator, it returned `nil` for a command-line process without a bundle. The runtime headers declare the return type as `id`.
 
-> Warning: It is unknown when `bundleProxyForCurrentProcess()` was added to Apple's platforms and exactly which operating systems/versions support it. Testing is required before release into production and `bundleProxyForCurrentProcess()` may be removed in the future. 
+See ``LSApplicationProxy/setAlternateIconName(_:withResult:)`` for a complete example.
 
-For more information, watch Bostwick's [video](https://www.youtube.com/watch?v=KDVibKGtSVI) on the subject.
+The Objective-C selector is `bundleProxyForCurrentProcess`.
 
-## Adding the Function to Swift
-
-To make swift recognize this function, just bridge it with Objective-C. To do so, create a `LSBundleProxy.h` file with the following code: 
-```objc
-#import <Foundation/Foundation.h>
-
-@interface LSBundleProxy: NSObject
-
-+ (nonnull LSApplicationProxy *)bundleProxyForCurrentProcess;
-
-@end
-```
-Then, add the following  to a [bridging header file](https://developer.apple.com/documentation/swift/importing-objective-c-into-swift) (you may need to create one):
-```objc
-#import "LSBundleProxy.h"
-```
-
-## Method
-
-We can create this constant to retrieve the [`LSApplicationProxy`](<doc:LSApplicationProxy>):
-```swift
-let appProxy: LSApplicationProxy = LSBundleProxy.bundleProxyForCurrentProcess()
-```
+> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `forCurrentProcess()` may be removed at any time.
 
 ## Credits
 
  - [Bryce Bostwick](https://bryce.co)
-
-## See Also
-
-- <doc:LSApplicationProxy>
-- <doc:setAlternateIconName>
-- <doc:_setAlternateIconName>

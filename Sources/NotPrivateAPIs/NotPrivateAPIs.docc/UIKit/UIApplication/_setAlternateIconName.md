@@ -1,68 +1,61 @@
-# \_setAlternateIconName(\_:completionHandler:)
+# ``UIApplication/_setAlternateIconName(_:completionHandler:)``
 
 @Metadata {
     @TitleHeading("Instance Method")
-    @Available(iOS, introduced: "10.3")
-    @Available("iPadOS", introduced: "10.3")
-    @Available("Mac Catalyst", introduced: "13.1")
-    @Available(tvOS, introduced: "10.2")
-    @Available(visionOS, introduced: "1.0")
     @PageColor(red)
 }
 
-Set an alternate app icon without an alert
+Changes the app icon.
+
+- Parameter alternateIconName: The name of an alternate icon from the `CFBundleAlternateIcons` key in the app's `Info.plist` file, or `nil` to restore the primary icon.
+- Parameter completionHandler: A block to run after the change. The error is `nil` if the change succeeded.
 
 ## Overview
 
-`_setAlternateAppIcon(_:completionHandler:)` is a completely private function in UIKit which is actually responsible for setting an app's alternate icon. According to [Bryce Bostwick](https://bryce.co), the typical `setAlternateAppIcon(_:completionHandler:)` just calls `_setAlternateAppIcon(_:completionHandler:)` and then adds the alert into the handling flow. 
+Use this method to switch between the icons that your app includes. Bryce Bostwick explains [how alternate icons can change without an alert](https://www.youtube.com/watch?v=KDVibKGtSVI), including how the public method calls this one and then shows the alert. The same video shows that this method uses ``LSApplicationProxy/setAlternateIconName(_:withResult:)`` to change the icon.
 
-> Note: We think that it is important to note that Bostwick also discovered that `_setAlternateAppIcon(_:)` ultimately calls the function `setAlternateIconName(_:completionHandler:)` in the completely private class called LSApplicationProxy.
+Call the method on the main thread while the app is active. In the iOS 27 simulator, calling it too early during launch failed with a "The operation was cancelled" error. After the change, the public `alternateIconName` property returns the new name.
 
-> Warning: It is unknown when `_setAlternateAppIcon(_:completionHandler:)` became the backbone of `setAlternateAppIcon(_:completionHandler:)` and exactly which operating systems/versions support it. Testing is required before release into production and `_setAlternateAppIcon(_:completionHandler:)` may be removed in the future. 
+> Important: In the iOS 27 simulator, the system shows an alert about the new icon when you call this method, just as it does for the public method. The completion handler does not run while the alert is on screen. Test the behavior on each version you support, and do not rely on this method to hide the alert.
 
-> Note: Given that `setAlternateAppIcon(_:completionHandler:)` was added in iOS 10.3, we can speculate that it supports iOS 10.3+ 
+> Tip: The public [setAlternateIconName(_:completionHandler:)](https://developer.apple.com/documentation/uikit/uiapplication/setalternateiconname%28_:completionhandler:%29) method also changes the icon, and it does not depend on a private selector.
 
-For more information, watch Bostwick's [video](https://www.youtube.com/watch?v=KDVibKGtSVI) on the subject.
+> Warning: It is unknown exactly which operating systems and versions support this API. Testing is required before production use, and `_setAlternateIconName(_:completionHandler:)` may be removed at any time.
 
-See the full documentation on [`setAlternateAppIcon(_:completionHandler:)`](https://developer.apple.com/documentation/uikit/uiapplication/2806818-setalternateiconname)
+## Example
 
-## Adding the Function to Swift
+The extension falls back to the public method if the private selector is unavailable:
 
-To make swift recognize this function, just bridge it with Objective-C. To do so, create a `UIApplication+Private.h` file with the following code: 
-```objc
-#indef UIApplication_Private_h
-#define UIApplication_Private_h
-
-@import UIKit;
-
-@interface UIApplication (Private)
-
-- (void)_setAlternateIconName:(NSString *)alternateIconName
-           completionHandler:(void (^)(NSError *error))completionHandler;
-@end
-
-#endif
-```
-Then, add the following  to a [bridging header file](https://developer.apple.com/documentation/swift/importing-objective-c-into-swift) (you may need to create one):
-```objc
-#import "UIApplication+Private.h"
-```
-
-## Method
-
-We can use roughly the same code as if we were using the public version of this API:
 ```swift
-UIApplication.shared._setAlternateIconName(“AppIcon-2”) { error in
-    print(“Error to set alternate icons:- \(error?.localizedDescription)”)
+import UIKit
+
+extension UIApplication {
+    func changeIcon(
+        to name: String?,
+        completion: @escaping @convention(block) @Sendable ((any Error)?) -> Void
+    ) {
+        let selector = NSSelectorFromString("_setAlternateIconName:completionHandler:")
+        guard responds(to: selector) else {
+            setAlternateIconName(name, completionHandler: completion)
+            return
+        }
+        typealias Completion = @convention(block) @Sendable ((any Error)?) -> Void
+        typealias SetIcon = @convention(c) (AnyObject, Selector, NSString?, @escaping Completion) -> Void
+        let setIcon = unsafeBitCast(method(for: selector), to: SetIcon.self)
+        setIcon(self, selector, name as NSString?, completion)
+    }
+}
+
+@MainActor
+func useSecondIcon() {
+    UIApplication.shared.changeIcon(to: "AppIcon-2") { error in
+        if let error {
+            print("Could not change the icon: \(error.localizedDescription)")
+        }
+    }
 }
 ```
 
 ## Credits
 
  - [Bryce Bostwick](https://bryce.co)
-
-## See Also
-
-- <doc:setAlternateIconName>
-- <doc:LSApplicationProxy>
-- <doc:LSBundleProxy>

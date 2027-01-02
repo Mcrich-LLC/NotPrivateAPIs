@@ -1,15 +1,23 @@
-# LSBundleProxy
+# ``LSBundleProxy``
 
 @Metadata {
     @TitleHeading("Class")
     @PageColor(blue)
 }
 
+Represents a bundle in Launch Services.
+
 ## Overview
 
-Not much is known about `LSBundleProxy`, but it seems to manage components of application sandboxing and appearance. With the function [`bundleProxyForCurrentProcess`](<doc:bundleProxyForCurrentProcess>), `LSBundleProxy` can generate instances of [`LSApplicationProxy`](<doc:LSApplicationProxy>).
+`LSBundleProxy` is the superclass of ``LSApplicationProxy``, which represents an installed app. Call ``LSBundleProxy/forCurrentProcess()`` to get the proxy for the process that is running.
 
-> Important: `LSBundleProxy` is not available until runtime. Adding the following linker flag in the build settings will alleviate this issue: `-Wl,-U,_OBJC_CLASS_$_LSBundleProxy`
+The class is part of Core Services. Look it up at runtime, because the public SDK does not include its symbol for linking.
+
+> Tip: To read information about your own bundle, use the public [Bundle](https://developer.apple.com/documentation/foundation/bundle) class.
+
+> Warning: Availability is based on the earliest observed iOS declarations in runtime headers. Exact introduction dates and support on other operating systems may be unknown. Testing is required before production use, and `LSBundleProxy` may be removed at any time.
+
+The Swift declarations describe the private Objective-C API in Swift terms. Core Services does not expose these symbols through its public Swift module.
 
 ## Credits
 
@@ -17,10 +25,10 @@ Not much is known about `LSBundleProxy`, but it seems to manage components of ap
 
 ## Topics
 
-- <doc:bundleProxyForCurrentProcess>
+### Getting the current bundle
 
-## See Also
+- ``LSBundleProxy/forCurrentProcess()``
 
-- <doc:LSApplicationProxy>
-- <doc:setAlternateIconName>
-- <doc:_setAlternateIconName>
+### Superclass
+
+- ``LSResourceProxy``

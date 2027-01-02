@@ -32,3 +32,9 @@
 /documentation/notprivateapis/__largetitletwolinemode/ /documentation/notprivateapis/uinavigationitem/_largetitletwolinemode/ 301
 /documentation/notprivateapis/setattributedplaceholder /documentation/notprivateapis/uitextview/setattributedplaceholder(_:)/ 301
 /documentation/notprivateapis/setattributedplaceholder/ /documentation/notprivateapis/uitextview/setattributedplaceholder(_:)/ 301
+/documentation/notprivateapis/_setalternateiconname /documentation/notprivateapis/uiapplication/_setalternateiconname(_:completionhandler:)/ 301
+/documentation/notprivateapis/_setalternateiconname/ /documentation/notprivateapis/uiapplication/_setalternateiconname(_:completionhandler:)/ 301
+/documentation/notprivateapis/setalternateiconname /documentation/notprivateapis/lsapplicationproxy/setalternateiconname(_:withresult:)/ 301
+/documentation/notprivateapis/setalternateiconname/ /documentation/notprivateapis/lsapplicationproxy/setalternateiconname(_:withresult:)/ 301
+/documentation/notprivateapis/bundleproxyforcurrentprocess /documentation/notprivateapis/lsbundleproxy/forcurrentprocess()/ 301
+/documentation/notprivateapis/bundleproxyforcurrentprocess/ /documentation/notprivateapis/lsbundleproxy/forcurrentprocess()/ 301
